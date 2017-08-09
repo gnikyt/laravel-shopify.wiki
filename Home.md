@@ -15,4 +15,5 @@
 
 ## Other Topics
 
+- [[Changelog]]
 - [[Testing]]
