@@ -17,8 +17,8 @@
 
 - [[Changelog]]
 - [[Testing]]
-- [[Developing Locally|Developing-Locally]]
-- [[Creating Application Proxies|App-Proxies]]
-- [[Creating & Handling Webhooks|Creating-Webhooks]]
-- [[Overriding & Extending This Package|Overriding-&-Extending]]
-- [[How Shop Installation & Authentication Works Internally|Shop-Installation-&-Authentication-Process]]
+- [[Developing locally|Developing-Locally]]
+- [[Creating application proxies|App-Proxies]]
+- [[Creating and handling webhooks|Creating-Webhooks]]
+- [[Overriding and extending this package|Overriding-&-Extending]]
+- [[How shop installation & authentication works internally|Shop-Installation-&-Authentication-Process]]
