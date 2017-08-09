@@ -18,6 +18,8 @@ Before it, add a new line with:
 
 This ensures you can override the default routes.
 
+***
+
 ### Facades
 
 Open `config/app.php` find `aliases` array. Add a new line with:
@@ -25,6 +27,8 @@ Open `config/app.php` find `aliases` array. Add a new line with:
 ```php
 'ShopifyApp' => \OhMyBrew\ShopifyApp\Facades\ShopifyAppFacade::class,
 ```
+
+***
 
 ### Middlewares
 
@@ -35,6 +39,8 @@ Open `app/Http/Kernel.php` find `routeMiddleware` array. Add a new line with:
 'auth.webhook' => \OhMyBrew\ShopifyApp\Middleware\AuthWebhook::class,
 'auth.proxy' => \OhMyBrew\ShopifyApp\Middleware\AuthProxy::class,
 ```
+
+***
 
 ### Jobs
 
@@ -48,11 +54,15 @@ If you do however, you can leave the `sync` driver as default. But, it may impac
 
 For more information on creating webhooks, see `docs/creating-webhooks.md`.
 
+***
+
 ### Migrations
 
 ```bash
 php artisan migrate
 ```
+
+***
 
 ### Configuration
 
@@ -63,6 +73,8 @@ php artisan vendor:publish
 ```
 
 You're now able to access config in `config/shopify-app.php`. Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, and `api_scopes` to generate a working app. Items like `webhooks` and `scripttags` are completely optional depending on your app requirements.
+
+***
 
 #### Shopify App
 
@@ -78,4 +90,4 @@ And the `redirect_uri` to be:
 https://(your-domain).com/authenticate
 ```
 
-The callback URL will point to the home route, while the `redirect_uri` will point to the authentication route.
+The `callback URL` will point to the home route, while the `redirect_uri` will point to the authentication route.
