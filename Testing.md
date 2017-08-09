@@ -7,4 +7,4 @@ If you'd like to test this package yourself:
 
 1. Clone this repository
 2. Run `composer install`
-3. Run 'bin/phpunit`
+3. Run `bin/phpunit`
