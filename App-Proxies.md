@@ -27,6 +27,6 @@ You're now free to create an app proxy entry in your app's configuration in the 
 
 ## Notes
 
-Be sure to return a 200 response on your controller method. If you wish to integrate nicely with the shop's theming be sure to also respond with content type being `application/liquid`.
+Be sure to return a `200` response on your controller method. If you wish to integrate nicely with the shop's theming be sure to also respond with content type being `application/liquid`.
 
 For more information, see [Shopify's docs on application proxies](https://help.shopify.com/api/tutorials/application-proxies).
