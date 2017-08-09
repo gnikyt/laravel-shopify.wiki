@@ -17,5 +17,6 @@
 
 - [[Changelog]]
 - [[Testing]]
+- [[Developing Locally|Developing-Locally]]
 - [[Application Proxies|App-Proxies]]
 
