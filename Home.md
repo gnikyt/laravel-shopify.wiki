@@ -18,6 +18,6 @@
 - [[Changelog]]
 - [[Testing]]
 - [[Developing Locally|Developing-Locally]]
-- [[Application Proxies|App-Proxies]]
-- [[Creating Webhooks|Creating-Webhooks]]
+- [[Creating Application Proxies|App-Proxies]]
+- [[Creating & Handling Webhooks|Creating-Webhooks]]
 - [[Overriding & Extending This Package|Overriding-&-Extending]]
