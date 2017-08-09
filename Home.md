@@ -21,3 +21,4 @@
 - [[Creating Application Proxies|App-Proxies]]
 - [[Creating & Handling Webhooks|Creating-Webhooks]]
 - [[Overriding & Extending This Package|Overriding-&-Extending]]
+- [[How Shop Installation & Authentication Works Internally|Shop-Installation-&-Authentication-Process]]
