@@ -1,12 +1,17 @@
-- [Requirements](Requirements)
-- [Installation](Installation)
-  - [Providers](#providers)
-  - [Facades](#facades)
-  - [Middlewares](#middlewares)
-  - [Jobs](#jobs)
-  - [Migrations](#migrations)
-  - [Configuration](#configuration)
-    - [Package](#package)
-    - [Shopify App](#shopify-app)
-- [Route List](RouteList)
-- [Usage](Usage)
+## Main Topics
+
+- [[Requirements]]
+- [[Installation]]
+  - [[Providers|Installation#providers]]
+  - [[Facades|Installation#facades]]
+  - [[Middlewares|Installation#middlewares]]
+  - [[Jobs|Installation#jobs]]
+  - [[Migrations|Installation#migrations]]
+  - [[Configuration|Installation#configuration]]
+    - [[Package|Installation#package]]
+    - [[Shopify App|Installation#shopify-app]]
+- [[Route List]]
+- [[Usage]]
+
+## Other Topics
+
