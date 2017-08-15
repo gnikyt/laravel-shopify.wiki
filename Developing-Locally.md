@@ -4,7 +4,14 @@ Shopify as of 2016 required all apps to be loaded over HTTPS. Theres several way
 
 This guide assumes you've setup Laravel locally and have this package installed successfully.
 
-## Self-Signed Certificate
+**Versions**:
+
++ [Docker Method](#docker-method)
++ [Homestead Method](#homestead-method)
+
+## Docker Method
+
+### Self-Signed Certificate
 
 The easeist way to develop locally with SSL is to self-sign a certificate.
 
@@ -30,11 +37,11 @@ Next, you can use Laravel's Homestead or a simple Docker setup to use the SSL ce
 
 ***
 
-## Docker Setup (Basic)
+### Docker Setup (Basic)
 
 After generating the above certificate into `ssl` directory, and accepting it as a trusted root certificate, we can build a Docker setup to use it.
 
-### Nginx Config
+#### Nginx Config
 
 Create `default.conf` in the root of your Laravel project with:
 
@@ -80,7 +87,7 @@ server {
 
 In the above, we are setting up PHP-FPM, certificate serving, redirecting :80 to :443, pointing root to Laravel's `public` directory, and setting up some headers.
 
-### Docker Compose
+#### Docker Compose
 
 Create a `docker-compose.yml` in the root of your Laravel project with:
 
@@ -114,7 +121,7 @@ In the above we do the following:
 
 You may optionally add in the MySQL or Postgres images for a database, if not, you can setup Laravel to use a SQLite file. Be sure to adjust your app's `.env` file to use the SQLite file or other database credentials.
 
-### SQLite Database
+#### SQLite Database
 
 If you choose not to pull in a database image for Docker, its easy to just use SQLite.
 
@@ -124,7 +131,7 @@ You will now have a database to use.
 
 ***
 
-## Running
+### Running
 
 Once above two steps are done, see the `README.md` on installing this package.
 
@@ -140,3 +147,7 @@ When finished installing this package, run `docker-compose up`.
 You should be able to access `https://localhost.ssl:8000/login` and see the app login screen.
 
 Again, this is very basic and to be used as a guide. You can achieve the same results using Homstead, Vagrant, etc.
+
+## Homestead Method
+
+---- Coming soon ----
