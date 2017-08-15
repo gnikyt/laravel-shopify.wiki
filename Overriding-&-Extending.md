@@ -13,7 +13,7 @@ To override the homepage route to point to your controller you can add the follo
     ->name('home');
 ```
 
-`/` will now point to your `HomeController` where you can return your own code/view or optionally extend `\OhMyBrew\ShopifyApp\Controllers\HomeController`.
+`/` will now point to your `HomeController` where you can return your own code/view or optionally extend `\OhMyBrew\ShopifyApp\Controllers\HomeController` or extend the trait. For a list of traits see `src/ShopifyApp/Traits` directory of this repository.
 
 ## Views
 
