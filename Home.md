@@ -17,7 +17,6 @@
 
 - [[Changelog]]
 - [[Testing]]
-- [[Complete configuration options|Configuration-Options]]
 - [[Developing locally|Developing-Locally]]
 - [[Creating application proxies|App-Proxies]]
 - [[Creating and handling webhooks|Creating-Webhooks]]
