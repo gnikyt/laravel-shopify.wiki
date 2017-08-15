@@ -1,3 +1,7 @@
+## v1.2.0
+
++ Added ability for a user-defined job to run after shop authentication
+
 ## v1.1.0
 
 + Added support for application proxies via middleware
