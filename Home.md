@@ -22,3 +22,4 @@
 - [[Creating and handling webhooks|Creating-Webhooks]]
 - [[Overriding and extending this package|Overriding-&-Extending]]
 - [[How shop installation & authentication works internally|Shop-Installation-&-Authentication-Process]]
+- [[After authentication job|After-Authentication-Job]]
