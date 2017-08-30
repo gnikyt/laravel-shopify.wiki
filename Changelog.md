@@ -1,3 +1,7 @@
+## v1.3.0
+
++ Added support for Laravel 5.5 release
+
 ## v1.2.0
 
 + Added ability for a user-defined job to run after shop authentication
