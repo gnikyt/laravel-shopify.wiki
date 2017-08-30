@@ -2,6 +2,8 @@ First off, the best way is to use Composer to grab the code:
 
 `composer require ohmybrew/laravel-shopify`
 
+This will download `laravel-shopify` for Laravel >= `5.5`.
+
 ### Providers
 
 Open `config/app.php` find `providers` array. Find a line with:
