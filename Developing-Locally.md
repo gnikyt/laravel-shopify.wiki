@@ -6,13 +6,8 @@ This guide assumes you've setup Laravel locally and have this package installed 
 
 **Versions**:
 
-+ [Ngrok Method](#ngrok-method)
 + [Docker Method](#docker-method)
 + [Homestead Method](#homestead-method)
-
-## Ngrok Method
-
-Probably quickest setup. Coming soon...
 
 ## Docker Method
 
