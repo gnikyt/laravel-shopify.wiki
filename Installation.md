@@ -27,7 +27,7 @@ This ensures you can override the default routes.
 Open `config/app.php` find `aliases` array. Add a new line with:
 
 ```php
-'ShopifyApp' => \OhMyBrew\ShopifyApp\Facades\ShopifyAppFacade::class,
+'ShopifyApp' => \OhMyBrew\ShopifyApp\Facades\ShopifyApp::class,
 ```
 
 ***
