@@ -1,3 +1,7 @@
+## v1.3.1
+
++ Fix to use base64 encoding for checking webhook HMAC strings
+
 ## v1.3.0
 
 + Added support for Laravel 5.5 release
