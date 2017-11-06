@@ -9,6 +9,8 @@ If you'd like to test this package yourself:
 2. Run `composer install`
 3. Run `bin/phpunit`
 
+Note: No `.env` file is needed to be configured, simply run phpunit.
+
 ***
 
 TravisCI status and history: [here](https://travis-ci.org/ohmybrew/laravel-shopify)
