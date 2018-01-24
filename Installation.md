@@ -20,6 +20,8 @@ Before it, add a new line with:
 
 This ensures you can override the default routes.
 
+*Note*: This package has a built in `/` (home) route. In your `routes/web.php` you can comment out Laravel's default home route so this packages' route can load.
+
 ***
 
 ### Facades
