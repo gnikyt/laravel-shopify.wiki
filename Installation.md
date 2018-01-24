@@ -78,6 +78,8 @@ php artisan vendor:publish
 
 You're now able to access config in `config/shopify-app.php`. Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, and `api_scopes` to generate a working app. Items like `webhooks` and `scripttags` are completely optional depending on your app requirements.
 
+Its recommended you use an env file for the configuration.
+
 ***
 
 #### Shopify App
