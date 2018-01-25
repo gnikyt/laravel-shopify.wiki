@@ -1,13 +1,39 @@
-*This needs to be expanded*
-
-Shopify as of 2016 required all apps to be loaded over HTTPS. Theres several ways to accomplish this; wheather it be with WAMP/AMP, Docker, Vagrant, Homestead, etc. Below is a quick guide for setting up with Docker to develop an app locally.
+Shopify as of 2016 required all apps to be loaded over HTTPS. Theres several ways to accomplish this; wheather it be with WAMP/AMP, Docker, Vagrant, Homestead, etc. Below is a quick guide for a couple of methods.
 
 This guide assumes you've setup Laravel locally and have this package installed successfully.
 
 **Versions**:
 
++ [Valet Method](#valet)
 + [Docker Method](#docker-method)
-+ [Homestead Method](#homestead-method)
+
+## Valet Method
+
+[Valet](https://laravel.com/docs/5.5/valet), is exclusive to Mac. Its a minimalist tool which gets your Laravel app up and running on a domain quickly.
+
+Essentially:
+
+1. Install homebrew for Mac
+2. Run `brew update`
+3. Run `brew install homebrew/php/php71` (or whatever PHP version you need)
+4. Run `composer global require laravel/valet`
+5. Ensure `~/.composer/vendor/bin` is in your `$PATH`
+6. Run `valet install`
+7. Run `brew install mysql` (or whatever database you need)
+8. Create a `Sites` folder in your home directory `mkdir ~/Sites`
+9. Run `cd ~/Sites`
+10. Run `valet park` to set `Sites` as the parked directory for Valet to use to serve the apps
+11. Create your app/install Laravel in the `Sites` directory
+12. Run `valet secure (appname)` (appname must match the folder name)
+13. Run `valet start`, you'll get a url to use like `appname.local`
+14. Install this package as normal
+15. Setup credentials on your Shopify App configuration to point to `https://appname.local` and for redirection auth use `https://appname.local/authenticate`
+
+Thats it! You're done. Its a lot of commands, but read over the Valet documentation to full understand it. However, this is the quickest way to get up and running for developing locally.
+
+### Setup
+
+View the [installation](https://laravel.com/docs/5.5/valet#installation) guide for Valet.
 
 ## Docker Method
 
