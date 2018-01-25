@@ -24,37 +24,37 @@ SHOPIFY_BILLING_TRIAL_DAYS=14
 
 Here is an explanation of the configuration, many are already set with sane-defaults:
 
-### billing_enabled (required)
+#### billing_enabled (required)
 
 `SHOPIFY_BILLING_ENABLED=0` to disable billing state for application (default)
 
 `SHOPIFY_BILLING_ENABLED=1` to enable billing state for application
 
-### billing_type (required)
+#### billing_type (required)
 
 `SHOPIFY_BILLING_TYPE=recurring` for recurring monthly billing (default)
 
 `SHOPIFY_BILLING_TYPE=single` for a one-time charge
 
-### billing_plan (optional)
+#### billing_plan (optional)
 
 `SHOPIFY_BILLING_PLAN="Your plan name"` for a plan name to display to the customer
 
-### billing_price (required)
+#### billing_price (required)
 
 `SHOPIFY_BILLING_PRICE=0.00` for a price of the plan
 
-### billing_trial_days (optional)
+#### billing_trial_days (optional)
 
 `SHOPIFY_BILLING_TRIAL_DAYS=0` for number of days for trial (default: 7)
 
-### billing_test (optional)
+#### billing_test (optional)
 
 `SHOPIFY_BILLING_TEST=0` to disable testing mode (default)
 
 `SHOPIFY_BILLING_TEST=1` to enable testing mode
 
-### billing_redirect (required)
+#### billing_redirect (required)
 
 `SHOPIFY_BILLING_REDIRECT="/url/path"` for setting the path to handle the accepting or declining of the application charge (default: /billing/proccess)
 
@@ -78,16 +78,21 @@ Here's how the flow works:
 
 Grandfather mode is useful when you wish to give a shop free access to your app. A simple boolean flag in the database (`grandfathered`) tells the billable middleware to let them through.
 
-### Database
+### Setting via Database
 
 ```sql
 UPDATE shops SET grandfathered = 1 WHERE shopify_domain = "domain.myshopify.com"
 ```
 
-### PHP
+### Setting via PHP
 
 ```php
-$shop = Shop::where('shopify_domain', 'domain.myshopify.com')
+// Lookup
+$shop = Shop::where('shopify_domain', 'domain.myshopify.com')->first();
+
+// Or, for a current shop logged in
+$shop = ShopifyApp::shop();
+
 $shop->grandfathered = 1;
 $shop->save();
 ```
