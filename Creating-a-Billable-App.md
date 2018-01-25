@@ -4,6 +4,10 @@ First of all, its best to read up on Shopify's [documentation](https://help.shop
 
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
 
++ [Options](#Options)
++ [Flow](#Flow)
++ [Grandfather Mode](#Grandfather-Mode)
+
 ## Options
 
 Here is an example setup to get a basic app into billable mode:
@@ -57,11 +61,16 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 ## Flow
 
-Once you've set the required environment variables, you're ready to go. Here's how the flow works:
+Once you've set the required environment variables, you're ready to go.
+
+Here's how the flow works:
 
 1. Shop installs the app
-2. Shop accepts the app
+2. Shop accepts the app's permissions
 3. Shop is presented with the billing screen to accept or decline
     * 3a. If they accept, charge is activated, charge ID is saved to database, shop is sent to your app's homepage
     * 3b. If they decline, charge is marked declined, shop is sent to error screen saying they did not pay.
 
+*Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will sent to the billing screen.*
+
+## Grandfather Mode
