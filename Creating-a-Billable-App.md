@@ -4,12 +4,12 @@ First of all, its best to read up on Shopify's [documentation](https://help.shop
 
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
 
-+ [Options](#options)
++ [Options](#options--setup)
 + [Flow](#flow)
 + [Grandfather Mode](#grandfather-mode)
 + [Model Methods](#model-methods)
 
-## Options
+## Options / Setup
 
 Here is an example setup to get a basic app into billable mode:
 
