@@ -120,8 +120,11 @@ Programmatically, you can do this with the package's `BillingPlan` class.
 
 ```php
 // ...
+
 use OhMyBrew\ShopifyApp\Libraries\BillingPlan;
+
 // ...
+
 $plan = new BillingPlan(ShopifyApp::shop(), 'recurring');
 $plan->setDetails(
     [
