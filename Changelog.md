@@ -1,3 +1,10 @@
+## v2.0.0 (unreleased)
+
++ Added ability for billable applications through simple configuration
++ Apps can now easily charge either single or recurring applications charges
++ Updated tests to be cleaner by using new fixtures
++ StyleCI integrated to correct code styling
+
 ## v1.3.1
 
 + Fix to use base64 encoding for checking webhook HMAC strings
