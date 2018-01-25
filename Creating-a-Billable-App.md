@@ -4,9 +4,10 @@ First of all, its best to read up on Shopify's [documentation](https://help.shop
 
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
 
-+ [Options](#Options)
-+ [Flow](#Flow)
-+ [Grandfather Mode](#Grandfather-Mode)
++ [Options](#options)
++ [Flow](#flow)
++ [Grandfather Mode](#grandfather-mode)
++ [Model Methods](#model-methods)
 
 ## Options
 
@@ -74,3 +75,31 @@ Here's how the flow works:
 *Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will sent to the billing screen.*
 
 ## Grandfather Mode
+
+Grandfather mode is useful when you wish to give a shop free access to your app. A simple boolean flag in the database (`grandfathered`) tells the billable middleware to let them through.
+
+### Database
+
+```sql
+UPDATE shops SET grandfathered = 1 WHERE shopify_domain = "domain.myshopify.com"
+```
+
+### PHP
+
+```php
+$shop = Shop::where('shopify_domain', 'domain.myshopify.com')
+$shop->grandfathered = 1;
+$shop->save();
+```
+
+## Model Methods
+
+### isPaid()
+
+`$shop->isPaid()` will return true or false if a shop has a `charge_id` in the database.
+
+Also accessible: `$shop->charge_id` to get the raw charge ID.
+
+### isGrandfathered()
+
+`$shop->isGrandfathered()` will return true or false if a shop is grandfathered in.
