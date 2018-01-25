@@ -24,3 +24,10 @@ A shop thats already setup on the system and accepted the app, the process will 
 3. Package will look the shop up in the database and show `/` so they can use the app
 
 Essentially: Confirm Shop -> Update Token -> Show App
+
+## Notes:
+
+For both methods, if billing is enabled, theres an additional step where the shop will be redirected to the billing screen if they have not yet been charged (`charge_id` in shops table).
+
+If they are grandfathered-in (`grandfathered` in shops table), they will skip the billing page.
+
