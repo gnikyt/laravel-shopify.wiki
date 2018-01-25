@@ -17,16 +17,18 @@ SHOPIFY_BILLING_PRICE=15.00
 SHOPIFY_BILLING_TRIAL_DAYS=14
 ```
 
-Here is an explanation of the configuration:
+Here is an explanation of the configuration, many are already set with sane-defaults:
 
 ### billing_enabled (required)
 
 `SHOPIFY_BILLING_ENABLED=0` to disable billing state for application (default)
+
 `SHOPIFY_BILLING_ENABLED=1` to enable billing state for application
 
 ### billing_type (required)
 
 `SHOPIFY_BILLING_TYPE=recurring` for recurring monthly billing (default)
+
 `SHOPIFY_BILLING_TYPE=single` for a one-time charge
 
 ### billing_plan (optional)
@@ -44,11 +46,12 @@ Here is an explanation of the configuration:
 ### billing_test (optional)
 
 `SHOPIFY_BILLING_TEST=0` to disable testing mode (default)
+
 `SHOPIFY_BILLING_TEST=1` to enable testing mode
 
 ### billing_redirect (required)
 
-`SHOPIFY_BILLING_REDIRECT=/url/path` for setting the path to handle the accepting or declining of the application charge (default: /billing/proccess)
+`SHOPIFY_BILLING_REDIRECT="/url/path"` for setting the path to handle the accepting or declining of the application charge (default: /billing/proccess)
 
 ## Setup
 
