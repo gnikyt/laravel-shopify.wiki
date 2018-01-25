@@ -10,6 +10,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Flow](#flow)
 + [Grandfather Mode](#grandfather-mode)
 + [Model Methods](#model-methods)
++ [Upgrading-or-Downgrading Plans](#upgrading-or-downgrading-plans)
 
 ## Options / Setup
 
@@ -110,3 +111,11 @@ Also accessible: `$shop->charge_id` to get the raw charge ID.
 ### isGrandfathered()
 
 `$shop->isGrandfathered()` will return true or false if a shop is grandfathered in.
+
+## Upgrading or Downgrading Plans
+
+Shopify internally handles cancelling the previous plan. You simply need to direct the shop to the billing screen to accept the new charge.
+
+Programmatically, you can do this with the package's `BillingPlan` class.
+
+ 
