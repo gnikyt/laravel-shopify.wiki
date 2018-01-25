@@ -10,7 +10,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Flow](#flow)
 + [Grandfather Mode](#grandfather-mode)
 + [Model Methods](#model-methods)
-+ [Upgrading-or-Downgrading Plans](#upgrading-or-downgrading-plans)
++ [Upgrading or Downgrading Plans](#upgrading-or-downgrading-plans)
 
 ## Options / Setup
 
@@ -118,4 +118,21 @@ Shopify internally handles cancelling the previous plan. You simply need to dire
 
 Programmatically, you can do this with the package's `BillingPlan` class.
 
- 
+```php
+// ...
+use OhMyBrew\ShopifyApp\Libraries\BillingPlan;
+// ...
+$plan = new BillingPlan(ShopifyApp::shop(), 'recurring');
+$plan->setDetails(
+    [
+         'name'         => "Plan Name", // Example: "Super Plan!"
+         'price'        => 0.00, // Example: 15.00
+         'return_url'   => url(config('shopify-app.billing_redirect')),
+    ]
+);
+
+// Plan is ready, you must now redirect the user to the billing screen, an example of doing this via the build-in view
+return view('shopify-app::billing.fullpage_redirect', [
+    'url' => $plan->getConfirmationUrl(),
+]);
+```
