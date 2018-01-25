@@ -1,5 +1,7 @@
 # Introduction
 
+![](https://user-images.githubusercontent.com/2420282/35354657-49c5a81a-0125-11e8-95bb-edd378b40e88.png)
+
 First of all, its best to read up on Shopify's [documentation](https://help.shopify.com/api/charging-for-your-app) to get to know how it works internally.
 
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
