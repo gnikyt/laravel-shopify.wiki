@@ -6,7 +6,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 
 ## Options
 
-Here is an example setup:
+Here is an example setup to get a basic app into billable mode:
 
 ```conf
 SHOPIFY_BILLING_ENABLED=1
@@ -55,6 +55,13 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 *Note: Its not recommended to change this unless you're using custom logic or overriding the billing controller.*
 
-## Setup
+## Flow
 
-Open your `.env` (or `.env.test`/`.env.development`) 
+Once you've set the required environment variables, you're ready to go. Here's how the flow works:
+
+1. Shop installs the app
+2. Shop accepts the app
+3. Shop is presented with the billing screen to accept or decline
+    * 3a. If they accept, charge is activated, charge ID is saved to database, shop is sent to your app's homepage
+    * 3b. If they decline, charge is marked declined, shop is sent to error screen saying they did not pay.
+
