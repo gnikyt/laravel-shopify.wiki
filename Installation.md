@@ -1,5 +1,7 @@
 *For v2.0.0, for v1.x.x [click here](#installation---v1.x.x).*
 
+***
+
 First off, the best way is to use Composer to grab the code:
 
 `composer require ohmybrew/laravel-shopify`
