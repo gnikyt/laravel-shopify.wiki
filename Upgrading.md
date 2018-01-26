@@ -1,4 +1,4 @@
-## v1.x.x -> v2.0.0
+## v1.x.x => v2.0.0
 
 No internal code upgrades are required. This release adds billing features for apps.
 
