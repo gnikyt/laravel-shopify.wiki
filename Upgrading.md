@@ -2,6 +2,8 @@
 
 No internal code upgrades are required. This release adds billing features for apps.
 
+Simply upgrade the version in your composer file.
+
 To enable billing feature on existing installs of this package:
 
 Open `app/Http/Kernel.php` find `routeMiddleware` array. Add a new line with:
