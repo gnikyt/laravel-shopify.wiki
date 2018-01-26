@@ -46,6 +46,7 @@ Open `app/Http/Kernel.php` find `routeMiddleware` array. Add a new line with:
 'auth.shop' => \OhMyBrew\ShopifyApp\Middleware\AuthShop::class,
 'auth.webhook' => \OhMyBrew\ShopifyApp\Middleware\AuthWebhook::class,
 'auth.proxy' => \OhMyBrew\ShopifyApp\Middleware\AuthProxy::class,
+'billable' => \OhMyBrew\ShopifyApp\Middleware\Billable::class,
 ```
 
 ***
@@ -80,7 +81,9 @@ php artisan migrate
 php artisan vendor:publish
 ```
 
-You're now able to access config in `config/shopify-app.php`. Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, and `api_scopes` to generate a working app. Items like `webhooks` and `scripttags` are completely optional depending on your app requirements.
+You're now able to access config in `config/shopify-app.php`.
+
+Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, and `api_scopes` to generate a working app. Items like `webhooks` and `scripttags` are completely optional depending on your app requirements. As well, anything to do with billing is also optional, and is disabled by default.
 
 Its recommended you use an env file for the configuration.
 
