@@ -1,6 +1,6 @@
 ## v1.x.x => v2.0.0
 
-No internal code upgrades are required. This release adds billing features for apps.
+No internal code upgrades are required.
 
 Simply upgrade the version in your composer file.
 
