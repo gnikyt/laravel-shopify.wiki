@@ -11,6 +11,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Grandfather Mode](#grandfather-mode)
 + [Model Methods](#model-methods)
 + [Upgrading or Downgrading Plans](#upgrading-or-downgrading-plans)
++ [Billable Middleware](#billable-middleware)
 
 ## Options / Setup
 
@@ -138,4 +139,25 @@ $plan->setDetails(
 return view('shopify-app::billing.fullpage_redirect', [
     'url' => $plan->getConfirmationUrl(),
 ]);
+```
+
+## Billable Middleware
+
+It will check first if billing is enabled. If it is enabled... it will check if the shop has a `charge_id` or if the shop is grandfathered in to let them through to the route. If the shop have no `charge_id` and are not a grandfather, the shop is sent to the billing controller to pay.
+
+If billing is not enabled, it simply skips all checks and lets the shop through.
+
+### Usage
+
+Currently its used only on the app's home route. In most cases, this is all you will need because every time a shop clicks your app from their Shopify admin, it will go through to the home route by default which includes the shop authorization middleware, and the billable middleware.
+
+If you'd like to use it on more routes, here's an example usage:
+
+```php
+Route::get(
+    '/settings',
+    'App\Controllers\SettingsController@index'
+)
+->middleware(['auth.shop', 'billable']) // <---
+->name('settings');
 ```
