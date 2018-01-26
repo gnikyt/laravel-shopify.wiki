@@ -16,11 +16,12 @@
 ## Other Topics
 
 - [[Changelog]]
+- [[Upgrading]]
 - [[Testing]]
 - [[Developing locally|Developing-Locally]]
+- [[Creating a billable app|Creating-a-Billable-App]]
 - [[Creating application proxies|App-Proxies]]
 - [[Creating and handling webhooks|Creating-Webhooks]]
 - [[Overriding and extending this package|Overriding-and-Extending]]
 - [[How shop installation & authentication works internally|Shop-Installation-and-Authentication-Process]]
 - [[After authentication job|After-Authentication-Job]]
-- [[Creating a billable app|Creating-a-Billable-App]]
