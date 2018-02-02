@@ -1,4 +1,4 @@
-## v2.0.0 (unreleased)
+## v2.0.0
 
 + Added ability for billable applications through simple configuration
 + Apps can now easily charge either single or recurring applications charges
