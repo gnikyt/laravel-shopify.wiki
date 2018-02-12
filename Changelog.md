@@ -1,3 +1,8 @@
+## v2.0.1
+
++ Fix for issue #14 for webhook causing CSRF issue (moved route to API group)
++ Fix to allow for 5.6 of Laravel to be installed through Composer from pull #13 (@c4l3b)
+
 ## v2.0.0
 
 + Added ability for billable applications through simple configuration
