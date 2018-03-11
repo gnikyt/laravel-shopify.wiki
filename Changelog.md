@@ -1,3 +1,8 @@
+## v2.1.0
+
++ Added ability to disable ESDK (which is enabled by default) (see [configuration](https://github.com/ohmybrew/laravel-shopify/wiki/Installation#esdk--legacy) for disabling) (issue #16)
++ Automatic header handling for ESDK mode through the middleware
+
 ## v2.0.1
 
 + Fix for issue #14 for webhook causing CSRF issue (moved route to API group)
