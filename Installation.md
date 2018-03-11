@@ -104,3 +104,7 @@ https://(your-domain).com/authenticate
 ```
 
 The `callback URL` will point to the home route, while the `redirect_uri` will point to the authentication route.
+
+##### ESDK & Legacy
+
+By default ESDK is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_ESDK_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any ESDK modes.
