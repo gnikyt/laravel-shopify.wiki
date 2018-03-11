@@ -1,4 +1,4 @@
-*For v2.0.0, for v1.x.x [click here](#installation---v1.x.x).*
+*For v2.x.x, for v1.x.x [click here](#installation---v1.x.x).*
 
 ***
 
