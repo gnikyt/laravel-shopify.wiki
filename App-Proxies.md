@@ -2,28 +2,46 @@ App proxies are way for your app to display content directly inside a shop with 
 
 Shopify makes a request to the app, this package will verify the request, you can then return any content you wish to display inside the shop.
 
-## Creating an App Proxy Controller
+## Shopify Setup
+
+1. Visit your app in the Shopify Dashboard
+2. Click `Extensions`
+3. Scroll down to `Application Proxy`
+4. Enter the handle (example: apps/proxy, or tools/your-app, etc)
+5. Enter the URL to the proxy route of your applicatioin
+6. Hit save
+
+## Creating an App Proxy: Controller Method
+
+### Proxy Controller
 
 `php artisan make:controller appProxy`
 
 This will create a file `AppProxy.php` in `app/Http/Controllers`.
 
-## Route Entry
+### Route Entry
 
 Open `app/routes/web.php` and create a new GET entry to point to the newly created controller.
 
 ```php
-    Route::get(
-        '/proxy',
-        'AppProxyController@index'
-    )
-    ->middleware('auth.proxy')
-    ->name('proxy');
+    Route::get('/proxy', 'AppProxyController@index')->middleware('auth.proxy');
 ```
 
 This will point `/proxy` to `AppProxyController` and it's method `index`. The key here is the use of the `auth.proxy` middleware which will take care of validating the proxy signature before sending the request to the controller.
 
 You're now free to create an app proxy entry in your app's configuration in the partner dashboard, point the URL to your new proxy route, example: `https://your-domain.com/proxy`.
+
+## Creating an App Proxy: Simple Method
+
+At its basics, you can simply open `routes/web.php` and add this:
+
+```php
+    Route::get('/proxy', function () {
+        return response('Hello, world!')->withHeaders(['Content-Type' => 'application/liquid']);
+    })->middleware('auth.proxy');
+```
+
+Now, when visiting the proxy URL on your shop, you should see "Hello, world!" embedded into your Shopify theme.
 
 ## Notes
 
