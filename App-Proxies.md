@@ -24,7 +24,7 @@ This will create a file `AppProxy.php` in `app/Http/Controllers`.
 Open `app/routes/web.php` and create a new GET entry to point to the newly created controller.
 
 ```php
-    Route::get('/proxy', 'AppProxyController@index')->middleware('auth.proxy');
+Route::get('/proxy', 'AppProxyController@index')->middleware('auth.proxy');
 ```
 
 This will point `/proxy` to `AppProxyController` and it's method `index`. The key here is the use of the `auth.proxy` middleware which will take care of validating the proxy signature before sending the request to the controller.
@@ -36,9 +36,9 @@ You're now free to create an app proxy entry in your app's configuration in the 
 At its basics, you can simply open `routes/web.php` and add this:
 
 ```php
-    Route::get('/proxy', function () {
-        return response('Hello, world!')->withHeaders(['Content-Type' => 'application/liquid']);
-    })->middleware('auth.proxy');
+Route::get('/proxy', function () {
+   return response('Hello, world!')->withHeaders(['Content-Type' => 'application/liquid']);
+})->middleware('auth.proxy');
 ```
 
 Now, when visiting the proxy URL on your shop, you should see "Hello, world!" embedded into your Shopify theme.
