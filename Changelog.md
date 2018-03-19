@@ -1,3 +1,7 @@
+## v2.1.1
+
++ Solves edge cases for items like issue #18 where session authentication gets axed before the redirection, it is now moved to use HTTP params instead of session
+
 ## v2.1.0
 
 + Added ability to disable ESDK (which is enabled by default) (see [configuration](https://github.com/ohmybrew/laravel-shopify/wiki/Installation#esdk--legacy) for disabling) (issue #16)
