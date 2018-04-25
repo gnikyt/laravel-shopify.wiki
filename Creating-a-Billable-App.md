@@ -64,6 +64,16 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 *Note: Its not recommended to change this unless you're using custom logic or overriding the billing controller.*
 
+#### billing_capped_amount (optional)
+
+`SHOPIFY_BILLING_CAPPED_AMOUNT=100.00`
+
+*Note: `billing_terms` must be set when using `billing_capped_amount`.*
+
+#### billing_terms (optional)
+
+`SHOPIFY_BILLING_TERMS="$1 for 50 emails."`
+
 ## Flow
 
 Once you've set the required environment variables, you're ready to go.
