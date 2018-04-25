@@ -1,3 +1,7 @@
+## 2.2.0
+
++ Adds support for passing UsageCharge API details (capped_amount, terms) to the billing screen (issue #21)
+
 ## v2.1.1
 
 + Solves edge cases for items like issue #18 where session authentication gets axed before the redirection, it is now moved to use HTTP params instead of session
