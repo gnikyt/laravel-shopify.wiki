@@ -1,3 +1,8 @@
+## 2.3.0
+
++ Updates underlying Shopify API to allow for both REST and GraphQL calls (which is in BETA by Shopify) (ohmybrew/basic-shopify-api@1.x -> ohmybrew/basic-shopify-api@3.0.0)
++ No breaking changes should occur as the underlying library for the Shopify API remains the same
+
 ## 2.2.0
 
 + Adds support for passing UsageCharge API details (capped_amount, terms) to the billing screen (issue #21)
