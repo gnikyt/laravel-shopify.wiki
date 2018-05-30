@@ -25,3 +25,4 @@
 - [[Overriding and extending this package|Overriding-and-Extending]]
 - [[How shop installation & authentication works internally|Shop-Installation-and-Authentication-Process]]
 - [[After authentication job|After-Authentication-Job]]
+- [[GDPR Compliance|GDPR]]
