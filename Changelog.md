@@ -1,3 +1,7 @@
+## 2.3.1
+
++ Modified `AuthShop` middleware to check for a missing shop access token, and redirect to auth process if missing. Fix for issue #29.
+
 ## 2.3.0
 
 + Updates underlying Shopify API to allow for both REST and GraphQL calls (which is in BETA by Shopify) (ohmybrew/basic-shopify-api@1.x -> ohmybrew/basic-shopify-api@3.0.0)
