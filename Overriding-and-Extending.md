@@ -17,8 +17,7 @@ To override the homepage route to point to your controller you can add the follo
 
 If you're overriding routes, be sure to open `config/app.php` and move this package's provider to be after Laravel's provider. Example:
 
-```
-php
+```php
 App\Providers\RouteServiceProvider::class,
 \OhMyBrew\ShopifyApp\ShopifyAppProvider::class,
 ```
