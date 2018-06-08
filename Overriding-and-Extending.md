@@ -5,12 +5,10 @@ Because our provider is loaded before the app providers, you're free to use your
 To override the homepage route to point to your controller you can add the following to `routes/web.php`:
 
 ```php
-    Route::get(
-        '/',
-        'App\Http\Controllers\HomeController@index'
-    )
-    ->middleware('auth.shop')
-    ->name('home');
+Route::get(
+    '/',
+    'App\Http\Controllers\HomeController@index'
+)->middleware('auth.shop')->name('home');
 ```
 
 `/` will now point to your `HomeController` where you can return your own code/view or optionally extend `\OhMyBrew\ShopifyApp\Controllers\HomeController` or extend the trait. For a list of traits see `src/ShopifyApp/Traits` directory of this repository.
