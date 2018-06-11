@@ -68,7 +68,7 @@ For more information on creating webhooks, see [[Creating Webhooks]] of this wik
 ### Migrations
 
 ```bash
-php artisan migrate
+php artisan vendor:publish --tag=migrations && php artisan migrate
 ```
 
 ***
@@ -78,7 +78,7 @@ php artisan migrate
 #### Package
 
 ```bash
-php artisan vendor:publish
+php artisan vendor:publish --tag=config
 ```
 
 You're now able to access config in `config/shopify-app.php`.
