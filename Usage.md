@@ -16,3 +16,11 @@ ShopifyApp::shop()
 $shop = ShopifyApp::shop();
 $shop->api()->request(...);
 ```
+
+Example:
+
+```php
+$shop = ShopifyApp::shop();
+$request = $shop->api()->request('GET', '/admin/shop.json');
+echo $request->body->shop->name;
+```
