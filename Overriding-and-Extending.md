@@ -13,11 +13,11 @@ Route::get(
 
 `/` will now point to your `HomeController` where you can return your own code/view or optionally extend `\OhMyBrew\ShopifyApp\Controllers\HomeController` or extend the trait. For a list of traits see `src/ShopifyApp/Traits` directory of this repository.
 
-If you're overriding routes, be sure to open `config/app.php` and move this package's provider to be after Laravel's provider. Example:
+If you're overriding routes, be sure to open `config/app.php` and move this package's provider to be before Laravel's provider. Example:
 
 ```php
-App\Providers\RouteServiceProvider::class,
 \OhMyBrew\ShopifyApp\ShopifyAppProvider::class,
+App\Providers\RouteServiceProvider::class,
 ```
 
 ## Views
