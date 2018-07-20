@@ -111,19 +111,34 @@ $shop->grandfathered = 1;
 $shop->save();
 ```
 
-## Model Methods
+## Tracking
 
-### isPaid()
+The package is setup to track (initial) charges. If you setup billing as one-time or recurring for your app, the package will create a charge in the charges table tied to the app. This way, if the shop uninstalled during a trial period and you have the app/uninstalled webhook enabled, it will cancel the charge for the shop. If the shop trys to reinstall shortly after, the package will know, and adjust the trail days for you. This way, a shop can not bypass the trial period.
 
-`$shop->isPaid()` will return true or false if a shop has a `charge_id` in the database.
+### Creating a Charge
 
-Also accessible: `$shop->charge_id` to get the raw charge ID.
+If you need to create a charge (maybe for usage charges, etc) you can do so via:
 
-### isGrandfathered()
+```php
+use Carbon\Carbon;
+use OhMyBrew\ShopifyApp\Models\Charge;
 
-`$shop->isGrandfathered()` will return true or false if a shop is grandfathered in.
+// ...
+$charge = new Charge;
+$charge->charge_id = (response from charging using API);
+$charge->test = (false|true); // only applicable to one-time or reccuring
+$charge->status = '...';
+$charge->type = (1|2|3|4); // Charge::CHARGE_RECURRING = 1, Charge::CHARGE_ONETIME = 2, Charge::CHARGE_USAGE = 3, Charge::CHARGE_CREDIT = 4
+$charge->price = (float);
+$charge->trial_days = (int);
+$charge->trial_ends_on = (response from API);
+$charge->shop_id = (shop's ID);
+$charge->save();
+```
 
-## Upgrading or Downgrading Plans
+The charge model uses the same fields as Shopify's API, so feel free to make a request to the API and fill in the values applicable to the type of charge you're issuing.
+
+## Upgrading or Downgrading Plans (recurring/one-time)
 
 Shopify internally handles cancelling the previous plan. You simply need to direct the shop to the billing screen to accept the new charge.
 
