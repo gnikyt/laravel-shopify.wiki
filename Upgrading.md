@@ -1,3 +1,15 @@
+## v2.x.x => v3.0.0
+
+Breaking changes.
+
+1. Run migrations which will remove `charge_id` from the Shop table and create a `charges` table:
+
+`php artisan vendor:publish --tag=migrations` and `php artisan migrate`
+
+2. Review the installation guide of the wiki (theres a new section on enabling an optional app/uninstalled webhook job).
+
+That's it. There's currently no script to convert the old `charge_id` into the charges table for the shops. You can view our wiki on creating a charge under the billing section and manually write a migration script in the meantime.
+
 ## v1.x.x => v2.0.0
 
 No internal code upgrades are required.
