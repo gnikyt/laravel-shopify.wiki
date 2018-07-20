@@ -20,6 +20,7 @@
 - [[Testing]]
 - [[Developing locally|Developing-Locally]]
 - [[Creating a billable app|Creating-a-Billable-App]]
+- [[App Uninstall Handling|App-Uninstall-Handling]]
 - [[Creating application proxies|App-Proxies]]
 - [[Creating and handling webhooks|Creating-Webhooks]]
 - [[Overriding and extending this package|Overriding-and-Extending]]
