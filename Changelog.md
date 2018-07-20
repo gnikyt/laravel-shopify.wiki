@@ -1,3 +1,13 @@
+## 3.0.0
+*Breaking release*
+
++ Focused release on tracking charges (for trial purposes mainly) for issues #25
++ `charge_id` is removed from the Shop table and instead, a `charges` tables is created which is a many-to-one relation to the shop
++ Charges can now be tracked to the shop, if a shop uninstalls during a trial period and attempts to reinstall, they will get adjusted dates
++ Soft deleting of shops and charges is now supported
++ New webhook (not enabled by default) is setup to support soft delete and the charges, as well as mark the current charge (if one) as cancelled
++ Several other improvements
+ 
 ## 2.3.1
 
 + Modified `AuthShop` middleware to check for a missing shop access token, and redirect to auth process if missing. Fix for issue #29.
