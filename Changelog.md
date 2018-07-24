@@ -1,3 +1,7 @@
+## 3.0.1
+
++ Added ability to use `ShopifyApp:shop` to fix issue #56
+
 ## 3.0.0
 *Breaking release*
 
@@ -7,7 +11,11 @@
 + Soft deleting of shops and charges is now supported
 + New webhook (not enabled by default) is setup to support soft delete and the charges, as well as mark the current charge (if one) as cancelled
 + Several other improvements
- 
+
+## 2.3.2
+
++ Added backport fix for issue #56 to allow for `ShopifyApp::shop` to be used in proxy requests.
+
 ## 2.3.1
 
 + Modified `AuthShop` middleware to check for a missing shop access token, and redirect to auth process if missing. Fix for issue #29.
