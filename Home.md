@@ -18,6 +18,9 @@
 - [[Changelog]]
 - [[Upgrading]]
 - [[Testing]]
+- [[Roadmap]]
+
+## How-Tos / Information
 - [[Developing locally|Developing-Locally]]
 - [[Creating a billable app|Creating-a-Billable-App]]
 - [[App Uninstall Handling|App-Uninstall-Handling]]
