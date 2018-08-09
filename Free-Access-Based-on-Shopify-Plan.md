@@ -1,4 +1,4 @@
-As raised in issue [#63](https://github.com/ohmybrew/laravel-shopify/issues/63), some paid apps may require a shop to gain free access during install, plans like staff or affiliate.
+As raised in issue [#63](https://github.com/ohmybrew/laravel-shopify/issues/63), some paid apps may require a shop to gain free access during install. Plans such as Shopify staff or affiliates.
 
 You may utilize the [[After Authentication Job|After-Authentication-Job]] to accomplish this.
 
@@ -60,9 +60,9 @@ class AfterAuthenticateJob
 }
 ```
 
-Simply modify the second `if` statement in the `handle()` method to check which plans you want to allow free access on install, and you're done.
+Simply modify the second `if` statement in the `handle()` method to check which plans you wish to allow free access on install, and you're done.
 
-[@tobiasdalhof](https://github.com/ohmybrew/laravel-shopify/issues/63#issuecomment-411315096) has found the following plans for a Shopify store, as a reference:
+[@tobiasdalhof](https://github.com/ohmybrew/laravel-shopify/issues/63#issuecomment-411315096) has found the following plans for Shopify stores, as a reference:
 
 ```
 "affiliate",
@@ -97,13 +97,13 @@ Simply modify the second `if` statement in the `handle()` method to check which 
 
 ## Flow
 
-With the job enabled and set to run inline, it will fire on every initial auth action; which happens on install, or when clicking the app from the Apps dashboard.
+With the job enabled and set to run inline... it will fire on every initial auth action; which happens on install, or when clicking the app from the Apps dashboard.
 
-This job will fire directly after auth and before the billing screen, so it will check the shop's plan and if it matches, it will set the shop as `grandfathered` so it will always skip billing.
+This job will fire *directly after auth and before the billing screen*, it will check if the shop's plan matches, and if so, it will set the shop as `grandfathered` to ensure the shop skips the billing process always.
 
 ## Notes
 
-Since this job will fire every auth and not just once, you may wish to implement logic to prevent it from running more than once. You can do it a number of ways, but a couple suggestions (untested):
+Since this job will fire every auth and not just once, you may wish to implement logic to prevent it from running more than once. You can do it with a number of ways, but a couple suggestions (untested):
 
 ### a) Check the created time of the shop is equal to today, if so, run the code, example:
 
