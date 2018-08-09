@@ -46,3 +46,4 @@
 ### Misc.
 
 - [[GDPR Compliance|GDPR]]
+- [[Free access based on Shopify store's plan|free-access-based-on-shopify-plan]]
