@@ -108,6 +108,10 @@ Since this job will fire every auth and not just once, you may wish to implement
 ### a) Check the created time of the shop is equal to today, if so, run the code, example:
 
 ```php
+    # ...
+    use Carbon\Carbon;
+    # ...
+
     # Modify handle in App\Jobs\AfterAuthenticateJob
     public function handle()
     {
