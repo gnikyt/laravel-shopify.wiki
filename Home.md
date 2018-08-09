@@ -21,12 +21,28 @@
 - [[Roadmap]]
 
 ## How-Tos / Information
+
+### Development
+
 - [[Developing locally|Developing-Locally]]
-- [[Creating a billable app|Creating-a-Billable-App]]
-- [[App Uninstall Handling|App-Uninstall-Handling]]
-- [[Creating application proxies|App-Proxies]]
-- [[Creating and handling webhooks|Creating-Webhooks]]
-- [[Overriding and extending this package|Overriding-and-Extending]]
 - [[How shop installation & authentication works internally|Shop-Installation-and-Authentication-Process]]
+- [[Overriding and extending this package|Overriding-and-Extending]]
+
+### Billing
+
+- [[Creating a billable app|Creating-a-Billable-App]]
+- [[Multiple billing plans|Multiple-billing-plans]] (coming soon)
+
+### Webhooks / Jobs
+
+- [[App Uninstall Handling|App-Uninstall-Handling]]
+- [[Creating and handling webhooks|Creating-Webhooks]]
 - [[After authentication job|After-Authentication-Job]]
+
+### Proxies
+
+- [[Creating application proxies|App-Proxies]]
+
+### Misc.
+
 - [[GDPR Compliance|GDPR]]
