@@ -4,7 +4,7 @@ You may utilize the [[After Authentication Job|After-Authentication-Job]] to acc
 
 ## Setup
 
-First, run through the [[After Authentication Job|After-Authentication-Job#setup]].
+First, run through the [[After Authentication Job|After-Authentication-Job#setup]] setup process.
 
 Be sure to set the config for the job to be `inline`, example: `'incline' => true`.
 
