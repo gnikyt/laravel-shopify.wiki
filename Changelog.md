@@ -1,3 +1,9 @@
+## 3.0.2
+
++ Merged PR #75 by @paulcanning to force auth redirect URLs to be secure for issue #68
++ Fix for issue #65 where `charge_id` was `int` and needed to be `bigint`
++ Fix for issue #60 where Laravel defaults to 120 minute cookie expire, is now set to expire on browser close
+
 ## 3.0.1
 
 + Added ability to use `ShopifyApp:shop` to fix issue #56
