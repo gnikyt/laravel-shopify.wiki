@@ -2,16 +2,17 @@
 
 Because our provider is loaded before the app providers, you're free to use your `routes/web.php` to override routes.
 
-To override the homepage route to point to your controller you can add the following to `routes/web.php`:
+To override the homepage route to point to your controller you can add the following to `routes/web.php`, example:
 
 ```php
+# Assumes you have a controller called "HomeController"
 Route::get(
     '/',
     'App\Http\Controllers\HomeController@index'
-)->middleware('auth.shop')->name('home');
+)->middleware(['auth.shop', 'billable'])->name('home');
 ```
 
-`/` will now point to your `HomeController` where you can return your own code/view or optionally extend `\OhMyBrew\ShopifyApp\Controllers\HomeController` or extend the trait. For a list of traits see `src/ShopifyApp/Traits` directory of this repository.
+`/` will now point to your own controller `HomeController`. Now, you can add your own methods/views. Keep in mind, to extend the base layout as it contains all ESDK setup, example: `@extends('shopify-app::layouts.default')`.
 
 If you're overriding routes, be sure to open `config/app.php` and move this package's provider to be before Laravel's provider. Example:
 
