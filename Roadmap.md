@@ -1,3 +1,6 @@
+## #80 - Allow for getting API results of a charge
+Modify the Charge model to grab the shop, run the applicable API call.
+
 ## #61 - Multiple billing plan support; Status: Planning
 Modify code to support plans through config, this may be a breaking release.
 
