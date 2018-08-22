@@ -5,10 +5,10 @@ Because our provider is loaded before the app providers, you're free to use your
 To override the homepage route to point to your controller you can add the following to `routes/web.php`, example:
 
 ```php
-# Assumes you have a controller called "HomeController"
+# Assumes you have a controller called "HomeController" (App\Http\Controllers\HomeController)
 Route::get(
     '/',
-    'App\Http\Controllers\HomeController@index'
+    'HomeController@index'
 )->middleware(['auth.shop', 'billable'])->name('home');
 ```
 
