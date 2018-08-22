@@ -1,4 +1,7 @@
-## #80 - Allow for getting API results of a charge
+## #81 - Auto-discovery support; Status: Implementing
+Shorten the install process by auto discovery.
+
+## #80 - Allow for getting API results of a charge; Status: Implementing
 Modify the Charge model to grab the shop, run the applicable API call.
 
 ## #61 - Multiple billing plan support; Status: Planning
