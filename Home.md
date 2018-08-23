@@ -2,8 +2,7 @@
 
 - [[Requirements]]
 - [[Installation]]
-  - [[Providers|Installation#providers]]
-  - [[Facades|Installation#facades]]
+  - [[Providers & Facades|Installation#providers--facades]]
   - [[Middlewares|Installation#middlewares]]
   - [[Jobs|Installation#jobs]]
   - [[Migrations|Installation#migrations]]
