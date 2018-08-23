@@ -20,3 +20,7 @@ This will create a webhook job: `App/Jobs/CustomersRedactJob`. You're now free t
 2. Click the *App Setup* link from the top toolbar
 3. Scroll down to *Mandatory Webhooks*
 4. Enter `https://(your-domain).com/webhook/shop-redact` and `https://(your-domain).com/webhook/customers-redact`
+
+## Notes
+
+**Do not** register the webhook in your `config/shopify-app.php`, the URL(s) you used your app's settings page from the activation step above, will automatically fire by Shopify.
