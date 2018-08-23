@@ -8,31 +8,11 @@ First off, the best way is to use Composer to grab the code:
 
 This will download `laravel-shopify` for Laravel >= `5.5`.
 
-### Providers
+### Providers & Facades
 
-Open `config/app.php` find `providers` array. Find a line with:
+With Laravel's auto-discover feature, this is handled for you on install.
 
-```php
-App\Providers\RouteServiceProvider::class,
-```
-
-Before it, add a new line with:
-
-```php
-\OhMyBrew\ShopifyApp\ShopifyAppProvider::class,
-```
-
-*Note*: This package has a built in `/` (home) route.
-
-***
-
-### Facades
-
-Open `config/app.php` find `aliases` array. Add a new line with:
-
-```php
-'ShopifyApp' => \OhMyBrew\ShopifyApp\Facades\ShopifyApp::class,
-```
+Please note, to see this packages' "success page", you will need to open `routes/web.php` and comment out the home route. You are free to also leave it, and build your own route (see [[Override and Extending|Overriding-and-Extending#controllers--routes]])
 
 ***
 
