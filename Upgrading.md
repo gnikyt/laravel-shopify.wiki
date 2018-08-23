@@ -1,3 +1,13 @@
+## v3.x.x => v3.1.0
+
+1. Remove the facade entry for this package in `config/app.php` under the facades array (now handled by auto-discovery).
+
+2. Remove the provider entry for this package in `config/app.php` under the providers array (now handled by auto-discovery).
+
+3. Run the migrations to change the `charges` table's `charge_id` column from `int` to `bigint` via:
+
+`php artisan vendor:publish --tag=migrations` and `php artisan migrate`
+
 ## v2.x.x => v3.0.0
 
 Breaking changes.
