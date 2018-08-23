@@ -1,3 +1,5 @@
+*Please refer to the [[Upgrading]] doc as well.*
+
 ## 3.1.0
 
 + Ability to retrieve charge data from Shopify for a charge via `$charge->retrieve()` for single/recurring/credit type charges
