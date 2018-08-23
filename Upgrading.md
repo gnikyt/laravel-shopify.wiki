@@ -1,3 +1,5 @@
+*Please refer to the [[Changelog]] doc as well.*
+
 ## v3.x.x => v3.1.0
 
 1. Remove the facade entry for this package in `config/app.php` under the facades array (now handled by auto-discovery).
