@@ -14,14 +14,14 @@ ShopifyApp::shop()
 ```php
 // Returns instance of \OhMyBrew\BasicShopifyAPI (ohmybrew/basic-shopify-api)
 $shop = ShopifyApp::shop();
-$shop->api()->request(...);
+$shop->api()->rest(...);
 ```
 
 Example:
 
 ```php
 $shop = ShopifyApp::shop();
-$request = $shop->api()->request('GET', '/admin/shop.json');
+$request = $shop->api()->rest('GET', '/admin/shop.json');
 echo $request->body->shop->name;
 ```
 
@@ -34,5 +34,5 @@ Example:
 ```php
 $shop = ShopifyApp::shop();
 $charge = $shop->charges()->get()->last();
-print_r($charge->retrieve); // Returns an object of the API data for the charge
+print_r($charge->retrieve()); // Returns an object of the API data for the charge
 ```
