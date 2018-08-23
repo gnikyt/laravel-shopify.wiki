@@ -1,3 +1,11 @@
+## 3.1.0
+
++ Ability to retrieve charge data from Shopify for a charge via `$charge->retrieve()` for single/recurring/credit type charges
++ Set previous charge to cancelled on new charge #79
++ Auto discovery support for provider and facade #81
++ Tracking previous request URL to prevent always redirecting to home app route for every auth #85
++ Full page redirect for auth now uses non-escaped Blade variables to prevent double encoding
+
 ## 3.0.2
 
 + Merged PR #75 by @paulcanning to force auth redirect URLs to be secure for issue #68
