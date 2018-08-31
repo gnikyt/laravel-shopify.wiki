@@ -25,7 +25,7 @@ To create a namespace for an app, you simply need to modify your configuration. 
     'namespace' => env('SHOPIFY_APP_NAMESPACE', null),
 ```
 
-You can simply replace this value with a string, or add `SHOPIFY_APP_NAMESPACE=xxxxx` to your environment file.
+You can replace this value with a string directly, or add `SHOPIFY_APP_NAMESPACE=xxxxx` to your environment file.
 
 ## Finding All Shop Instances
 
