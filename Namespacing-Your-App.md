@@ -29,7 +29,7 @@ You can replace this value with a string directly, or add `SHOPIFY_APP_NAMESPACE
 
 ## Finding All Shop Instances
 
-By default, all queries on the database for the app are scoped to the current namespace for the shop. If you'd like to check all instances across all namespaces for a shop, simply remove the global scope on the call, example:
+By default, all queries on the database for the app are scoped to the current namespace for the shop. If you'd like to check all instances across all namespaces for a shop, you will need to remove the global scope on the query call, example:
 
 ```php
 use OhMyBrew\ShopifyApp\Models\Shop;
