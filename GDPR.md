@@ -84,6 +84,12 @@ When a customer requests their data from a store owner, Shopify sends a payload 
 
 You must confirm your receipt of the redaction request by responding with a 200 series status code, and complete the action within 30 days of receipt. It is your responsibility to send the data to the shop owner.
 
+### Setup
+
+`php artisan shopify-app:make:webhook CustomersDataRequestJob customers/data_request`
+
+This will create a webhook job: `App/Jobs/CustomersDataRequestJob`. You're now free to modify the webhook job and use it to gather information for the shop owner.
+
 ## Activation of Webhooks
 
 1. Visit your partner dashboard and select your app
