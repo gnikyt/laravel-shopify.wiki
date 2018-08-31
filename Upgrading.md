@@ -1,5 +1,11 @@
 *Please refer to the [[Changelog]] doc as well.*
 
+## v3.1.x => v3.2.0
+
+1. Run the migrations to change the `shops` table and add `namespace` column:
+
+`php artisan vendor:publish --tag=migrations` and `php artisan migrate`
+
 ## v3.x.x => v3.1.0
 
 1. Remove the facade entry for this package in `config/app.php` under the facades array (now handled by auto-discovery).
