@@ -2,19 +2,89 @@ As per [Shopify guidelines](https://help.shopify.com/api/guides/gdpr-resources) 
 
 This package is remaining agnostic in this issue, but follow this guide to implement an easy solution.
 
-## Webhook Creation (shop/redact)
+## shop/redact
+
+### Information
+
+48 hours after a store owner uninstalls your app, Shopify sends you a shop/redact webhook. This webhook provides the store's shop_id and shop_domain so that you can erase the customer information for that store from your database.
+
+
+### Payload
+
+```json
+{
+    "shop_id": "<ID>",
+    "shop_domain": "<domain>"
+}
+```
+
+### Response
+
+You must confirm your receipt of the redaction request by responding with a 200 series status code, and complete the action within 30 days of receipt.
+
+### Setup
 
 `php artisan shopify-app:make:webhook ShopRedactJob shop/redact`
 
 This will create a webhook job: `App/Jobs/ShopRedactJob`. You're now free to modify the webhook job and use it to delete information about the shop.
 
-## Webhook Creation (customers/redact)
+## customers/redact
+
+### Information
+
+When a customer requests deletion of their data from a store owner, Shopify sends a payload on the customers/redact topic to the apps installed on that store. If your app has been granted access to the store's customers or orders, then you receive a redaction request webhook with the resource IDs that you need to redact or delete. In some cases, a customer record contains only the customer's email address.
+
+### Payload
+
+```json
+{
+  "shop_id": "<ID>",
+  "shop_domain": "<domain>",
+  "customer": {
+    "id": "<ID>",
+    "email": "<email>",
+    "phone": "<phone>"
+  },
+  "orders_to_redact": ["<order ID>", "<order ID>", "<order ID>"]
+}
+```
+
+### Response
+
+You must confirm your receipt of the redaction request by responding with a 200 series status code, and complete the action within 30 days of receipt.
+
+### Setup
 
 `php artisan shopify-app:make:webhook CustomersRedactJob customers/redact`
 
 This will create a webhook job: `App/Jobs/CustomersRedactJob`. You're now free to modify the webhook job and use it to delete information about customers.
 
-## Activation
+## customers/data_request
+
+### Information
+
+When a customer requests their data from a store owner, Shopify sends a payload on the customers/data_request topic to the apps installed on that store. If your app has been granted access to customers or orders, then you receive a data request webhook with the resource IDs of the data that you need to provide to the store owner. It's your responsibility to provide this data to the store owner directly. In some cases, a customer record contains only the customer's email address.
+
+### Payload
+
+```json
+{
+  "shop_id": "<ID>",
+  "shop_domain": "<domain>",
+  "customer": {
+    "id": "<ID>",
+    "email": "<email>",
+    "phone": "<phone>"
+  },
+  "orders_requested": ["<order ID>", "<order ID>", "<order ID>"]
+}
+```
+
+### Response
+
+You must confirm your receipt of the redaction request by responding with a 200 series status code, and complete the action within 30 days of receipt. It is your responsibility to send the data to the shop owner.
+
+## Activation of Webhooks
 
 1. Visit your partner dashboard and select your app
 2. Click the *App Setup* link from the top toolbar
