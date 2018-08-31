@@ -31,6 +31,7 @@
 
 - [[Creating a billable app|Creating-a-Billable-App]]
 - [[Multiple billing plans|Multiple-billing-plans]] (coming soon)
+- [[Custom Billing Declined Page|Custom-Billing-Declined-Page]]
 
 ### Webhooks / Jobs
 
