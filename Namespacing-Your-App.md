@@ -4,6 +4,8 @@ This package comes with an optional method for namespacing your app. Meaning, yo
 
 All shops when created get assigned a namespace through an Eloquent observer. By default, the namespace is null.
 
+Its a simple `namespace` column on the `shops` table.
+
 ## Setup
 
 To create a namespace for an app, you simply need to modify your configuration. As per `config/shopify-app.php`:
