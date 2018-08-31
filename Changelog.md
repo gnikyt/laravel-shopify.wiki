@@ -1,8 +1,15 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 3.2.0
+
++ Added ability for namespacing apps as per issue #91, multiple apps can now be installed for the same database
++ Migration was added to support namespacing, `namespace` is added to shops table
++ Observer (global) added to shop model to support namespacing so all new shops created automatically get assigned a namespace
++ Scope (global) added to the shop model to support namespacing so all calls on the model append a `where namespace = ?`
+
 ## 3.1.1
 
-+ Removing `shopify_token` on app uninstall to fix issue #90 
++ Removing `shopify_token` on app uninstall to fix issue #90
 
 ## 3.1.0
 
