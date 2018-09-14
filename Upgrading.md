@@ -1,5 +1,28 @@
 *Please refer to the [[Changelog]] doc as well.*
 
+## v3.1.x => v4.0.0
+
+Breaking changes. Can not guarentee full workability.
+
+1. Run the migrations, which will:
+    + Add `plan_id` to `shops` table
+    + Add `freemium` to `shops` table
+    + Add `plan_id` to `charges` table
+    + Create a `plans` table
+
+`php artisan vendor:publish --tag=migrations` and `php artisan migrate`
+
+2. Remove all billing environment values from your env file or `config/shopify-app.php` execept for:
+    + `billing_enabled`
+    + `billing_redirect`
+
+3. Add to `config/shopify-app.php`:
+    + `billing_freemium_enabled` with `true` or `false`
+
+4. Create a plan or migrate the existing one in your old config, to the database, with `on_install` set to `true`, see [wiki entry|Creating-a-Billable-App#creating-plans] for exact information
+
+5. Set all shops' `plan_id` in the database to the ID of the plan created in step 4
+
 ## v3.1.x => v3.2.0
 
 1. Run the migrations to change the `shops` table and add `namespace` column:

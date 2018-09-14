@@ -8,8 +8,10 @@ Handled in v3.1.0
 
 Handled in v3.1.0
 
-## #61 - Multiple billing plan support; Status: Planning
-Modify code to support plans through config, this may be a breaking release.
+## ~~#61 - Multiple billing plan support;~~ Status: Complete
+~~Modify code to support plans through config, this may be a breaking release.~~
+
+Handled in v4.0.0
 
 ## ~~#63 - Free access for staff and affiliates;~~ Status: Complete
 ~~Modify code to use an observer which is enabled/disabled via config allowing a shop to be set as a grandfather on install. This will not be a breaking release.~~

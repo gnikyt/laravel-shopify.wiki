@@ -1,5 +1,19 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.0.0
+*Breaking release*
+
++ Ability for multi-plan billing and usage charhes built-in
++ Plans are now stored in database (new `plans` table)
++ New `freemium` flag on `shops` table allowing a shop to use the app for "free"
++ New `plan_id` added to `shops` and `charges` tables so a charge and shop can be tied to a plan
++ Config entries modified for `config/shopify-app.php` to support new billing features
++ Charge creation on `BillingController` moved to `firstOrNew` instead of a new instance directly, solving #94
++ Default view added for declined charges or issues with charges, solving #96
++ Addition of `usageCharge` route on `BillingController` to automatically handle creation of usgae charges on a recurring charge, given values passed by get/post
++ `BillingPlan` modified to work with multiple plans
++ Added ability to define a default plan on install
+
 ## 3.2.0
 
 + Added ability for namespacing apps as per issue #91, multiple apps can now be installed for the same database

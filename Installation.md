@@ -1,4 +1,4 @@
-*For v3.1.x, for v3.x.x [[click here|installation---v3.x.x]].*
+*For v4.0.x, for v3.1.x [[click here|installation---v3.1.x]].*
 
 ***
 

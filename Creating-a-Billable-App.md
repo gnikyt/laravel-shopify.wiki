@@ -7,23 +7,22 @@ First of all, its best to read up on Shopify's [documentation](https://help.shop
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
 
 + [Options](#options--setup)
++ [Createing Plans](#creating-plans)
 + [Flow](#flow)
 + [Grandfather Mode](#grandfather-mode)
-+ [Model Methods](#model-methods)
++ [Freemium Mode](#freemium-mode)
 + [Upgrading or Downgrading Plans](#upgrading-or-downgrading-plans)
++ [Usage Charges](#usage-charges)
 + [Billable Middleware](#billable-middleware)
 
 ## Options / Setup
+
+*Note: Below are examples all based on env variables, you're free to use the standard `config/shopify-app.php` file as well*
 
 Here is an example setup to get a basic app into billable mode:
 
 ```conf
 SHOPIFY_BILLING_ENABLED=1
-SHOPIFY_BILLING_TYPE=recurring
-SHOPIFY_BILLING_PLAN="Demo Plan"
-SHOPIFY_BILLING_TEST=1
-SHOPIFY_BILLING_PRICE=15.00
-SHOPIFY_BILLING_TRIAL_DAYS=14
 ```
 
 Here is an explanation of the configuration, many are already set with sane-defaults:
@@ -34,29 +33,11 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 `SHOPIFY_BILLING_ENABLED=1` to enable billing state for application
 
-#### billing_type (required)
+#### billing_freemium_enabled
 
-`SHOPIFY_BILLING_TYPE=recurring` for recurring monthly billing (default)
+`SHOPIFY_BILLING_FREEMIUM_ENABLED=0` to disallow freemium use (default)
 
-`SHOPIFY_BILLING_TYPE=single` for a one-time charge
-
-#### billing_plan (optional)
-
-`SHOPIFY_BILLING_PLAN="Your plan name"` for a plan name to display to the customer
-
-#### billing_price (required)
-
-`SHOPIFY_BILLING_PRICE=0.00` for a price of the plan
-
-#### billing_trial_days (optional)
-
-`SHOPIFY_BILLING_TRIAL_DAYS=0` for number of days for trial (default: 7)
-
-#### billing_test (optional)
-
-`SHOPIFY_BILLING_TEST=0` to disable testing mode (default)
-
-`SHOPIFY_BILLING_TEST=1` to enable testing mode
+`SHOPIFY_BILLING_FREEMIUM_ENABLED=1` to enable freemium use (skip billing section for a plan on install)
 
 #### billing_redirect (required)
 
@@ -64,15 +45,31 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 *Note: Its not recommended to change this unless you're using custom logic or overriding the billing controller.*
 
-#### billing_capped_amount (optional)
+## Creating Plans
 
-`SHOPIFY_BILLING_CAPPED_AMOUNT=100.00`
+All plans are stored in the `plans` table.
 
-*Note: `billing_terms` must be set when using `billing_capped_amount`.*
+### Values
 
-#### billing_terms (optional)
++ `type`; either `1` for recurring, `2` for single (required)
++ `name`; the name of the plan (required)
++ `price`; the price of the plan (required)
++ `capped_amount`; the maximum the plan will charge the shop for usage charges (required only for recurring type plans and if you plan to issue usage charges)
++ `terms`; the terms to display for the usage charge/capped_amount (required only for recurring type plans and if you plan to issue usage charges)
++ `trial_days`; number of trial days for your plan
++ `test`; boolean value of if the plan is test mode or not (good for development)
++ `on_install`; boolean value of if this plan will be presented on install (only one plan can have `on_install` as `true`)
 
-`SHOPIFY_BILLING_TERMS="$1 for 50 emails."`
+### Example Setup
+
+```sql
+# Create a recurring "Demo" plan for $5.00, which will be presented on install to the shop and have the ability to issue usage charges to a maximum of $10.00
+INSERT INTO `plans` (`type`, `name`, `price`, `capped_amount`, `terms`, `trials_days`, `test`, `on_install`) VALUSE (1, 'Demo', 5.00, 10.00, 'Demo terms', 7, false, true);
+```
+
+### On-Install
+
+Its important to flag one plan's `on_install` to true, so a shop can be charged billing during installation.
 
 ## Flow
 
@@ -83,7 +80,7 @@ Here's how the flow works:
 1. Shop installs the app
 2. Shop accepts the app's permissions
 3. Shop is presented with the billing screen to accept or decline
-    * 3a. If they accept, charge is activated, charge ID is saved to database, shop is sent to your app's homepage
+    * 3a. If they accept, charge is activated, freemium is disabled, charge ID is saved to database, shop is sent to your app's homepage
     * 3b. If they decline, charge is marked declined, shop is sent to error screen saying they did not pay.
 
 *Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will sent to the billing screen.*
@@ -92,85 +89,65 @@ Here's how the flow works:
 
 Grandfather mode is useful when you wish to give a shop free access to your app. A simple boolean flag in the database (`grandfathered`) tells the billable middleware to let them through.
 
-### Setting via Database
+You can check a shop's grandfathered status via: `$shop->isGrandfathered()`.
 
-```sql
-UPDATE shops SET grandfathered = 1 WHERE shopify_domain = "domain.myshopify.com"
-```
+## Freemimum Mode
 
-### Setting via PHP
+This mode, if enabled through the config, will allow shops to by-pass billing and use the app in `freemium` mode, and you can present a plan to them later.
 
-```php
-// Lookup
-$shop = Shop::where('shopify_domain', 'domain.myshopify.com')->first();
-
-// Or, for a current shop logged in
-$shop = ShopifyApp::shop();
-
-$shop->grandfathered = 1;
-$shop->save();
-```
-
-## Tracking
-
-The package is setup to track (initial) charges. If you setup billing as one-time or recurring for your app, the package will create a charge in the charges table tied to the app. This way, if the shop uninstalled during a trial period and you have the app/uninstalled webhook enabled, it will cancel the charge for the shop. If the shop trys to reinstall shortly after, the package will know, and adjust the trail days for you. This way, a shop can not bypass the trial period.
-
-### Creating a Charge
-
-If you need to create a charge (maybe for usage charges, etc) you can do so via:
-
-```php
-use Carbon\Carbon;
-use OhMyBrew\ShopifyApp\Models\Charge;
-
-// ...
-$charge = new Charge;
-$charge->charge_id = (response from charging using API);
-$charge->test = (false|true); // only applicable to one-time or reccuring
-$charge->status = '...';
-$charge->type = (1|2|3|4); // Charge::CHARGE_RECURRING = 1, Charge::CHARGE_ONETIME = 2, Charge::CHARGE_USAGE = 3, Charge::CHARGE_CREDIT = 4
-$charge->price = (float);
-$charge->trial_days = (int);
-$charge->trial_ends_on = (response from API);
-$charge->shop_id = (shop's ID);
-$charge->save();
-```
-
-The charge model uses the same fields as Shopify's API, so feel free to make a request to the API and fill in the values applicable to the type of charge you're issuing.
+You can check a shop's freemium status via: `$shop->isFreemium()`.
 
 ## Upgrading or Downgrading Plans (recurring/one-time)
 
 Shopify internally handles cancelling the previous plan. You simply need to direct the shop to the billing screen to accept the new charge.
 
-Programmatically, you can do this with the package's `BillingPlan` class.
+```html
+<p><a href="{{ route('billing', ['plan_id' => 2]) }}">Upgrade</a></p>
+```
+
+The above will direct the shop to the billing screen and present them with plan ID #2 from the `plans` table. You can also simply issue a `redirect` in a controller.
+
+## Creating Usage Charges
+
+If a shop is on a recurring plan, with usage charge abilities, you can direct the shop (either through POST/GET) to the usage charge route. The package will take care of issuing the charge, storing it in the database, and redirection.
+
+Example `GET`:
 
 ```php
-// ...
+# App/Http/Controllers/Example
+# ...
+public function index()
+{
+    // Description and price of usage charge (the only two parameters required)
+    $charge = [
+        'description' => 'Five e-mails',
+        'price'       => 1.00,
+        'redirect'    => route('example.success') // Optional, if not supplied redirect goes back to previous page with flash `success`=`true`
+    ];
 
-use OhMyBrew\ShopifyApp\Libraries\BillingPlan;
+    // Create a signature to prevent tampering
+    $signature = ShopifyApp::createHmac(['data' => $charge, 'buildQuery' => true]);
 
-// ...
+    // Create the route
+    $usageChargeRoute = route('billing.usage_charge', array_merge($charge, ['signature' => $signature]));
 
-$plan = new BillingPlan(ShopifyApp::shop(), 'recurring');
-$plan->setDetails(
-    [
-         'name'         => "Plan Name", // Example: "Super Plan!"
-         'price'        => 0.00, // Example: 15.00
-         'return_url'   => url(config('shopify-app.billing_redirect')),
-    ]
-);
+    return view('example.index', compact('usageChargeRoute'));
+}
+```
 
-// Plan is ready, you must now redirect the user to the billing screen, an example of doing this via the build-in view
-return view('shopify-app::billing.fullpage_redirect', [
-    'url' => $plan->getConfirmationUrl(),
-]);
+In the view:
+
+```html
+<a href="{{ $usageChargeRoute }}">Add more emails!</a>
 ```
 
 ## Billable Middleware
 
-It will check first if billing is enabled. If it is enabled... it will check if the shop has a `charge_id` or if the shop is grandfathered in to let them through to the route. If the shop have no `charge_id` and are not a grandfather, the shop is sent to the billing controller to pay.
+It will check first if billing is enabled. If it is enabled...
 
-If billing is not enabled, it simply skips all checks and lets the shop through.
+If the shop is grandfthered, billing is skipped
+If the shop is freemium, billing is skipped
+If the shop is not freemium, and not grandfathered, and they are not on a plan, they will be presented with billing
 
 ### Usage
 

@@ -1,9 +1,10 @@
 Here are the defined routes and what they do.
 
-| Route                     | Notes                                        |
-| ------------------------- |:-------------------------------------------- |
-| GET /                     | Displays home of app for authenticated shops |
-| GET /login                | Displays login/install page                  |
-| POST/GET /authenticate    | Authenticates the shop/installs the shop     |
-| GET /billing              | Sends user to billable screen (if enabled)   |
-| GET /billing/process      | Processes the customer's billing response    |
+| Route                          | Notes                                                         |
+| ------------------------------ |:------------------------------------------------------------- |
+| GET /                          | Displays home of app for authenticated shops                  |
+| GET /login                     | Displays login/install page                                   |
+| POST/GET /authenticate         | Authenticates the shop/installs the shop                      |
+| GET /billing/{planId?}         | Sends user to billable screen (if enabled), optional `planID` |
+| GET /billing/process/{planId?} | Processes the customer's billing response, optional `planID`  |
+| POST/GET /billing/usage-charge | Create a usage charge for a recurring charge for a shop       |
