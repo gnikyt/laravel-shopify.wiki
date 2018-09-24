@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.0.2
+
++ Ability for multiple after-authenticate jobs, #106
+
 ## 4.0.1
 
 + Fix for #105 where extended Shop Model does not use observer class
