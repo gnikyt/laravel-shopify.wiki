@@ -143,11 +143,13 @@ In the view:
 
 ## Billable Middleware
 
-It will check first if billing is enabled. If it is enabled...
+The middleware will check the following:
+1. If billing is enabled
+2. If the shop is not grandfthered
+3. If the shop is not set to freemium
+4. If the shop is not on a billing plan
 
-If the shop is grandfthered, billing is skipped
-If the shop is freemium, billing is skipped
-If the shop is not freemium, and not grandfathered, and they are not on a plan, they will be presented with billing
+If all checks pass, the request will be redirected to the billing flow
 
 ### Usage
 
