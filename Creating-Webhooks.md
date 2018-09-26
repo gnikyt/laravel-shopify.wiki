@@ -4,7 +4,7 @@ Create a new job via `php artisan shopify-app:make:webhook [name] [topic]`.
 
 The first argument is the class name for the job, the second is the Shopify topic/event for the webhook.
 
-Example: `php artisan shopify-app:make:webhook OrdersCreateJob orders/create` will create a webhook job file in `App/Jobs/OrdersCreateJob.php` where you can esily modify the `handle` method to do what you need with the webhook data.
+Example: `php artisan shopify-app:make:webhook OrdersCreateJob orders/create` will create a webhook job file in `App/Jobs/OrdersCreateJob.php` where you can easily modify the `handle` method to do what you need with the webhook data.
 
 *Note*: Webhooks will not work with localhost. Addresses must be publicly accessible by Shopify.
 
