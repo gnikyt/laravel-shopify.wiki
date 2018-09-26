@@ -41,7 +41,7 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 #### billing_redirect (required)
 
-`SHOPIFY_BILLING_REDIRECT="/url/path"` for setting the path to handle the accepting or declining of the application charge (default: /billing/proccess)
+`SHOPIFY_BILLING_REDIRECT="/url/path"` for setting the path to handle the accepting or declining of the application charge (default: /billing/process)
 
 *Note: Its not recommended to change this unless you're using custom logic or overriding the billing controller.*
 
