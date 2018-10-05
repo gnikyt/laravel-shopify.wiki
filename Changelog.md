@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.0.3
+
++ Fix for charge_id returning from Shopify being cast as a string, #115
+
 ## 4.0.2
 
 + Ability for multiple after-authenticate jobs, #106
