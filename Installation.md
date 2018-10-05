@@ -16,7 +16,7 @@ With Laravel's auto-discover feature, this is handled for you on install.
 
 This package expects a route named `home` to exist. By default, the package has this route defined which shows a simple welcome page. To enable it, you will need to open `routes/web.php` and comment out the default Laravel route for `/`.
 
-To make your own, edit `routes/web.php` and modify the default route to use the `auth.shop` middleware with the `home` named, example:
+Optionally, to make your own, edit `routes/web.php` and modify the default route to use the `auth.shop` middleware with the `home` named, example:
 
 ```php
 Route::get('/', function () {
