@@ -37,7 +37,8 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
     @parent
 
     <script type="text/javascript">
-        window.mainPageTitle = 'Orders Page';
+        // ESDK page and bar title
+        window.mainPageTitle = 'Welcome Page';
             ShopifyApp.ready(function() {
                 ShopifyApp.Bar.initialize({
                     title: 'Welcome'
