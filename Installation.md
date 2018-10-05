@@ -12,7 +12,41 @@ This will download `laravel-shopify` for Laravel >= `5.5`.
 
 With Laravel's auto-discover feature, this is handled for you on install.
 
-Please note, to see this packages' "success page", you will need to open `routes/web.php` and comment out the home route. You are free to also leave it, and build your own route (see [[Override and Extending|Overriding-and-Extending#controllers--routes]])
+#### Routing
+
+This package expects a route named `home` to exist. By default, the package has this route defined which shows a simple welcome page. To enable it, you will need to open `routes/web.php` and comment out the default Laravel route for `/`.
+
+To make your own, edit `routes/web.php` and modify the default route to use the `auth.shop` middleware with the `home` named, example:
+
+```php
+Route::get('/', function () {
+    return view('welcome');
+})->middleware(['auth.shop'])->name('home');
+```
+
+Next, modify `resources/views/welcome.blade.php` to extend this packages' layout for Shopify ESDK abilities, example:
+
+```
+@extends('shopify-app::layouts.default')
+
+@section('content')
+    <p>You are: {{ ShopifyApp::shop()->shopify_domain }}</p>
+@endsection
+
+@section('scripts')
+    @parent
+
+    <script type="text/javascript">
+        window.mainPageTitle = 'Orders Page';
+            ShopifyApp.ready(function() {
+                ShopifyApp.Bar.initialize({
+                    title: 'Welcome'
+                })
+            });
+        });
+    </script>
+@endsection
+```
 
 ***
 
