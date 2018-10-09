@@ -1,4 +1,6 @@
-If you're using Laravel's API routes through `routes/api.php`, you must make a modification to `App/Http/Kernel.php`. The reason for this change is because this package stores the shop's Shopify domain in a session cookie. These cookies are not available through the API routes by default.
+If you're using Laravel's API routes through `routes/api.php`, you must make a modification to `App/Http/Kernel.php`.
+
+The reason for this change is because this package stores the shop's Shopify domain in a session cookie. These cookies are not available through the API routes by default.
 
 1. Open `App/Http/Kernel.php`
 2. Find, inside `$middlewareGroups`
