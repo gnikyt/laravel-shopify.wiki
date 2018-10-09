@@ -7,14 +7,14 @@ The reason for this change is because this package stores the shop's Shopify dom
 ## Modifications
 
 1. Open `App/Http/Kernel.php`
-2. Find, inside `$middlewareGroups`
+2. Find the following inside `$middlewareGroups`:
 ```php
         'api' => [
             'throttle:60,1',
             'bindings',
         ],
 ```
-3. Modify to be
+3. Modify the code to become:
 ```php
         'api' => [
             \App\Http\Middleware\EncryptCookies::class,
