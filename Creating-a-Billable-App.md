@@ -7,7 +7,7 @@ First of all, its best to read up on Shopify's [documentation](https://help.shop
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
 
 + [Options](#options--setup)
-+ [Createing Plans](#creating-plans)
++ [Creating Plans](#creating-plans)
 + [Flow](#flow)
 + [Grandfather Mode](#grandfather-mode)
 + [Freemium Mode](#freemium-mode)
@@ -106,6 +106,8 @@ Shopify internally handles cancelling the previous plan. You simply need to dire
 ```
 
 The above will direct the shop to the billing screen and present them with plan ID #2 from the `plans` table. You can also simply issue a `redirect` in a controller.
+
+*Note: If you plan on creating a "free" recurring plan with only*
 
 ## Creating Usage Charges
 
