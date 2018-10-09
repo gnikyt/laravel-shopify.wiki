@@ -71,6 +71,10 @@ INSERT INTO `plans` (`type`, `name`, `price`, `capped_amount`, `terms`, `trials_
 
 Its important to flag one plan's `on_install` to true, so a shop can be charged billing during installation.
 
+### Notes
+
+If you plan on creating a "free" recurring plan, and only utilizing usage charges, then you must set the plan's `price` to `0.00`, set the `capped_amount` and the `terms` for Shopify to accept the `0.00` charge through the API.
+
 ## Flow
 
 Once you've set the required environment variables, you're ready to go.
@@ -106,8 +110,6 @@ Shopify internally handles cancelling the previous plan. You simply need to dire
 ```
 
 The above will direct the shop to the billing screen and present them with plan ID #2 from the `plans` table. You can also simply issue a `redirect` in a controller.
-
-*Note: If you plan on creating a "free" recurring plan with only*
 
 ## Creating Usage Charges
 
