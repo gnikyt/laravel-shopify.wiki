@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.0.4
+
++ Patch for #115 to allow for string or int of Shopify charge ID.
++ Merged PR #119 to fix POST requests to proxy apps
+
 ## 4.0.3
 
 + Fix for charge_id returning from Shopify being cast as a string, #115
