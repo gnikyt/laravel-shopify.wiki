@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.0.5
+
++ Fixed issue #122 where plan_id was not being cleared on uninstall of app (through the AppUninstalledJob), which caused re-installs to not show the billing screen.
+
 ## 4.0.4
 
 + Patch for #115 to allow for string or int of Shopify charge ID.
