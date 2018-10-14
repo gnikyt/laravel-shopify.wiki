@@ -1,3 +1,7 @@
+## Integrate OhMyBrew\Basic-Shopify-Resource library
+
+Integrate the library for API ease.
+
 ## ~~#81 - Auto-discovery support;~~ Status: Complete
 ~~Shorten the install process by auto discovery.~~
 
