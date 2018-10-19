@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.0.6
+
++ Fixed `charge_id` casting to string
++ Merged #129 to solve #128
+
 ## 4.0.5
 
 + Fixed issue #122 where plan_id was not being cleared on uninstall of app (through the AppUninstalledJob), which caused re-installs to not show the billing screen.
