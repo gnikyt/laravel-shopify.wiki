@@ -143,4 +143,8 @@ The `callback URL` will point to the home route, while the `redirect_uri` will p
 
 By default ESDK is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_ESDK_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any ESDK modes.
 
-Please note, `X-Frame-Options` header must be removed for ESDK to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out `add_header X-Frame-Options "SAMEORIGIN";` or remove the line in your Nginx config.
+Please note, `X-Frame-Options` header must be removed for ESDK to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
+```
+add_header X-Frame-Options "SAMEORIGIN";
+```
+The Nginx configuration is found in `Laravel Forge` at the very bottom of the page for the site in question: `Files->Edit Nginx Configuration` 
