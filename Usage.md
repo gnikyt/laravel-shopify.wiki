@@ -37,33 +37,18 @@ $charge = $shop->charges()->get()->last();
 print_r($charge->retrieve()); // Returns an object of the API data for the charge
 ```
 
-## (Coming Soon) Resource API
+## Rate Limiting
 
-*On the roadmap*; this [repo](https://github.com/ohmybrew/Basic-Shopify-Resource) will allow for easier interaction with the API.
+The package (through BasicShopifyAPI library) has the ability to handle basic rate limiting to ensure your code only runs a single API call during _x_ milliseconds. For all plans of Shopify except Plus, you're allowed 1 call per 500ms (2 calls per second) and for Plus, you're allowed 2 calls per 500ms (4 calls per second).
 
-Examples:
+To enable, edit your environment variables or `config/shopify-app.php`, example (for env variables):
 
-```php
-$product = Product::find(1624265326631);
-echo "Product: {$product->title}";
-$product->title = 'New Title';
-$product->save();
-
-$variant = $product->variants->first();
-echo $variant->id;
-print_r($variant->image->src); // Gets the variant image (lazy loaded)
-print_r($variant->product); // Gets product for variant (lazy loaded)
-print_r($product->collections->first()->collects); // Gets collects for the collection (lazy loaded)
-
-$count = Product::all()->count();
-echo "There are {$count} products";
-
-$variant = Variant::findThrough(12999209309, $product);
-echo $variant->id;
-
-$collection = CustomCollection::find(29889201111);
-echo $collection->handle;
-
-$collect = Collect::all(['collection_id' => $collection->id]);
-$products = $collect->map(function ($c) { return $c->product; });
+```conf
+SHOPIFY_API_RATE_LIMITING_ENABLED=true
+SHOPIFY_API_RATE_LIMIT_CYCLE=500 # This is default
+SHOPIFY_API_RATE_LIMIT_BUFFER=100 # This is default
 ```
+
+This will not handle any exceptions for you but it will track the time it takes to completed one API calls to another, and if the call is too quick, it will calculate the required microseconds needed to sleep before making another call.
+
+For more information on Shopify's rate limiting, see Shopify's documentation for this.
