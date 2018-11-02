@@ -39,9 +39,16 @@ print_r($charge->retrieve()); // Returns an object of the API data for the charg
 
 ## Rate Limiting
 
+### Info
+
 The package (through _BasicShopifyAPI_ library) has the ability to handle basic rate limiting to ensure your API requests will run a single API call during _x_ milliseconds.
 
-For all plans of Shopify, you're allowed 1 call per 500ms (2 calls per second) and for Plus plans, you're allowed 2 calls per 500ms (4 calls per second).
+### Limits
+
++ Plus Plans: 2 calls per 500ms (4 calls per second)
++ Regular Plans: 1 call per 500ms (2 calls per second)
+
+### Enable
 
 To enable, edit your environment variables or `config/shopify-app.php`; example (for env variables):
 
@@ -51,6 +58,12 @@ SHOPIFY_API_RATE_LIMIT_CYCLE=500 # This is default
 SHOPIFY_API_RATE_LIMIT_BUFFER=100 # This is default
 ```
 
-**Note:** This will not handle the _429 Too Many Requests_ exception from Shopify, but it will track the time it takes to completed one API calls to another, and if the call is too quick, it will calculate the required microseconds needed to sleep before making another call. For _429_ specifically, should it ever happen, you'll have to handle this through your own code by checking the API credits remaining. 
+### Notes
+
+This will not handle the _429 Too Many Requests_ exception from Shopify, but it will track the time it takes to completed one API calls to another, and if the call is too quick, it will calculate the required microseconds needed to sleep before making another call. For _429_ specifically, should it ever happen, you'll have to handle this through your own code by checking the API credits remaining. 
+
+### Additional Information
 
 For more information on Shopify's rate limiting, see [Shopify's documentation](https://help.shopify.com/en/api/getting-started/api-call-limit).
+
+For more information on rate limiting features, see [BasicShopifyAPI](https://github.com/ohmybrew/Basic-Shopify-API#rate-limiting).
