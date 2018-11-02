@@ -1,4 +1,14 @@
-*Please refer to the [[Changelog]] doc as well.*
+*Please refer to the [[Changelog]] doc as well.*.
+
+## v4.0.x => v4.1.0
+
+Three new entries for `config/shopify-app.php`, you can use artisan to vendor:publish the config or add the new entries:
+
+```php
+'api_rate_limiting_enabled' => env('SHOPIFY_API_RATE_LIMITING_ENABLED', false),
+'api_rate_limit_cycle' => env('SHOPIFY_API_RATE_LIMIT_CYCLE', null),
+'api_rate_limit_cycle_buffer' => env('SHOPIFY_API_RATE_LIMIT_CYCLE_BUFFER', null),
+```
 
 ## v3.1.x => v4.0.0
 
