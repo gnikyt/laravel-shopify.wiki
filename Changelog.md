@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.1.0
+
++ Through BasicShopifyAPI library, added abilities to handle built-in rate limiting. See [usage](https://github.com/ohmybrew/laravel-shopify/wiki/Usage#rate-limiting) for more information.
+
 ## 4.0.6
 
 + Fixed `charge_id` casting to string
