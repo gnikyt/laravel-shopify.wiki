@@ -44,7 +44,6 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
                     title: 'Welcome'
                 })
             });
-        });
     </script>
 @endsection
 ```
