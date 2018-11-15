@@ -44,7 +44,24 @@ class Shop extends BaseShop
 }
 ```
 
-**Important**: Open `config/shopify-app.php` and change `shop_model` to point to your own shop model, or set the path to the `SHOPIFY_SHOP_MODEL` environment variable.
+You may also simply use the trait such as:
+
+```php
+<?php
+
+use OhMyBrew\ShopifyApp\Traits\ShopModelTrait;
+
+class Shop
+{
+    use ShopModelTrait;
+
+    // Your extensions or changes here
+}
+```
+
+But beware, you must also copy over the model properties from `OhMyBrew\ShopifyApp\Models\Shop` for Eloquent to properly work with the model.
+
+**Important**: In either case, you should open `config/shopify-app.php` and change `shop_model` to point to your own shop model, or set the path to the `SHOPIFY_SHOP_MODEL` environment variable.
 
 Example:
 
