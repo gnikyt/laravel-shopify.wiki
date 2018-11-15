@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.2.0
+
++ Moved Shop model logic into a trait (issue #137). The base shop model now uses a trait from Traits/ShopModelTrait
++ ShopObserver was changed to accept any object due to the above change as well
+
 ## 4.1.0
 
 + Through BasicShopifyAPI library, added abilities to handle built-in rate limiting. See [usage](https://github.com/ohmybrew/laravel-shopify/wiki/Usage#rate-limiting) for more information.
