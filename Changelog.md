@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 4.2.1
+
++ Merged PR #140 to allow for any shop object to use the jobs
+
 ## 4.2.0
 
 + Moved Shop model logic into a trait (issue #137). The base shop model now uses a trait from Traits/ShopModelTrait
