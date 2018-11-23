@@ -64,7 +64,7 @@ All plans are stored in the `plans` table.
 
 ```sql
 # Create a recurring "Demo" plan for $5.00, which will be presented on install to the shop and have the ability to issue usage charges to a maximum of $10.00
-INSERT INTO `plans` (`type`, `name`, `price`, `capped_amount`, `terms`, `trials_days`, `test`, `on_install`) VALUSE (1, 'Demo', 5.00, 10.00, 'Demo terms', 7, false, true);
+INSERT INTO `plans` (`type`, `name`, `price`, `capped_amount`, `terms`, `trial_days`, `test`, `on_install`) VALUES (1, 'Demo', 5.00, 10.00, 'Demo terms', 7, false, true);
 ```
 
 ### On-Install
