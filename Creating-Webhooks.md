@@ -46,7 +46,7 @@ Route::post(
     '/webhook/some-string-here',
     'App\Http\Controllers\CustomWebhookController'
 )
-->middleware('auth.middleware')
+->middleware('auth.webhook')
 ```
 
-Be sure to add the `auth.middleware` as above to ensure incoming requests are verified.
+Be sure to add the `auth.webhook` as above to ensure incoming requests are verified.
