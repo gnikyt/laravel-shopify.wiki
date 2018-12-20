@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.0.1
+
++ Fix to handle redirect responses on middleware for authshop, this caused an issue with issuing headers.
++ `manual_migrations` config option added allowing you to publish migrations to your app's migration folder before running migrations (by default its automatic).
+
 ## 5.0.0
 
 *Possible breaking changes if you've extended the package*
