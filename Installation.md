@@ -1,4 +1,4 @@
-*For v4.0.x, for v3.1.x [[click here|installation---v3.1.x]].*
+*For v5.x.x, for v4.x.x [[click here|installation---v4.x.x]].*
 
 ***
 
@@ -6,7 +6,7 @@ First off, the best way is to use Composer to grab the code:
 
 `composer require ohmybrew/laravel-shopify`
 
-This will download `laravel-shopify` for Laravel >= `5.5`.
+This will download `laravel-shopify` for Laravel >= `5.6`.
 
 ### Providers & Facades
 
@@ -52,14 +52,7 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
 
 ### Middlewares
 
-Open `app/Http/Kernel.php` find `routeMiddleware` array. Add a new line with:
-
-```php
-'auth.shop' => \OhMyBrew\ShopifyApp\Middleware\AuthShop::class,
-'auth.webhook' => \OhMyBrew\ShopifyApp\Middleware\AuthWebhook::class,
-'auth.proxy' => \OhMyBrew\ShopifyApp\Middleware\AuthProxy::class,
-'billable' => \OhMyBrew\ShopifyApp\Middleware\Billable::class,
-```
+Middlewares are handled by the provider of this package for you.
 
 ***
 
