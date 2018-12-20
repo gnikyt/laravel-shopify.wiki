@@ -25,7 +25,7 @@ $request = $shop->api()->rest('GET', '/admin/shop.json');
 echo $request->body->shop->name;
 ```
 
-## Accessing Shopify data for a charge
+## Accessing Shop's plan charge
 
 For single/recurring/credit type charges, you can access them via the Charge model's `retrieve` method for charges which exist in the database for a shop.
 
@@ -33,7 +33,7 @@ Example:
 
 ```php
 $shop = ShopifyApp::shop();
-$charge = $shop->charges()->get()->last();
+$charge = $shop->planCharge();
 print_r($charge->retrieve()); // Returns an object of the API data for the charge
 ```
 
