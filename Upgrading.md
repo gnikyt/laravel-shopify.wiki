@@ -1,5 +1,9 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 4.1.x => 5.0.0
+
+If you have not extended the package in anyway, you should be fine. Else, please see Changelog, upgrade your code and test to ensure it works. This is a major version release.
+
 ## v4.0.x => v4.1.0
 
 Three new entries for `config/shopify-app.php`, you can use artisan to vendor:publish the config or add the new entries:
