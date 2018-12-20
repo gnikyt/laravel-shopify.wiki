@@ -1,5 +1,26 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.0.0
+
+*Possible breaking changes if you've extended the package*
+
++ All code has been refactored to make use of Laravel more "properly"
++ Code moved to use Facades
++ Tests re-wrote to use Facades and factories
++ Services created to aide in re-use (BillingPlan, UsageCharge, AuthShopHandler)
++ Controller code thinned out to interact with services and provide responses
++ Request validators added (AuthShop, StoreUsageCharge)
+
+Internally (missing some information):
++ Error view/pages removed, redirects and exceptions take its place since Shopify now does not support it
++ Services/BillingPlan, `getConfirmationUrl()` is now `confirmationUrl()`
++ Services/BillingPlan, `getChargeParams()` is now `chargeParams()`
++ Services/BillingPlan, now has `save()` method
++ Controllers/BillingController, logic moved to Services/BillingPlan
++ `Facades/ShopifyApp::shop()` now accepts a shopify domain param
++ Controllers/AuthController, moved all logic to `Services/AuthShopHandler` and `Requests/AuthShop` (including dispatch of jobs)
++ Controllers/Webhook, no longer checks if job exists, will now just throw error.
+
 ## 4.2.1
 
 + Merged PR #140 to allow for any shop object to use the jobs
