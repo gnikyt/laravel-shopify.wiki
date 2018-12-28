@@ -6,7 +6,7 @@ You may utilize the [[After Authentication Job|After-Authentication-Job]] to acc
 
 First, run through the [[After Authentication Job|After-Authentication-Job#setup]] setup process.
 
-Be sure to set the config for the job to be `inline`, example: `'incline' => true`.
+Be sure to set the config for the job to be `inline`, example: `'inline' => true`.
 
 Once completed, you should have a `AfterAuthenticateJob` in `App\Jobs` and the config properly setup.
 
