@@ -6,6 +6,8 @@ Using the facade:
 
 ```php
 // Returns instance of \OhMyBrew\ShopifyApp\Models\Shop
+// For this to properly work your route must be behind auth.shop
+// In example: Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shop']);
 ShopifyApp::shop()
 ```
 
