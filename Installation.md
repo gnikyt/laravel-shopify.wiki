@@ -12,6 +12,39 @@ This will download `laravel-shopify` for Laravel >= `5.6`.
 
 With Laravel's auto-discover feature, this is handled for you on install.
 
+### Configuration
+
+#### Package
+
+```bash
+php artisan vendor:publish --tag=config
+```
+
+You're now able to access config in `config/shopify-app.php`.
+
+Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, and `api_scopes` to generate a working app. Items like `webhooks` and `scripttags` are completely optional depending on your app requirements. As well, anything to do with billing is also optional, and is disabled by default.
+
+Its recommended you use an env file for the configuration.
+
+***
+
+#### Shopify App
+
+In your app's settings on your Shopify Partner dashboard, you need to set the callback URL to be:
+
+```bash
+https://(your-domain).com/
+```
+
+And the `redirect_uri` to be:
+
+```bash
+https://(your-domain).com/authenticate
+```
+
+The `callback URL` will point to the home route, while the `redirect_uri` will point to the authentication route.
+
+
 #### Routing
 
 This package expects a route named `home` to exist. By default, the package has this route defined which shows a simple welcome page. To enable it, you will need to open `routes/web.php` and comment out the default Laravel route for `/`.
@@ -98,38 +131,6 @@ php artisan vendor:publish --tag=migrations && php artisan migrate
 ```
 
 ***
-
-### Configuration
-
-#### Package
-
-```bash
-php artisan vendor:publish --tag=config
-```
-
-You're now able to access config in `config/shopify-app.php`.
-
-Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, and `api_scopes` to generate a working app. Items like `webhooks` and `scripttags` are completely optional depending on your app requirements. As well, anything to do with billing is also optional, and is disabled by default.
-
-Its recommended you use an env file for the configuration.
-
-***
-
-#### Shopify App
-
-In your app's settings on your Shopify Partner dashboard, you need to set the callback URL to be:
-
-```bash
-https://(your-domain).com/
-```
-
-And the `redirect_uri` to be:
-
-```bash
-https://(your-domain).com/authenticate
-```
-
-The `callback URL` will point to the home route, while the `redirect_uri` will point to the authentication route.
 
 ##### ESDK & Legacy
 
