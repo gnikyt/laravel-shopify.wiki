@@ -1,5 +1,11 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.1.0
+
++ Fix to support for AJAX requests to not modify header information (issue #164)
++ New service (WebhookManager) now houses logic for webhook creation, deletion, recreation, existance checks and more
++ WebhookInstallerJob now uses WebhookManager directly
+
 ## 5.0.1
 
 + Fix to handle redirect responses on middleware for authshop, this caused an issue with issuing headers.
