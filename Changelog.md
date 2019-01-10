@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.1.1
+
++ Support for additional cases in issue #164, now checks for AJAX and JSON.
+
 ## 5.1.0
 
 + Fix to support for AJAX requests to not modify header information (issue #164)
