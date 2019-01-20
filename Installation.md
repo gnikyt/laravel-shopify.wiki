@@ -17,7 +17,7 @@ With Laravel's auto-discover feature, this is handled for you on install.
 #### Package
 
 ```bash
-php artisan vendor:publish --provider=OhMyBrew\ShopifyApp\ShopifyAppProvider --tag=config
+php artisan vendor:publish --tag=config
 ```
 
 You're now able to access config in `config/shopify-app.php`.
