@@ -34,6 +34,8 @@ You can create `Shop.php` in `App` folder and extend the package's model.
 ```php
 <?php
 
+namespace App;
+
 use OhMyBrew\ShopifyApp\Models\Shop as BaseShop;
 
 class Shop extends BaseShop
