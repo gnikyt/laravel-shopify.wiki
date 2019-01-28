@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.1.2
+
++ Merged #173 for #164 (Allow for JSON response).
+
 ## 5.1.1
 
 + Support for additional cases in issue #164, now checks for AJAX and JSON.
