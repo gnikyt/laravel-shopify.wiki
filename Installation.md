@@ -17,7 +17,7 @@ With Laravel's auto-discover feature, this is handled for you on install.
 #### Package
 
 ```bash
-php artisan vendor:publish --tag=config
+php artisan vendor:publish --tag=shopify-config
 ```
 
 You're now able to access config in `config/shopify-app.php`.
@@ -107,7 +107,7 @@ There is a default job provided which soft deletes the shop, and its charges (if
 
 To install, first run:
 
-`php artisan vendor:publish --tag=jobs` a job will be placed in `App/Jobs/AppUninstalledJob`.
+`php artisan vendor:publish --tag=shopify-jobs` a job will be placed in `App/Jobs/AppUninstalledJob`.
 
 Next, edit `config/shopify-app.php` to enable the job:
 
@@ -127,7 +127,7 @@ Use your environment file to replace the values, such as the domain, but set the
 ### Migrations
 
 ```bash
-php artisan vendor:publish --tag=migrations && php artisan migrate
+php artisan vendor:publish --tag=shopify-migrations && php artisan migrate
 ```
 
 ***
