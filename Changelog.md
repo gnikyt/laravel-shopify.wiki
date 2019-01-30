@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.2.0
+
++ Merged #168 to make asset tags unique.
++ Fix pushed for #175 for edge-case of charge being re-accessed and attempting to save to database. `firstorNew` was changed to only scope to `shop_id` and `charge_id` instead of `shop_id`, `charge_id`, `type`, and `status` all in one.
+
 ## 5.1.2
 
 + Merged #173 for #164 (Allow for JSON response).
