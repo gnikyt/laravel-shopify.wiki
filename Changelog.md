@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 5.3.0
+
++ Added ability to specify which queue channel each job (webhooks, scripttags, and after_authenticate) should use (with a default of null) (#177)
++ Cleaned up AuthShop middleware to check for any existence of the response being based upon Symfony response (in case someone is using a custom response)
+
 ## 5.2.0
 
 + Merged #168 to make asset tags unique.
