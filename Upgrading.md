@@ -1,5 +1,21 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 5.2.x => 5.3.0
+
+For issue #177, this adds the ability to specify a queue name each job should go to (webhooks, scripttags, and after_authenticate).
+
+By default, you do not need to do anything to upgrade, Laravel will fallback to the default queue if no name is given.
+
+However, if you wish to specify, you can re-publish the config for this package or manually modify your `config/shopify-app.php` to add the following:
+
+```php
+    'job_queues' => [
+        'webhooks'           => env('WEBHOOKS_JOB_QUEUE', null),
+        'scripttags'         => env('SCRIPTTAGS_JOB_QUEUE', null),
+        'after_authenticate' => env('AFTER_AUTHENTICATE_JOB_QUEUE', null),
+    ],
+```
+
 ## 4.1.x => 5.0.0
 
 If you have not extended the package in anyway, you should be fine. Else, please see Changelog, upgrade your code and test to ensure it works. This is a major version release.
