@@ -8,7 +8,7 @@ Shopify makes a request to the app, this package will verify the request, you ca
 2. Click `Extensions`
 3. Scroll down to `Application Proxy`
 4. Enter the handle (example: apps/proxy, or tools/your-app, etc)
-5. Enter the URL to the proxy route of your applicatioin
+5. Enter the URL to the proxy route of your application
 6. Hit save
 
 ## Creating an App Proxy: Controller Method
