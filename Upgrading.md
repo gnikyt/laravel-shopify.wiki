@@ -1,5 +1,11 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 5.x.x, 5.3.x => 6
+
+Follow optional guide for `5.2.x => 5.3.0` if applicable.
+
+This release introduces a new major version bump to the underlying Shopify API library, Basic-Shopify-API. This package was bumped as well in case some of you are are handling errors with API calls through try/catch. The difference is, the underlying package now internally catches 4XX-500 errors for you and provides the error and messaging in the response object, so your catch block will not fire for these issues.
+
 ## 5.2.x => 5.3.0
 
 For issue #177, this adds the ability to specify a queue name each job should go to (webhooks, scripttags, and after_authenticate).
