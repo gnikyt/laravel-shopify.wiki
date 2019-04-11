@@ -8,9 +8,38 @@ Using the facade:
 // Returns instance of \OhMyBrew\ShopifyApp\Models\Shop
 // For this to properly work your route must be behind auth.shop
 // In example: Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shop']);
+// In controllers you must include: use OhMyBrew\ShopifyApp\Facades\ShopifyApp;
 ShopifyApp::shop()
 ```
 
+Simple Controller Example:
+
+In routes/web.php:
+
+`Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shop']);`
+
+```
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use OhMyBrew\ShopifyApp\Facades\ShopifyApp;
+use Log;
+
+class ShopifyController extends Controller
+{
+    public function index() {
+  
+        $shop = ShopifyApp::shop();
+        Log::info('This is the Shop Object: '.print_r($shop,true));
+        return;
+
+    }
+}
+
+?>
+```
 ## Accessing API for the current shop
 
 ```php
