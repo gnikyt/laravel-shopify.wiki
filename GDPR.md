@@ -6,7 +6,7 @@ This package is remaining agnostic in this issue, but follow this guide to imple
 
 ### Information
 
-48 hours after a store owner uninstalls your app, Shopify sends you a shop/redact webhook. This webhook provides the store's shop_id and shop_domain so that you can erase the customer information for that store from your database.
+48 hours after a store owner uninstalls your app, Shopify sends you a shop/redact webhook. This webhook provides the store's shop_id and shop_domain so that you can erase the customer information for that store from your database. Note, this webhook is only called 48 hours after your app is uninstalled and this webhook is not called if the app is re-installed within 48 hours from the uninstall event.
 
 
 ### Payload
@@ -27,6 +27,71 @@ You must confirm your receipt of the redaction request by responding with a 200 
 `php artisan shopify-app:make:webhook ShopRedactJob shop/redact`
 
 This will create a webhook job: `App/Jobs/ShopRedactJob`. You're now free to modify the webhook job and use it to delete information about the shop.
+
+## Example Job
+
+```
+<?php namespace App\Jobs;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use OhMyBrew\ShopifyApp\Models\Shop;
+
+class ShopRedactJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    /**
+     * Shop's myshopify domain
+     *
+     * @var string
+     */
+    public $shopDomain;
+
+    /**
+     * The webhook data
+     *
+     * @var object
+     */
+    public $data;
+
+    /**
+     * Create a new job instance.
+     *
+     * @param string $shopDomain The shop's myshopify domain
+     * @param object $webhook    The webhook data (JSON decoded)
+     *
+     * @return void
+     */
+    public function __construct($shopDomain, $data)
+    {
+        $this->shopDomain = $shopDomain;
+        $this->data = $data;
+    }
+
+    /**
+     * Execute the job.
+     *
+     * @return void
+     */
+    public function handle()
+    {
+        try {
+            $shop = Shop::where('shopify_domain', $this->shopDomain)->first();
+            $shop->delete();
+            return;
+        }
+        
+        catch(\Exception $e){
+            Log::error($e->getMessage());
+        }
+    }
+}
+
+```
 
 ## customers/redact
 
