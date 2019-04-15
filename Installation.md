@@ -132,7 +132,7 @@ php artisan vendor:publish --tag=shopify-migrations && php artisan migrate
 
 ***
 
-##### The 'Loop' Problem
+### The 'Loop' Problem
 
 If you are using Webhooks to listen for changes, such as a new customer, and then using the API to update this customer, you can create an inadvertent loop. As an example:
 
