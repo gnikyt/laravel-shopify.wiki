@@ -1,5 +1,37 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 6.x.x => 7.0.0
+
+Two new config values are required in `config/shopify-app.php`:
+
+```php
+    /*
+    |--------------------------------------------------------------------------
+    | Shopify API Version
+    |--------------------------------------------------------------------------
+    |
+    | This option is for the app's API version string.
+    | Use "YYYY-MM" or "unstable". Refer to Shopify's documentation
+    | on API versioning for the current stable version.
+    |
+    */
+
+    'api_version' => env('SHOPIFY_API_VERSION', null),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shopify API Grant Mode
+    |--------------------------------------------------------------------------
+    |
+    | This option is for the grant mode when authenticating.
+    | Default is "offline", "per-user" is available as well.
+    | Note: Install will always be in offline mode.
+    |
+    */
+
+    'api_grant_mode' => env('SHOPIFY_API_GRANT_MODE', 'offline'),
+```
+
 ## 5.x.x, 5.3.x => 6
 
 Follow optional guide for `5.2.x => 5.3.0` if applicable.
