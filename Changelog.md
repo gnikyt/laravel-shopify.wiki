@@ -1,5 +1,14 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 7.0.0
+
++ Upgrade in underlying API package (Basic-Shopify-API) to support versioned API calls
++ Upgrade in underlying API package (Basic-Shopify-API) to support per-user authentication
++ Support for per-user authentication added
++ `AuthShopHandler` was split into two to form `AuthShopHandler` to simple handle common authentication functions and `ShopSession` to handle storing and getting session values (domain, token, user, etc).
++ Middleware for `AuthShop` adjusted to handle per-user authentication case
++ Shop model now has a `session()` method which returns the session instance
+
 ## 6.0.0
 
 + This release simply introduces a new major version bump to the underlying Shopify API library, Basic-Shopify-API. This package was bumped as well in case some of you are are handling errors with API calls through try/catch. The difference is, the underlying package now internally catches 4XX-500 errors for you and provides the error and messaging in the response object, so your catch block will not fire for these issues.
