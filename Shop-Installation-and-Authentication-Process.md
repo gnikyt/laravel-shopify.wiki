@@ -14,9 +14,13 @@ A shop that has never used your app before, the process will be as followed:
 
 Essentially: Install -> Accept -> Verify -> Get Token -> Save to Database -> Show App
 
+A first install will *always* use offline grant method even if you set the method to per-user. After initial installation, per-user will work as normal. This is to ensure things like webhooks and jobs fire properly.
+
 ## Re-visiting Shop
 
-A shop thats already setup on the system and accepted the app, the process will be as followed:
+A shop that's already setup on the system and accepted the app, the process will be as followed:
+
+### Offline Grant Mode
 
 1. Shop clicks app in App section of their store
 2. Package will confirm the shop accessing is the same shop
@@ -24,6 +28,13 @@ A shop thats already setup on the system and accepted the app, the process will 
 3. Package will look the shop up in the database and show `/` so they can use the app
 
 Essentially: Confirm Shop -> Update Token -> Show App
+
+### Per-User Grant Mode
+
+1. Shop clicks app in App section of their store
+2. Package will confirm the shop accessing is the same shop
+3. Package will authenticate and grab the user accessing the shop from the Shopify store
+4. Package will store session information in the session, not the dataase
 
 ## Notes:
 
