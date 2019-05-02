@@ -52,8 +52,8 @@ class AfterAuthenticateJob
         if (!$this->shop->isGrandfathered()) {
             $planName = $this->shop->api()->rest('GET', '/admin/shop.json')->body->shop->plan_name;
             if ($planName === 'affiliate' || $planName === 'staff_business') {
-                 $shop->grandfathered = true;
-                 $shop->save();
+                 $this->shop->grandfathered = true;
+                 $this->shop->save();
             }
         }
     }
