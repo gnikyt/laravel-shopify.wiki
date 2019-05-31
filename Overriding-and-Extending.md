@@ -14,13 +14,6 @@ Route::get(
 
 `/` will now point to your own controller `HomeController`. Now, you can add your own methods/views. Keep in mind, to extend the base layout as it contains all ESDK setup, example: `@extends('shopify-app::layouts.default')`.
 
-If you're overriding routes, be sure to open `config/app.php` and move this package's provider to be before Laravel's provider. Example:
-
-```php
-\OhMyBrew\ShopifyApp\ShopifyAppProvider::class,
-App\Providers\RouteServiceProvider::class,
-```
-
 ## Views
 
 If you wish to simply change a view in this package, such as the layout file...
