@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 8.0.0
+
++ Change from ESDK to AppBridge
+
 ## 7.0.0
 
 + Upgrade in underlying API package (Basic-Shopify-API) to support versioned API calls
