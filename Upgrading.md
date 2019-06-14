@@ -1,5 +1,43 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 7.x.x => 8.0.0
+
+ESDK is now moved to AppBridge. You'll need to update `config/shopify-app.php`.
+
+Change
+
+```php
+    /*
+    |--------------------------------------------------------------------------
+    | ESDK Mode
+    |--------------------------------------------------------------------------
+    |
+    | ESDK (embedded apps) are enabled by default. Set to false to use legacy
+    | mode and host the app inside your own container.
+    |
+    */
+
+    'esdk_enabled' => (bool) env('SHOPIFY_ESDK_ENABLED', true),
+```
+
+To:
+
+```php
+    /*
+    |--------------------------------------------------------------------------
+    | AppBridge Mode
+    |--------------------------------------------------------------------------
+    |
+    | AppBridge (embedded apps) are enabled by default. Set to false to use legacy
+    | mode and host the app inside your own container.
+    |
+    */
+
+    'appbridge_enabled' => (bool) env('SHOPIFY_APPBRIDGE_ENABLED', true),
+```
+
+As well, you'll need to migrate your internal views to use AppBridge. The default layout provided by this package (views/layouts/default.blade.php) pulls AppBridge in via CDN; however, you're welcome to override this and use Shopify's NPM package.
+
 ## 6.x.x => 7.0.0
 
 Two new config values are required in `config/shopify-app.php`:
