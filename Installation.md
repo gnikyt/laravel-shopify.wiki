@@ -1,4 +1,4 @@
-*For v5.x.x, for v4.x.x [[click here|installation-v4.x.x]].*
+*For v8.x.x*
 
 ***
 
@@ -57,7 +57,7 @@ Route::get('/', function () {
 })->middleware(['auth.shop'])->name('home');
 ```
 
-Next, modify `resources/views/welcome.blade.php` to extend this packages' layout for Shopify ESDK abilities, example:
+Next, modify `resources/views/welcome.blade.php` to extend this packages' layout for Shopify AppBridge abilities, example:
 
 ```
 @extends('shopify-app::layouts.default')
@@ -70,13 +70,15 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
     @parent
 
     <script type="text/javascript">
-        // ESDK page and bar title
-        window.mainPageTitle = 'Welcome Page';
-            ShopifyApp.ready(function() {
-                ShopifyApp.Bar.initialize({
-                    title: 'Welcome'
-                })
-            });
+        var AppBridge = window['app-bridge'];
+        var actions = AppBridge.actions;
+        var TitleBar = actions.TitleBar;
+        var Button = actions.Button;
+        var Redirect = actions.Redirect;
+        var titleBarOptions = {
+            title: 'Welcome',
+        };
+        var myTitleBar = TitleBar.create(app, titleBarOptions);
     </script>
 @endsection
 ```
@@ -147,11 +149,11 @@ To combat this, it is recommended to implement some mechanism to avoid a loop. F
 
 ***
 
-##### ESDK & Legacy
+##### AppBridge & Legacy
 
-By default ESDK is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_ESDK_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any ESDK modes.
+By default Appbridge is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_APPBRIDGE_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any AppBridge modes.
 
-Please note, `X-Frame-Options` header must be removed for ESDK to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
+Please note, `X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
 ```
 add_header X-Frame-Options "SAMEORIGIN";
 ```
