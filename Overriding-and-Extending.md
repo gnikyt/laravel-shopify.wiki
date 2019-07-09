@@ -14,6 +14,12 @@ Route::get(
 
 `/` will now point to your own controller `HomeController`. Now, you can add your own methods/views. Keep in mind, to extend the base layout as it contains all ESDK setup, example: `@extends('shopify-app::layouts.default')`.
 
+### New Routes
+
+When defining your own routes, be sure to always have the route behind `auth.shop` as this will confirm the shop's session is valid before entering the controller.
+
+If you wish to gate an area to paid shops only, also add `billable` middleware.
+
 ## Views
 
 If you wish to simply change a view in this package, such as the layout file...
