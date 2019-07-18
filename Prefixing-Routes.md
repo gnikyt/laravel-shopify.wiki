@@ -1,11 +1,11 @@
 By default, all routes are under the root `/`. If you would like your routes to exist under something like `/backend` or `/app`, please follow these steps:
 
-1. Set the prefix
+## Set the prefix
 Either in `config/shopify-app.php` or ENV, set your prefix.
 
 `SHOPIFY_APP_PREFIX=app` (all routes will now exist under `/app`)
 
-2. Update the API redirect
+## Update the API redirect
 Either in `config/shopify-app.php` or ENV, set your prefix.
 
 `SHOPIFY_API_REDIRECT=app/authenticate` (be sure to update your app settings in Shopify to reflect this URL as well).
