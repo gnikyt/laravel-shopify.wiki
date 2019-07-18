@@ -9,3 +9,8 @@ Either in `config/shopify-app.php` or ENV, set your prefix.
 Either in `config/shopify-app.php` or ENV, update the API redirect to match.
 
 `SHOPIFY_API_REDIRECT=app/authenticate` (be sure to update your app settings in Shopify to reflect this URL as well).
+
+## Update the Billing redirect
+If you are using billing you will need to update the billing redirect. Either in `config/shopify-app.php` or ENV.
+
+`SHOPIFY_BILLING_REDIRECT=app/billing/process`
