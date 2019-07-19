@@ -1,5 +1,9 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 8.x.x => 9.x.x
+
+No internal changes are required.
+
 ## 7.x.x => 8.0.0
 
 ESDK is now moved to AppBridge. You'll need to update `config/shopify-app.php`.
