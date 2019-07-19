@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 9.0.0
+
++ Adds #283 to introduce prefixable routes
++ Merges in #284 to assist with partial auth flow so merchant does not have to go through the full auth process when only the session expires
+
 ## 8.0.0
 
 + Change from ESDK to AppBridge
