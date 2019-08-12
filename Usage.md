@@ -76,7 +76,7 @@ Its a good idea to utilize our built in Blade helpers for URLs to ensure the sho
 <!-- shop_route() extends route() so you can use it just the same... -->
 <a href="{{ shop_route('your-orders') }}">Orders</a>
 
-<!-- For custom URLS... ->
+<!-- For custom URLS... !->
 <a href="{{ shop_url('/custom-url') }}">Orders</a>
 ```
 
