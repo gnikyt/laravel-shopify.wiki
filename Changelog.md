@@ -2,10 +2,10 @@
 
 ## 9.2.0
 
-+ #318 For a new and improved app install page
-+ #310, #309 for specific cases on optional params and improvement to hmac checks
-+ #305 Security Fix for A4 IDOR Vulnerability
-+ #301 Refactors the functionality to get the flow type
++ Merged #318 For a new and improved app install page
++ Merged #310, #309 for specific cases on optional params and improvement to hmac checks
++ Merged #305 Security Fix for A4 IDOR Vulnerability
++ Merged #301 Refactors the functionality to get the flow type
 
 ## 9.1.0
 
