@@ -1,5 +1,12 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 9.2.0
+
++ #318 For a new and improved app install page
++ #310, #309 for specific cases on optional params and improvement to hmac checks
++ #305 Security Fix for A4 IDOR Vulnerability
++ #301 Refactors the functionality to get the flow type
+
 ## 9.1.0
 
 + Merged #301 to better assist in cleaning up and determining the flow type (AuthShop Middleware)
