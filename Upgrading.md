@@ -1,5 +1,9 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 9.x.x => 10.0.0
+
+No internal changes are required. However, be aware partial flow for auth was removed and only full flow auth exists now.
+
 ## 8.x.x => 9.x.x
 
 No internal changes are required.
