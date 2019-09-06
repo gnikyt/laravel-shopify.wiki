@@ -1,5 +1,13 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 10.0.0
+
++ #328 for Laravel 6 support
++ #322 for removing partial flow (only full auth flow now)
++ #320 for specific exception messaging
++ Several changes to auth middleware to improve past issues
++ Fixes to charges/plans to ensure trial days are adjusted on reinstall during trial period
+
 ## 9.2.0
 
 + Merged #318 For a new and improved app install page
