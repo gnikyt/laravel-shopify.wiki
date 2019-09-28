@@ -1,6 +1,5 @@
 ## Main Topics
 
-- [[Requirements]]
 - [[Installation]]
   - [[Providers & Facades|Installation#providers--facades]]
   - [[Middlewares|Installation#middlewares]]
