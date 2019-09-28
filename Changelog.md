@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 10.1.0
+
++ Adds support to redirect user to login page with nice exception message instead of a 500 error (#277)
+
 ## 10.0.0
 
 + #328 for Laravel 6 support
