@@ -1,5 +1,17 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 10.2.1
+
++ Adjusted exception handler to use `app.debug`.
+
+## 10.2.0
+
++ Basic Shopify API bumped to 6.0.0 to allow for async 
++ Fix for #336 Allow for bulk actions
++ Merged #330 to auto append "Job" to webhook job creation if missing
++ Merged #335 to allow for App Bridge version through
++ Fix for #337 to rely on debug value for throwing exception (previously environment was used)
+
 ## 10.1.0
 
 + Adds support to redirect user to login page with nice exception message instead of a 500 error (#277)
