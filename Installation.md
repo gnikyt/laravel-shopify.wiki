@@ -128,6 +128,8 @@ Use your environment file to replace the values, such as the domain, but set the
 
 ### Migrations
 
+For the app to run you need to make sure that Laravel installs the migrations for the package. This will install the base tables needed for minimum functionality. 
+
 ```bash
 php artisan vendor:publish --tag=shopify-migrations && php artisan migrate
 ```
