@@ -63,8 +63,9 @@ All plans are stored in the `plans` table.
 ### Example Setup
 
 ```sql
-# Create a recurring "Demo" plan for $5.00, which will be presented on install to the shop and have the ability to issue usage charges to a maximum of $10.00
-INSERT INTO `plans` (`type`, `name`, `price`, `capped_amount`, `terms`, `trial_days`, `test`, `on_install`) VALUES (1, 'Demo', 5.00, 10.00, 'Demo terms', 7, false, true);
+# Create a recurring "Demo" plan for $5.00, with 7 trial days, which will be presented on install to the shop and have the ability to issue usage charges to a maximum of $10.00
+INSERT INTO plans (`type`,`name`,`price`,`capped_amount`,`terms`,`trial_days`,`test`,`on_install`,`created_at`,`updated_at`) VALUES
+('RECURRING','Test Plan',5.00,10.00,'Test terms',7,FALSE,1,NULL,NULL);
 ```
 
 ### On-Install
@@ -130,7 +131,7 @@ public function index()
     ];
 
     // Create a signature to prevent tampering
-    $signature = ShopifyApp::createHmac(['data' => $charge, 'buildQuery' => true]);
+    $signature = createHmac(['data' => $charge, 'buildQuery' => true], Config::get('shopify-app.api_secret'));
 
     // Create the route
     $usageChargeRoute = route('billing.usage_charge', array_merge($charge, ['signature' => $signature]));
@@ -166,6 +167,6 @@ Route::get(
     '/settings',
     'App\Controllers\SettingsController@index'
 )
-->middleware(['auth.shop', 'billable']) // <---
+->middleware(['auth.shopify', 'billable']) // <---
 ->name('settings');
 ```
