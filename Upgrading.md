@@ -1,5 +1,29 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 10.x.x => 11.0.0
+
+*WIP... will update with more better information when possible*
+
+While the package has been completely rewritten for v11, it may be possible (untested) to upgrade.
+
+First, follow the installation guide again as shops have moved into native Laravel users.
+
+After this, you would need to match the new database schema for tables like `plans`, `charges`, etc, as well as apply the new column entries for `users`.
+
+Once done, a SELECT INSERT statement to move data from shops into users with their respective columns, keeping the IDs the same will be smoother.
+
+Next, SELECT UPDATE all rows in `charges` and `plans` table to move the IDs from `shop_id` to `user_id`.
+
+Next, all casing for `status` and `type` on `charges` table will need to be converted to uppercase.
+
+Next, all casing for `type` on `plans` table will need to be converted to uppercase.
+
+Next, you would need to update any use statements to the new namespacings.
+
+Next, any webhook jobs would need to accept `ShopDomain` as the first argument, not `string`, and to get the domain as a string, you would need to use `->toNative()`.
+
+... more to come ...
+
 ## 9.x.x => 10.0.0
 
 No internal changes are required. However, be aware partial flow for auth was removed and only full flow auth exists now.
