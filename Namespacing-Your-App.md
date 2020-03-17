@@ -32,12 +32,12 @@ You can replace this value with a string directly, or add `SHOPIFY_APP_NAMESPACE
 By default, all queries on the database for the app are scoped to the current namespace for the shop. If you'd like to check all instances across all namespaces for a shop, you will need to remove the global scope on the query call, example:
 
 ```php
-use OhMyBrew\ShopifyApp\Models\Shop;
-use OhMyBrew\ShopifyApp\Namespaces\NamespaceScope;
+use App\User;
+use Osiset\ShopifyApp\Storage\Scopes\Namespacing;
 
 // ...
 
-$shopInstances = Shop::withoutGlobalScope(NamespaceScope::class)->where('shopify_domain', 'example.myshopify.com')->get();
+$shopInstances = User::withoutGlobalScope(Namespacing::class)->where('name', 'example.myshopify.com')->get();
 ```
 
 Now, if `example.myshopify.com` is listed in the `shops` table more than once in different namespaces, you will be able to grab all those records.
