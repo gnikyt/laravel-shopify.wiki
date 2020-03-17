@@ -19,25 +19,25 @@ You may open up `App\Jobs\AfterAuthenticateJob` and replace it with these conten
 
 namespace App\Jobs;
 
-use OhMyBrew\ShopifyApp\Models\Shop;
+use Osiset\ShopifyApp\Contracts\ShopModel;
 
 class AfterAuthenticateJob
 {
     /**
      * Shop's instance.
      *
-     * @var string
+     * @var ShopModel
      */
     protected $shop;
 
     /**
      * Create a new job instance.
      *
-     * @param object $shop The shop's object
+     * @param ShopModel $shop The shop's object
      *
      * @return void
      */
-    public function __construct(Shop $shop)
+    public function __construct(ShopModel $shop)
     {
         $this->shop = $shop;
     }
@@ -52,7 +52,7 @@ class AfterAuthenticateJob
         if (!$this->shop->isGrandfathered()) {
             $planName = $this->shop->api()->rest('GET', '/admin/shop.json')->body->shop->plan_name;
             if ($planName === 'affiliate' || $planName === 'staff_business') {
-                 $this->shop->grandfathered = true;
+                 $this->shop->shopify_grandfathered = true;
                  $this->shop->save();
             }
         }
@@ -123,7 +123,7 @@ Since this job will fire every auth and not just once, you may wish to implement
         if (!$this->shop->isGrandfathered()) {
             $planName = $this->shop->api()->rest('GET', '/admin/shop.json')->body->shop->plan_name;
             if ($planName === 'affiliate' || $planName === 'staff_business') {
-                 $this->shop->grandfathered = true;
+                 $this->shop->shopify_grandfathered = true;
                  $this->shop->save();
             }
         }
@@ -141,7 +141,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddFinishedSetupToShopsTable extends Migration
+class AddFinishedSetupToUsersTable extends Migration
 {
     /**
      * Run the migrations.
@@ -150,7 +150,7 @@ class AddFinishedSetupToShopsTable extends Migration
      */
     public function up()
     {
-        Schema::table('shops', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table) {
             $table->boolean('finished_setup')->default(false);
         });
     }
@@ -162,7 +162,7 @@ class AddFinishedSetupToShopsTable extends Migration
      */
     public function down()
     {
-        Schema::table('shops', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('finished_setup');
         });
     }
@@ -183,7 +183,7 @@ Run the migration via `php artisan migrate`. Then, modify the `AfterAuthenticate
         if (!$this->shop->isGrandfathered()) {
             $planName = $this->shop->api()->rest('GET', '/admin/shop.json')->body->shop->plan_name;
             if ($planName === 'affiliate' || $planName === 'staff_business') {
-                 $this->shop->grandfathered = true;
+                 $this->shop->shopify_grandfathered = true;
                  $this->shop->finished_setup = true;
                  $this->shop->save();
             }
