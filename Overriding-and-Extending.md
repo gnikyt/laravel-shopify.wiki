@@ -9,7 +9,7 @@ To override the homepage route to point to your controller you can add the follo
 Route::get(
     '/',
     'HomeController@index'
-)->middleware(['auth.shop', 'billable'])->name('home');
+)->middleware(['auth.shopify', 'billable'])->name('home');
 ```
 
 `/` will now point to your own controller `HomeController`. Now, you can add your own methods/views. Keep in mind, to extend the base layout as it contains all ESDK setup, example: `@extends('shopify-app::layouts.default')`.
@@ -28,44 +28,4 @@ Laravel will look for views in `resources/views/vendor/shopify-app`. To override
 
 ## Models
 
-You can create `Shop.php` in `App` folder and extend the package's model.
-
-```php
-<?php
-
-namespace App;
-
-use OhMyBrew\ShopifyApp\Models\Shop as BaseShop;
-
-class Shop extends BaseShop
-{
-    protected $table = 'shops';
-
-    // Your extensions or changes
-}
-```
-
-You may also simply use the trait such as:
-
-```php
-<?php
-
-use OhMyBrew\ShopifyApp\Traits\ShopModelTrait;
-
-class Shop
-{
-    use ShopModelTrait;
-
-    // Your extensions or changes here
-}
-```
-
-But beware, you must also copy over the model properties from `OhMyBrew\ShopifyApp\Models\Shop` for Eloquent to properly work with the model.
-
-**Important**: In either case, you should open `config/shopify-app.php` and change `shop_model` to point to your own shop model, or set the path to the `SHOPIFY_SHOP_MODEL` environment variable.
-
-Example:
-
-```php
-'shop_model' => '\App\Shop' // or env('SHOPIFY_SHOP_MODEL') and change .env to point to it
-```
+Simply edit your Laravel user's model class.
