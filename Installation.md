@@ -1,10 +1,10 @@
-*For v10.x.x & v9.x.x & 8.x.x*
+*For v11.x.x*
 
 ***
 
 First off, the best way is to use Composer to grab the code:
 
-`composer require ohmybrew/laravel-shopify`
+`composer require osiset/laravel-shopify`
 
 This will download `laravel-shopify` for Laravel >= `5.6`.
 
@@ -54,7 +54,7 @@ Optionally, to make your own, edit `routes/web.php` and modify the default route
 ```php
 Route::get('/', function () {
     return view('welcome');
-})->middleware(['auth.shop'])->name('home');
+})->middleware(['auth.shopify'])->name('home');
 ```
 
 Next, modify `resources/views/welcome.blade.php` to extend this packages' layout for Shopify AppBridge abilities, example:
@@ -63,7 +63,8 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
 @extends('shopify-app::layouts.default')
 
 @section('content')
-    <p>You are: {{ ShopifyApp::shop()->shopify_domain }}</p>
+    <!-- You are: (shop domain name) -->
+    <p>You are: {{ Auth::user()->name }}</p>
 @endsection
 
 @section('scripts')
@@ -99,7 +100,7 @@ By default Laravel uses the `sync` driver to process jobs. These jobs run immedi
 
 This package uses jobs to install webhooks, scripttags, and an option after-install hook if any are defined in the configuration. If you do not have any after-install hooks, scripttags, or webhooks to install on the shop, you may skip this section.
 
-If you do however, you can leave the `sync` driver as default. But, it may impact load times for the customer accessing the app. Its recommended to setup Redis or database as your default driver in `config/queue.php` so jobs can run in the background and not affect the frontend performance. See [Laravel's docs on setting up queue drivers](https://laravel.com/docs/5.4/queues).
+If you do however, you can leave the `sync` driver as default. But, it may impact load times for the customer accessing the app. Its recommended to setup Redis or database as your default driver in `config/queue.php` so jobs can run in the background and not affect the frontend performance. See [Laravel's docs on setting up queue drivers](https://laravel.com/docs/7.x/queues).
 
 For more information on creating webhooks, see [[Creating Webhooks]] of this wiki or [[After Authentication Job]].
 
@@ -156,7 +157,9 @@ To combat this, it is recommended to implement some mechanism to avoid a loop. F
 By default Appbridge is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_APPBRIDGE_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any AppBridge modes.
 
 Please note, `X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
+
 ```
 add_header X-Frame-Options "SAMEORIGIN";
 ```
+
 The Nginx configuration is found in `Laravel Forge` at the very bottom of the page for the site in question: `Files->Edit Nginx Configuration` 
