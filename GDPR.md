@@ -38,7 +38,8 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use OhMyBrew\ShopifyApp\Models\Shop;
+use App\User;
+use Osiset\ShopifyApp\Objects\Values\ShopDomain;
 
 class ShopRedactJob implements ShouldQueue
 {
@@ -47,7 +48,7 @@ class ShopRedactJob implements ShouldQueue
     /**
      * Shop's myshopify domain
      *
-     * @var string
+     * @var ShopDomain
      */
     public $shopDomain;
 
@@ -61,12 +62,12 @@ class ShopRedactJob implements ShouldQueue
     /**
      * Create a new job instance.
      *
-     * @param string $shopDomain The shop's myshopify domain
-     * @param object $webhook    The webhook data (JSON decoded)
+     * @param ShopDomain $shopDomain The shop's myshopify domain
+     * @param object     $webhook    The webhook data (JSON decoded)
      *
-     * @return void
+     * @return self
      */
-    public function __construct($shopDomain, $data)
+    public function __construct(ShopDomain $shopDomain, object $data)
     {
         $this->shopDomain = $shopDomain;
         $this->data = $data;
@@ -80,12 +81,10 @@ class ShopRedactJob implements ShouldQueue
     public function handle()
     {
         try {
-            $shop = Shop::where('shopify_domain', $this->shopDomain)->first();
+            $shop = User::where('name', $this->shopDomain->toNative())->first();
             $shop->delete();
             return;
-        }
-        
-        catch(\Exception $e){
+        } catch(\Exception $e) {
             Log::error($e->getMessage());
         }
     }
