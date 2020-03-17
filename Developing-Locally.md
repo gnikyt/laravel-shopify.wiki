@@ -6,6 +6,7 @@ This guide assumes you've setup Laravel locally and have this package installed 
 
 + [Valet Method](#valet)
 + [Docker Method](#docker-method)
++ [Laradock Method](#)
 
 ## Valet Method
 
@@ -180,6 +181,6 @@ You should be able to access `https://localhost.ssl:8000/login` and see the app 
 
 Again, this is very basic and to be used as a guide. You can achieve the same results using Homstead, Vagrant, etc.
 
-## Homestead Method
+## Laradock (Docker) Methos
 
 ---- Coming soon ----
