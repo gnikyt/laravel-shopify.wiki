@@ -13,6 +13,4 @@ Note: No `.env` file is needed to be configured, simply run phpunit.
 
 ***
 
-TravisCI status and history: [here](https://travis-ci.org/ohmybrew/laravel-shopify)
-
-Coveralls status and history: [here](https://coveralls.io/github/ohmybrew/laravel-shopify?branch=master)
+In this repository the testing is handled by GitHub Actions against a matrix of different PHP and Laravel versions. Code coverage is published to Coveralls.
