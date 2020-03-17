@@ -137,7 +137,7 @@ php artisan vendor:publish --tag=shopify-migrations && php artisan migrate
 
 ***
 
-##### AppBridge & Legacy
+### AppBridge & Legacy
 
 By default Appbridge is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_APPBRIDGE_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any AppBridge modes.
 
