@@ -2,21 +2,13 @@ Here's some helpful tips on using this package's facade.
 
 ## Accessing the current shop
 
-Using the facade:
+Simply use Laravel's `Auth::user()`.
 
-```php
-// Returns instance of \OhMyBrew\ShopifyApp\Models\Shop
-// For this to properly work your route must be behind auth.shop
-// In example: Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shop']);
-// In controllers you must include: use OhMyBrew\ShopifyApp\Facades\ShopifyApp;
-ShopifyApp::shop()
-```
-
-Simple Controller Example:
+Controller example:
 
 In routes/web.php:
 
-`Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shop']);`
+`Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shopify']);`
 
 ```
 <?php
@@ -24,15 +16,16 @@ In routes/web.php:
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use OhMyBrew\ShopifyApp\Facades\ShopifyApp;
+use Illuminate\Support\Facades\Auth;
 use Log;
 
 class ShopifyController extends Controller
 {
     public function index() {
-  
-        $shop = ShopifyApp::shop();
-        Log::info('This is the Shop Object: '.print_r($shop,true));
+        $shop = Auth::user();
+        $domain = $shop->getDomain()->toNative();
+
+        Log::info('This is the Shop Object: '.json_encode($shop));
         return;
 
     }
@@ -43,15 +36,15 @@ class ShopifyController extends Controller
 ## Accessing API for the current shop
 
 ```php
-// Returns instance of \OhMyBrew\BasicShopifyAPI (ohmybrew/basic-shopify-api)
-$shop = ShopifyApp::shop();
+// Returns instance of \Osiset\BasicShopifyAPI (osiset/basic-shopify-api)
+$shop = Auth::user();
 $shop->api()->rest(...);
 ```
 
 Example:
 
 ```php
-$shop = ShopifyApp::shop();
+$shop = Auth::user();
 $request = $shop->api()->rest('GET', '/admin/shop.json');
 echo $request->body->shop->name;
 ```
@@ -63,21 +56,12 @@ For single/recurring/credit type charges, you can access them via the Charge mod
 Example:
 
 ```php
-$shop = ShopifyApp::shop();
-$charge = $shop->planCharge();
-print_r($charge->retrieve()); // Returns an object of the API data for the charge
-```
+use Osiset\ShopifyApp\Services\ChargeHelper;
 
-## URLs in Blade Templates
-
-Its a good idea to utilize our built in Blade helpers for URLs to ensure the shop domain is passed to prevent session clashing. Both functions, `shop_route` and `shop_url` will append the shop's Shopify domain as a GET parameter.
-
-```html
-<!-- shop_route() extends route() so you can use it just the same... -->
-<a href="{{ shop_route('your-orders') }}">Orders</a>
-
-<!-- For custom URLS... !->
-<a href="{{ shop_url('/custom-url') }}">Orders</a>
+$shop = Auth::user();
+$chargeHelper = app()->make(ChargeHelper::class);
+$charge = $chargeHelper->chargeForPlan($shop->plan->getId(), $shop);
+$chargeApi = $chargeHelper->useCharge($charge->getReference())->retrieve(); 
 ```
 
 ## Rate Limiting
@@ -109,4 +93,4 @@ This will not handle the _429 Too Many Requests_ exception from Shopify, but it 
 
 For more information on Shopify's rate limiting, see [Shopify's documentation](https://help.shopify.com/en/api/getting-started/api-call-limit).
 
-For more information on rate limiting features, see [BasicShopifyAPI](https://github.com/ohmybrew/Basic-Shopify-API#rate-limiting).
+For more information on rate limiting features, see [BasicShopifyAPI](https://github.com/osiset/Basic-Shopify-API#rate-limiting).
