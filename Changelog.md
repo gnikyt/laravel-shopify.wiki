@@ -1,5 +1,16 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.0.0
+
+*Warning: In no way can you move from 10.x.x t0 11.0.0, see Upgrading for more information.*
+
++ Complete package rewrite.
++ Shops are now moved into native Laravel user table.
++ Auth is now moved into native Laravel auth handling.
++ New services to assist in API calls, cookie handling, and more.
++ Code separated into comparments, Actions, Queriers, Commands, Contracts, Services, Traits, and more.
++ Many thankful contributions and pull requests pulled into the code
+
 ## 10.2.1
 
 + Adjusted exception handler to use `app.debug`.
