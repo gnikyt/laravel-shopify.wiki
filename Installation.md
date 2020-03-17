@@ -109,7 +109,7 @@ Next, modify the class line to become:
 class User extends Authenticatable implements IShopModel
 ```
 
-Nexy, inside the class, add:
+Next, inside the class, add:
 
 ```php
 use ShopModel;
