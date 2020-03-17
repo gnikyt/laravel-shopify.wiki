@@ -46,6 +46,14 @@ Now, when visiting the proxy URL on your shop, you should see "Hello, world!" em
 
 ## Notes
 
+### Responses
+
 Be sure to return a `200` response on your controller method. If you wish to integrate nicely with the shop's theming be sure to also respond with content type being `application/liquid`.
+
+
+### Browser "downloads" Liquid
+
+If the browser is prompting download of `application/liquid` file, and your response is `200` status with header `Content-Type: application/liquid`, then the issue lies within your server setup, not the package.
+
 
 For more information, see [Shopify's docs on application proxies](https://help.shopify.com/api/tutorials/application-proxies).
