@@ -6,16 +6,17 @@ Shopify makes a request to the app, this package will verify the request, you ca
 
 1. Visit your app in the Shopify Dashboard
 2. Click `Extensions`
-3. Scroll down to `Application Proxy`
-4. Enter the handle (example: apps/proxy, or tools/your-app, etc)
-5. Enter the URL to the proxy route of your application
-6. Hit save
+3. Click `Manage Extensions`
+4. Scroll down to `Online Store` and enable it
+5. Enter the handle (example: apps/proxy, or tools/your-app, etc)
+6. Enter the URL to the proxy route of your application
+7. Hit save
 
 ## Creating an App Proxy: Controller Method
 
 ### Proxy Controller
 
-`php artisan make:controller appProxy`
+`php artisan make:controller AppProxy`
 
 This will create a file `AppProxy.php` in `app/Http/Controllers`.
 
