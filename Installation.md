@@ -92,6 +92,68 @@ Middlewares are handled by the provider of this package for you.
 
 ***
 
+### Models
+
+You will need to modify your Laravel user model. Normally located in `app/User.php` or `app/Models/User.php`.
+
+Open the file, add after the namespace:
+
+```php
+use Osiset\ShopifyApp\Contracts\ShopModel as IShopModel;
+use Osiset\ShopifyApp\Traits\ShopModel;
+```
+
+Next, modify the class line to become:
+
+```php
+class User extends Authenticatable implements IShopModel
+```
+
+Nexy, inside the class, add:
+
+```php
+use ShopModel;
+```
+
+A completed example:
+
+```php
+<?php
+
+namespace App;
+
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Osiset\ShopifyApp\Contracts\ShopModel as IShopModel;
+use Osiset\ShopifyApp\Traits\ShopModel;
+
+class User extends Authenticatable implements IShopModel
+{
+    use Notifiable;
+    use ShopModel;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'name', 'email', 'password',
+    ];
+
+    /**
+     * The attributes that should be hidden for arrays.
+     *
+     * @var array
+     */
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
+}
+```
+
+***
+
 ### Jobs
 
 *Recommendations*
