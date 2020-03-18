@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.0.1
+
++ Fix for #419 merged in #418 - Fix increment on user table linking.
++ Fix for #416 to change all reference of `object` to `stdClass`.
+
 ## 11.0.0
 
 *Warning: In no way can you move from 10.x.x t0 11.0.0, see Upgrading for more information.*
