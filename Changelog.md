@@ -1,5 +1,11 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.1.0
+
++ Per-user token expiration is now respected (#422); if token expires, re-auth is triggered
++ Shopify session token is now tracked in a session cookie (#422); if token is different (most likely due to switching users), re-auth is triggered
++ Fixed issue where "Test on Development Store" button from Shopify Partner Dashboard does not work (#417)
+
 ## 11.0.2
 
 + Additional fixes for `object` to `stdClass` for older PHP versions on #416
