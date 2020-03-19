@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.0.2
+
++ Additional fixes for `object` to `stdClass` for older PHP versions on #416
+
 ## 11.0.1
 
 + Fix for #419 merged in #418 - Fix increment on user table linking.
