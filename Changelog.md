@@ -1,5 +1,12 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.2.0
+
++ Fix #427 - Uninstall job should use shop domain value, not shop ID value
++ Fix #425 - Mismapping of terms for charge
++ Merged #429 to help issue #425 by @Enmaboya
++ Merged #428 to help reinstall/restore of shop by @aepnat
+
 ## 11.1.0
 
 + Per-user token expiration is now respected (#422); if token expires, re-auth is triggered
