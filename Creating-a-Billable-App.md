@@ -107,7 +107,7 @@ You can check a shop's freemium status via: `$shop->isFreemium()`.
 Shopify internally handles cancelling the previous plan. You simply need to direct the shop to the billing screen to accept the new charge.
 
 ```html
-<p><a href="{{ route('billing', ['plan_id' => 2]) }}">Upgrade</a></p>
+<p><a href="{{ route('billing', ['plan' => 2]) }}">Upgrade</a></p>
 ```
 
 The above will direct the shop to the billing screen and present them with plan ID #2 from the `plans` table. You can also simply issue a `redirect` in a controller.
