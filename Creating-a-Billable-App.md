@@ -51,7 +51,7 @@ All plans are stored in the `plans` table.
 
 ### Values
 
-+ `type`; either `RECURRING` for recurring, `ONTIME` for single (required)
++ `type`; either `RECURRING` for recurring, `ONETIME` for single (required)
 + `name`; the name of the plan (required)
 + `price`; the price of the plan (required)
 + `capped_amount`; the maximum the plan will charge the shop for usage charges (required only for recurring type plans and if you plan to issue usage charges)
