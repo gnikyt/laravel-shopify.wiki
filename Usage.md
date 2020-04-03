@@ -49,6 +49,13 @@ $request = $shop->api()->rest('GET', '/admin/shop.json');
 echo $request->body->shop->name;
 ```
 
+Example with parameters:
+```php
+$shop = Auth::user();
+$request = $shop->api()->rest('GET', '/admin/api/customers/search.json', ['query' => 'phone:' . $phone]);
+echo $request->body->customers;
+```
+
 ## Accessing Shop's plan charge
 
 For single/recurring/credit type charges, you can access them via the Charge model's `retrieve` method for charges which exist in the database for a shop.
