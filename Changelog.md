@@ -1,5 +1,11 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.3.0
+
++ Updated namespace of AppUninstalledJob #441 by @awebartisan
++ Only process needed request values #430 by @andrewscofield
++ Fix deleted charge #431 by @aepnat
+
 ## 11.2.0
 
 + Fix #427 - Uninstall job should use shop domain value, not shop ID value
