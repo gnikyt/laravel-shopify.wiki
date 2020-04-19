@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.4.0
+
++ 445 - Adds isRecurring check for activated_on by @awebartisan
++ 449 - Fix 5.8 migration for big ints by @aaronlp
+
 ## 11.3.0
 
 + Updated namespace of AppUninstalledJob #441 by @awebartisan
