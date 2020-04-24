@@ -402,6 +402,7 @@ User::where('name', 'my_store');
 
 ### OhMyBrew
 Check every reference to the `OhMyBrew` package and try to change it in for the `Osiset` namespace.
+Original namespace receieved a copyright notice and had to migrate.
 
 ## 📚 Feedback
 Feel free to add some more best practices in a PR or correct the content.
