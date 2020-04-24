@@ -1,9 +1,9 @@
 This is a (probably uncomplete) upgrade guide. Please provide some feedback from your own experiences.
 
-##📦 Update composer
+## 📦 Update composer
 At the moment of writing, Laravel's latest version was `v7.7.1` and `osiset/laravel-shopify` was `v11.4.0`.
 
-###Laravel
+### Laravel
 Please upgrade your Laravel version first!
 See the [Laravel docs](https://laravel.com/docs/master/upgrade).
 
@@ -11,7 +11,7 @@ You can check your current Laravel version with command: `php artisan --version`
 
 Also check your PHP version!
 
-###Osiset/laravel-shopify package
+### Osiset/laravel-shopify package
 Rename the package in `composer.json`:
 
 `"ohmybrew/laravel-shopify": "^10.3"`
@@ -20,14 +20,14 @@ Rename the package in `composer.json`:
 
 And do a `composer update`.
 
-##🔧 Configuration
+## 🔧 Configuration
 Publish new files from the package: `php artisan vendor:publish`
 And choose the number of the provider: `Osiset\ShopifyApp\ShopifyAppProvider`
 
 New files will be published to your app but the existing files won't be overwritten! You have to manually check those files.
 Below, you find some crucial files that need your attention.
 
-###Models
+### Models
 One crucial change is that `app/Models/Shop.php` is no longer used. We now put all the shop info into the Laravel User model, which is normally located in `app/User.php` or `app/Models/User.php`.
 
 You User model should look like this:
@@ -76,20 +76,20 @@ And as last part of this section, **replace all code occurences** from `App\Mode
 As a tip, you can replace usages like `use App\Models\Shop;` into `use App\User as Shop;`
 With this change, you're still using the `Shop` name instead of changing all your occurences in your class.
 
-###config/shopify-app.php
+### config/shopify-app.php
 Copy `vendor/osiset/laravel-shopify/src/ShopifyApp/resources/config/shopify-app.php` to `config/shopify-app.php` and make sure all settings are correct for your app.
 
 Pay attention to your webhooks and scripttags. The original file doesn't have default installed webhooks or scripttags.
 
 Also the key `config('shopify-app.shop_model')` has been removed. Please change all usages with `env('SHOPIFY_SHOP_MODEL')`.
 
-###Views
+### Views
 The package will add some new views in your package for `auth`, `billing` and `partials`.
 The other views, you have to check manually which views have changed parameters or content.
 
 Like the `shopOrigin` parameter in `resources/views/vendor/shopify-app/layouts/default.blade.php` has been changed from `ShopifyApp::shop()->shopify_domain` to `Auth::user()->name`.
 
-###Homecontroller
+### Homecontroller
 You should use the `HomeController` trait in your `HomeController`.
 
 ```php
@@ -104,10 +104,10 @@ class HomeController extends Controller
 
 ```
 
-###Jobs
+### Jobs
 Like early said: take a look at your webhooks in `config/shopify-app.php` and make sure your webhook code is using or extending the Osiset package.
 
-###Kernel
+### Kernel
 Edit the route middlewares in your `app/Http/Kernel.php`.
 
 ```php
@@ -117,10 +117,10 @@ Edit the route middlewares in your `app/Http/Kernel.php`.
 'billable' => \Osiset\ShopifyApp\Http\Middleware\Billable::class,
 ```
 
-###Middleware
+### Middleware
 You can remove the `\App\Http\Middleware\AuthShop` class because this is now handled by the package middleware.
 
-##🗃 Database
+## 🗃 Database
 **!!!Before your start, make sure you have a database dump as a backup!!!**
 
 The database scheme has changed a bit.
@@ -132,7 +132,7 @@ If not, the migration from the Osiset package will run automatically and may wil
 
 If you want to manually do the migrations by yourself (recommended), add `SHOPIFY_MANUAL_MIGRATIONS` to your environment files and set it on `true`.
 
-###Mutation: Type column
+### Mutation: Type column
 The column `type` for tables `plans` and `charges` are changed from type `integer` to `string`.
 Add this migration by doing `php artisan make:migration modify_type_type` in your terminal and paste below code:
 
@@ -179,7 +179,7 @@ class ModifyTypeType extends Migration
 }
 ```
 
-###Mutation: expires_on in charges table
+### Mutation: expires_on in charges table
 The `charges` table requires a new column `expires_on`. Create the migration: `php artisan make:migration add_expires_on_to_charges_table`.
 
 ```php
@@ -217,7 +217,7 @@ class AddExpiresOnToChargesTable extends Migration
 }
 ```
 
-###Mutation: User table
+### Mutation: User table
 Since we use the Laravel's User model instead of a Shop model, we need to create some extra columns.
 
 Create migration: `php artisan make:migration add_shop_columns_to_users_table`
@@ -272,7 +272,7 @@ class AddShopColumnsToUsersTable extends Migration
 }
 ```
 
-###Mutation: Shop to User
+### Mutation: Shop to User
 Some tables need to change their column names from `shop_id` to `user_id` like the `charges` table.
 
 Create migration: `php artisan make:migration modify_shop_id_column_for_charges_table`
@@ -318,7 +318,7 @@ class ModifyShopIdColumnForChargesTable extends Migration
 
 Make sure all your other tables have updated their `shop_id` reference to the `user_id` reference! Also the Models!
 
-###Migration: remove unique index on email
+### Migration: remove unique index on email
 Because email addresses should be unique in a `users` table, we have a unique index on the `email` column.
 
 If you think about it, multiple shops can have the same email address. So we need to remove the unique index first before inserting data from the shop table.
@@ -360,10 +360,10 @@ class ModifyEmailIndexForUsersTable extends Migration
 }
 ```
 
-###Execute the migrations
+### Execute the migrations
 After you added all above migrations, let's do the migration command: `php artisan migrate`
 
-###MySQL: Move data from shops into users
+### MySQL: Move data from shops into users
 Use the following `SELECT INSERT` statement to move data from the `shops` table into the `users` table with their respective columns. Keeping the IDs the same will be smoother.
 
 ```mysql
@@ -371,7 +371,7 @@ INSERT INTO users (id, name, email, password, created_at, updated_at, shopify_gr
 SELECT id, shopify_domain, email, shopify_token, created_at, updated_at, grandfathered, freemium, plan_id, deleted_at FROM shops;
 ```
 
-###Status and type to uppercase
+### Status and type to uppercase
 We need to update the `status` and `type` columns in the `charges` table and `type` in `plans` table. Their data should be converted to uppercase.
 
 Use below query to update the data to uppercase.
@@ -382,14 +382,14 @@ UPDATE charges SET type = UPPER(type);
 UPDATE plans SET type = UPPER(type);
 ```
 
-###Remove Shop table (optional)
+### Remove Shop table (optional)
 Since we use the User model, the Shop model can be removed from code and database.
 As a personal preference, I don't remove this code and table because I still want it as a kind of backup.
 
-##🎨 Update namespaces
+## 🎨 Update namespaces
 As last part, you should check all your existing code on namespacings.
 
-###Shop
+### Shop
 Update `ShopifyApp::shop()` to `Auth::user()`.
 
 Be aware that `shopify_domain` has been changed to `name` like:
@@ -400,8 +400,8 @@ Shop::where('shopify_domain', 'my_store');
 User::where('name', 'my_store');
 ```
 
-###OhMyBrew
+### OhMyBrew
 Check every reference to the `OhMyBrew` package and try to change it in for the `Osiset` namespace.
 
-##📚 Feedback
+## 📚 Feedback
 Feel free to add some more best practices in a PR or correct the content.
