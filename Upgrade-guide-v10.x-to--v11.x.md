@@ -374,12 +374,19 @@ SELECT id, shopify_domain, email, shopify_token, created_at, updated_at, grandfa
 ### Status and type to uppercase
 We need to update the `status` and `type` columns in the `charges` table and `type` in `plans` table. Their data should be converted to uppercase.
 
-Use below query to update the data to uppercase.
+Use below query to update the `status` in the `charges` table to uppercase.
 
 ```mysql
 UPDATE charges SET status = UPPER(status);
-UPDATE charges SET type = UPPER(type);
-UPDATE plans SET type = UPPER(type);
+```
+
+For the `type` column in `charges` and `plans` table, you should first check the ID of the type in `\Osiset\ShopifyApp\Objects\Enums\ChargeType`.
+
+For example, if you have an app with recurring charges, please insert below queries:
+
+```
+UPDATE plans set type = 'RECURRING' where type = 1;
+UPDATE charges set type = 'RECURRING' where type = 1;
 ```
 
 ### Remove Shop table (optional)
