@@ -105,7 +105,11 @@ class HomeController extends Controller
 ```
 
 ### Jobs
-Like early said: take a look at your webhooks in `config/shopify-app.php` and make sure your webhook code is using or extending the Osiset package.
+Like early said: take a look at your webhooks in `config/shopify-app.php`. And make sure your code is using or extending the Osiset package.
+
+You have to update the constructor of your webhook job. the first argument is from the type `Osiset\ShopifyApp\Objects\Values\ShopDomain` and second part is your data.
+
+Please review this at `\Osiset\ShopifyApp\Traits\WebhookController` trait.
 
 ### Kernel
 Edit the route middlewares in your `app/Http/Kernel.php`.
