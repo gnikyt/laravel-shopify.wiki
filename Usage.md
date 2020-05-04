@@ -39,6 +39,7 @@ class ShopifyController extends Controller
 // Returns instance of \Osiset\BasicShopifyAPI (osiset/basic-shopify-api)
 $shop = Auth::user();
 $shop->api()->rest(...);
+$shop->api()->graph(...);
 ```
 
 Example:
@@ -46,6 +47,7 @@ Example:
 ```php
 $shop = Auth::user();
 $request = $shop->api()->rest('GET', '/admin/shop.json');
+// $request = $shop->api()->graph('{ shop { name } }');
 echo $request->body->shop->name;
 ```
 
