@@ -6,6 +6,10 @@
 
 While the package has been completely rewritten for v11, it may be possible (untested) to upgrade.
 
+### (Almost) complete guide
+https://github.com/osiset/laravel-shopify/wiki/Upgrade-guide-v10.x-to--v11.x
+
+### Short guide
 First, follow the installation guide again as shops have moved into native Laravel users.
 
 After this, you would need to match the new database schema for tables like `plans`, `charges`, etc, as well as apply the new column entries for `users`.
