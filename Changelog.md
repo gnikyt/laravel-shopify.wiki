@@ -1,5 +1,12 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 11.5.0
+
++ Parse query strings the same as Shopify to support array parameters by @joelvh #469 
++ Fix for #424 by aliasing ONETIME to CHARGE for ChargeType enum
++ Fix for #462 to ensure HMAC is passed if shop is guest
++ ShopDomain object instead of string in webhook-job stub by @awebartisan #472
+
 ## 11.4.0
 
 + 445 - Adds isRecurring check for activated_on by @awebartisan
