@@ -1,5 +1,11 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 12.0.0 (draft)
+
+*Warning: Contains potential breaking changes to API access, see Upgrading for more information*
+
++ Upgrade to v9.0 of underlying API package
+
 ## 11.5.0
 
 + Parse query strings the same as Shopify to support array parameters by @joelvh #469 
