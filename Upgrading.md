@@ -1,8 +1,44 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
-## 10.x.x => 11.0.0
+## 11.x.x => 12.0.0
 
-*WIP... will update with more better information when possible*
+**Removal in config/shopify-app.php**
+The following config options we're removed:
+
+1. `api_rate_limit_cycle_buffer`
+2. `api_rate_limit_cycle`
+3. `api_rate_limiting_enabled`
+4. `api_class`.
+
+**Addition in config/shopify-app.php**
+The following config options we're added, see `config/shopify-app.php` in this repo:
+
+1. `api_time_store`
+2. `api_limit_store`
+3. `api_deferrer`
+4. `api_init`
+
+**Change for API access**
+The responses from GraphQL and REST calls now return an `array`, where previously it was `stdClass`.
+The `body` also returns instance of `Osiset\BasicShopifyAPI\ResponseAccess`, which allows you to access the data by object notation or array.
+
+Upgrading is simple, anything where you have `$response->body->....`, change to `$response['body']->...` or even to `$response['body'][...]`.
+
+Example, before:
+
+```
+$response = $shop->api()->rest('GET', '/admin/shop.json');
+echo $response->body->shop->name;
+```
+
+Example, after:
+
+```
+$response = $shop->api()->rest('GET', '/admin/shop.json');
+echo $response['body']->shop->name; // or $response['body']['shop']['name'];
+```
+
+## 10.x.x => 11.0.0
 
 While the package has been completely rewritten for v11, it may be possible (untested) to upgrade.
 
