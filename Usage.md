@@ -24,10 +24,11 @@ class ShopifyController extends Controller
     public function index() {
         $shop = Auth::user();
         $domain = $shop->getDomain()->toNative();
+        $shopApi = $shop->api()->rest('GET', '/admin/shop.json')['body']['shop'];
 
-        Log::info('This is the Shop Object: '.json_encode($shop));
+        Log::info("Shop {$domain}'s object:" . json_encode($shop));
+        Log::info("Shop {$domain}'s API objct:" . json_encode($shopApi));
         return;
-
     }
 }
 
@@ -36,7 +37,7 @@ class ShopifyController extends Controller
 ## Accessing API for the current shop
 
 ```php
-// Returns instance of \Osiset\BasicShopifyAPI (osiset/basic-shopify-api)
+// Underlying API package (osiset/basic-shopify-api)
 $shop = Auth::user();
 $shop->api()->rest(...);
 $shop->api()->graph(...);
@@ -48,14 +49,14 @@ Example:
 $shop = Auth::user();
 $request = $shop->api()->rest('GET', '/admin/shop.json');
 // $request = $shop->api()->graph('{ shop { name } }');
-echo $request->body->shop->name;
+echo $request['body']['shop']['name'];
 ```
 
 Example with parameters:
 ```php
 $shop = Auth::user();
-$request = $shop->api()->rest('GET', '/admin/api/customers/search.json', ['query' => 'phone:' . $phone]);
-echo $request->body->customers;
+$request = $shop->api()->rest('GET', '/admin/api/customers/search.json', ['query' => "phone:{$phone}"]);
+echo $request['body']['customers'];
 ```
 
 ## Accessing Shop's plan charge
@@ -77,29 +78,22 @@ $chargeApi = $chargeHelper->useCharge($charge->getReference())->retrieve();
 
 ### Info
 
-The package (through _BasicShopifyAPI_ library) has the ability to handle basic rate limiting to ensure your API requests will run a single API call during _x_ milliseconds.
+The package (through _BasicShopifyAPI_ library) has the ability to handle basic rate limiting to ensure your API requests will run a single API call during _x_ milliseconds for REST, and for GraphQL it will ensure only _x_ points are used within 1 second.
 
 ### Limits
 
-+ Plus Plans: 2 calls per 500ms (4 calls per second)
-+ Regular Plans: 1 call per 500ms (2 calls per second)
++ Plus Plans (REST): 2 calls per 500ms (4 calls per second)
++ Regular Plans (REST): 1 call per 500ms (2 calls per second)
 
-### Enable
++ Plus Plans (GraphQL): 100 points per 1s
++ Regular Plans (GraphQL): 50 points per 1s
 
-To enable, edit your environment variables or `config/shopify-app.php`; example (for env variables):
+### Retry
 
-```conf
-SHOPIFY_API_RATE_LIMITING_ENABLED=true
-SHOPIFY_API_RATE_LIMIT_CYCLE=500 # This is default
-SHOPIFY_API_RATE_LIMIT_BUFFER=100 # This is default
-```
-
-### Notes
-
-This will not handle the _429 Too Many Requests_ exception from Shopify, but it will track the time it takes to completed one API calls to another, and if the call is too quick, it will calculate the required microseconds needed to sleep before making another call. For _429_ specifically, should it ever happen, you'll have to handle this through your own code by checking the API credits remaining. 
+API calls will be retried at a default of two times if the API response code is 500, 429, or 503.
 
 ### Additional Information
 
 For more information on Shopify's rate limiting, see [Shopify's documentation](https://help.shopify.com/en/api/getting-started/api-call-limit).
 
-For more information on rate limiting features, see [BasicShopifyAPI](https://github.com/osiset/Basic-Shopify-API#rate-limiting).
+For more information on underlying API package features, see [BasicShopifyAPI](https://github.com/osiset/Basic-Shopify-API).
