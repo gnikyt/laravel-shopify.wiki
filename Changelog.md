@@ -5,6 +5,8 @@
 *Warning: Contains potential breaking changes to API access, see Upgrading for more information*
 
 + Upgrade to v9.0 of underlying API package
++ `ApiSession` transfer object removed, replaced with underlying API package's `Osiset\BasicShopifyAPI\Session`
++ All return types for `Services/ApiHelper` which we're `stdClass` are now changed to `Osiset\BasicShopifyAPI\ResponseAccess` or `array`
 
 ## 11.5.0
 
