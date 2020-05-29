@@ -6,7 +6,7 @@ First off, the best way is to use Composer to grab the code:
 
 `composer require osiset/laravel-shopify`
 
-This will download `laravel-shopify` for Laravel >= `5.6`.
+This will download `laravel-shopify` for Laravel >= `5.8`.
 
 ### Providers & Facades
 
@@ -83,6 +83,8 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
     </script>
 @endsection
 ```
+
+You're also welcome to incorporate Polaris as normal.
 
 ***
 
