@@ -1,6 +1,6 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
-## 12.0.0 (draft)
+## 12.0.0
 
 *Warning: Contains potential breaking changes to API access, see Upgrading for more information*
 
