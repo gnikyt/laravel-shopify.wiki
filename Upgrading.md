@@ -3,7 +3,7 @@
 ## 11.x.x => 12.0.0
 
 **Removal in config/shopify-app.php**
-The following config options we're removed:
+The following config options were removed:
 
 1. `api_rate_limit_cycle_buffer`
 2. `api_rate_limit_cycle`
