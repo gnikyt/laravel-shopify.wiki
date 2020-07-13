@@ -23,6 +23,7 @@
 ### Development
 
 - [[Developing locally|Developing-Locally]]
+- [[ngrok & ngrok issues|ngrok]]
 - [[How shop installation & authentication works internally|Shop-Installation-and-Authentication-Process]]
 - [[Overriding and extending this package|Overriding-and-Extending]]
 
