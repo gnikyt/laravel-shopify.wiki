@@ -1,5 +1,15 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 12.1.0
+
++ ShopModel trait boot method by @bilfeldt #517
++ Fix for old authentication middleware by @bilfeldt #519
++ Support for new annual subscriptions by @aepnat #516
+
+## 12.0.1
+
++ Updated type hints for underlying API library
+
 ## 12.0.0
 
 *Warning: Contains potential breaking changes to API access, see Upgrading for more information*
