@@ -168,6 +168,40 @@ If you do however, you can leave the `sync` driver as default. But, it may impac
 
 For more information on creating webhooks, see [[Creating Webhooks]] of this wiki or [[After Authentication Job]].
 
+#### ScriptTags Job
+
+First, you need to get permission for write script tags to storefront. Add `write_script_tags` to `api_scopes` (or in `SHOPIFY_API_SCOPES` env variable) in `config/shopify-app.php` like the following:
+
+```php
+'api_scopes' => env('SHOPIFY_API_SCOPES', 'read_products,write_products,write_script_tags'),
+```
+
+Second, add script tag values to `scripttags` in `config/shopify-app.php`:
+
+```php
+'scripttags' => [
+    [
+        'src' => env('SHOPIFY_SCRIPTTAG_1_SRC', 'https://some-app.com/some-controller/js-method-response'),
+        'event' => env('SHOPIFY_SCRIPTTAG_1_EVENT', 'onload'),
+        'display_scope' => env('SHOPIFY_SCRIPTTAG_1_DISPLAY_SCOPE', 'online_store')
+    ]
+],
+```
+
+If you want to add local javascript file, you can do like the following:
+
+```php
+'scripttags' => [
+    [
+        'src' => env('SHOPIFY_SCRIPTTAG_1_SRC', env('APP_URL') . '/scripttags/dummy.js'),
+        'event' => env('SHOPIFY_SCRIPTTAG_1_EVENT', 'onload'),
+        'display_scope' => env('SHOPIFY_SCRIPTTAG_1_DISPLAY_SCOPE', 'online_store')
+    ]
+],
+```
+
+`dummy.js` should be in `public/scripttags` directory.
+
 #### Uninstalled Job (recommended)
 
 There is a default job provided which soft deletes the shop, and its charges (if any) for you. You're able to install this job directly or extend it.
