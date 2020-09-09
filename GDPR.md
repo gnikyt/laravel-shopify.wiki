@@ -159,7 +159,7 @@ This will create a webhook job: `App/Jobs/CustomersDataRequestJob`. You're now f
 1. Visit your partner dashboard and select your app
 2. Click the *App Setup* link from the top toolbar
 3. Scroll down to *Mandatory Webhooks*
-4. Enter `https://(your-domain).com/webhook/shop-redact` and `https://(your-domain).com/webhook/customers-redact`
+4. Enter `https://(your-domain).com/webhook/shop-redact`, `https://(your-domain).com/webhook/customers-redact` and `https://(your-domain).com/webhook/customers-data-request`
 
 ## Notes
 
