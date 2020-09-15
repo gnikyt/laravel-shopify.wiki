@@ -1,5 +1,35 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 13.0.0 (DRAFT)
+
+* Add Laravel 8 support (#570)
+* API library updated to support Laravel 8 / Guzzle 7 (#582)
+* Removal of "login" route and view
+* Unused script tags auto-deleted (#543)
+* Unused webhooks auto-deleted
+
+**Internal:**
+
+* Always use proper assertions for testing (#581)
+* Migrate PHPUnit configuration file against its new schema (#580)
+* Enforce editorconfig settings on fixtures (#579)
+* Exception is now thrown for bad signature instead of a redirect to "login" page
+* Exception is now thrown for missing shop domain instead of redirect to "login" page
+* BaseException render method removed
+* Value objects migrated to use fromNative instead of new
+* Adjustment to remove legecy-factories dependency (#576)
+* Do not hardcode dev package in composer.json (#575)
+* Removal of bin directory (#574)
+* Updated composer.json to support legacy factories for Orchestra (#573)
+* Normalize composer.json (#561)
+* Fix all constructor return docblocks signatures (#560)
+* Declare missing tests classes properties (#559)
+* Always prefer stricter comparisons (#558)
+* StyleCI integration (#557)
+* .editorconfig support (#556)
+* Fix shopDomain type in webhook generator (#555)
+* Update the comment typos of shopify-app.php (#553)
+
 ## 12.1.0
 
 + ShopModel trait boot method by @bilfeldt #517
