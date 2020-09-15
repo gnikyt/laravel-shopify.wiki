@@ -3,7 +3,7 @@ As of v13.0.0, the "login" page was removed and all internal exceptions were mod
 There are currently a few exceptions:
 
 - `ApiException` happens for API errors
-- `MissingShopDomainException` happens for bad sessions or direct access to app domain
+- `MissingShopDomainException` happens for bad sessions or direct access to app outside of Shopify
 - `ChargeNotRecurringException` happens when trying to apply usage charges to a one-time charge
 - `ChargeNotRecurringOrOneTimeException` happens when trying to modify a usage charge by mistake
 - `SignatureVerificationException` happens when the HMAC signature, proxy signature, or webhook signature does not validate
