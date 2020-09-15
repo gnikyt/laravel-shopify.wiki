@@ -19,7 +19,8 @@ If you would like to handle these exceptions on your own, you can open `app/Exce
             return response()->view('errors.custom', [], 500);
         }
 
-        // If you would like to capture all errors from this page
+        // If you would like to capture ALL errors from this page
+        //
         // if ($exception instanceof \Osiset\ShopifyApp\Exceptions\BaseException) {
         //    return response()->view('errors.custom', [], 500);
         // }
