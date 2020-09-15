@@ -50,4 +50,5 @@
 - [[The Loop Problem|The-Loop-Problem]]
 - [[Prefixing Routes|Prefixing-Routes]]
 - [[Checking charge status|Checking-Charge-Status]]
+- [[Custom Exception Handling|Custome-Exception-Handling]]
 - [[Upgrade from 10.x to 11.x|Upgrade-guide-v10.x-to--v11.x]]
