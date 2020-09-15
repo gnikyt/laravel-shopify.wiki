@@ -1,5 +1,11 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## 12.x.x => v13.0.0 (DRAFT)
+
+No changes should be required. However, be aware, the login route and view are no longer available. Instead, an exception will be thrown (`MissingShopDomainException`) if someone accesses your app directly outside of Shopify.
+
+You may view [[Custom Exception Handling|Custom-Exception-Handling]] on how to handle any package exception to your own requirements.
+
 ## 11.x.x => 12.0.0
 
 **Removal in config/shopify-app.php**
