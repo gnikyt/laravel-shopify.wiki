@@ -1,6 +1,6 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
-## 12.x.x => v13.0.0 (DRAFT)
+## 12.x.x => v13.0.0
 
 No changes should be required. However, be aware, the login route and view are no longer available. Instead, an exception will be thrown (`MissingShopDomainException`) if someone accesses your app directly outside of Shopify.
 
