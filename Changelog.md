@@ -1,6 +1,6 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
-## 13.0.0 (DRAFT)
+## 13.0.0
 
 * Add Laravel 8 support (#570)
 * API library updated to support Laravel 8 / Guzzle 7 (#582)
