@@ -2,7 +2,7 @@
 
 ## 13.1.0
 
-* Ability to override routes through config (#596)
+* Ability to override routes through config (#598)
 
 ## 13.0.0
 
