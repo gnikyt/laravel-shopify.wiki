@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 13.1.0
+
+* Ability to override routes through config (#596)
+
 ## 13.0.0
 
 * Add Laravel 8 support (#570)
