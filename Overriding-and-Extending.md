@@ -1,24 +1,16 @@
-## Controllers & Routes
+## Routes
 
-Because our provider is loaded before the app providers, you're free to use your `routes/web.php` to override routes.
+You can override built-in routes to this package by settings the config variable `SHOPIFY_MANUAL_ROUTES` (or see `config/shopify-app.php`).
 
-To override the homepage route to point to your controller you can add the following to `routes/web.php`, example:
+Example, to set your own home route:
 
-```php
-# Assumes you have a controller called "HomeController" (App\Http\Controllers\HomeController)
-Route::get(
-    '/',
-    'HomeController@index'
-)->middleware(['auth.shopify', 'billable'])->name('home');
-```
+`SHOPIFY_MANUAL_ROUTES=home`
 
-`/` will now point to your own controller `HomeController`. Now, you can add your own methods/views. Keep in mind, to extend the base layout as it contains all ESDK setup, example: `@extends('shopify-app::layouts.default')`.
+To override multiple routes:
 
-### New Routes
+`SHOPIFY_MANUAL_ROUTES=home,billing`
 
-When defining your own routes, be sure to always have the route behind `auth.shop` as this will confirm the shop's session is valid before entering the controller.
-
-If you wish to gate an area to paid shops only, also add `billable` middleware.
+This allows you to now utilize your own `routes/web.php` to set a controller for `home` and `billing` routes.
 
 ## Views
 
