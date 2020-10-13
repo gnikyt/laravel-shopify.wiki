@@ -57,8 +57,8 @@ All plans are stored in the `plans` table.
 + `capped_amount`; the maximum the plan will charge the shop for usage charges (required only for recurring type plans and if you plan to issue usage charges)
 + `terms`; the terms to display for the usage charge/capped_amount (required only for recurring type plans and if you plan to issue usage charges)
 + `trial_days`; number of trial days for your plan
-+ `test`; boolean value of if the plan is test mode or not (good for development)
-+ `on_install`; boolean value of if this plan will be presented on install (only one plan can have `on_install` as `true`)
++ `test`; `boolean` value denoting if the plan is in test mode (good for development)
++ `on_install`; `boolean` value denoting if the plan will be presented on install (only one plan can have `on_install` as `true`)
 
 ### Example Setup
 
