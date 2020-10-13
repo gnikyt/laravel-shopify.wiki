@@ -9,7 +9,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Options](#options--setup)
 + [Creating Plans](#creating-plans)
 + [Flow](#flow)
-+ [Grandfather Mode](#grandfather-mode)
++ [Grandfathered Mode](#grandfathered-mode)
 + [Freemium Mode](#freemium-mode)
 + [Upgrading or Downgrading Plans](#upgrading-or-downgrading-plans)
 + [Usage Charges](#usage-charges)
@@ -90,9 +90,9 @@ Here's how the flow works:
 
 *Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will be sent to the billing screen.*
 
-## Grandfather Mode
+## Grandfathered Mode
 
-Grandfather mode is useful when you wish to give a shop free access to your app. A simple boolean flag in the database (`grandfathered`) tells the billable middleware to let them through.
+Grandfathered mode is useful when you wish to give a shop free access to your app. A simple boolean flag in the database (`grandfathered`) tells the billable middleware to let them through.
 
 You can check a shop's grandfathered status via: `$shop->isGrandfathered()`.
 
