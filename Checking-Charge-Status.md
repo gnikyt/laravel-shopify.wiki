@@ -30,6 +30,6 @@ foreach ($shops as $shop) {
   // Get the charge data from Shopify API
   $chargeData = $chs->retrieve($shop);
 
-  // Now you can access `$chargeData['status']` to check it's status and control your flow
+  // Now you can access `$chargeData['status']` to check its status and control your flow
 }
 ```
