@@ -88,7 +88,7 @@ Here's how the flow works:
     * 3a. If they accept, charge is activated, freemium is disabled, charge ID is saved to database, shop is sent to your app's homepage
     * 3b. If they decline, charge is marked declined, shop is sent to error screen saying they did not pay.
 
-*Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will sent to the billing screen.*
+*Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will be sent to the billing screen.*
 
 ## Grandfather Mode
 
