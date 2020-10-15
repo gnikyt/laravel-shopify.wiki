@@ -22,7 +22,3 @@ public function boot(Illuminate\Contracts\Routing\UrlGenerator $url)
     $url->forceScheme('https');
 }
 ```
-
-## Alternatives
-
-* Docker container with a self-signed certificate setup
