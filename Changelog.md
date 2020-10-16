@@ -1,6 +1,6 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
-## 14.0.0 (draft)
+## 14.0.0
 
 * Added JWT support (#601)
 
