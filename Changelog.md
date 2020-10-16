@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 14.0.0 (draft)
+
+* Added JWT support (#601)
+
 ## 13.1.0
 
 * Ability to override routes through config (#598)
