@@ -54,6 +54,7 @@ All plans are stored in the `plans` table.
 + `type`; either `RECURRING` for recurring, `ONETIME` for single (required)
 + `name`; the name of the plan (required)
 + `price`; the price of the plan (required)
++ `interval`; either `EVERY_30_DAYS` for pay per month, `ANNUAL` for pay per year
 + `capped_amount`; the maximum the plan will charge the shop for usage charges (required only for recurring type plans and if you plan to issue usage charges)
 + `terms`; the terms to display for the usage charge/capped_amount (required only for recurring type plans and if you plan to issue usage charges)
 + `trial_days`; number of trial days for your plan
@@ -64,8 +65,8 @@ All plans are stored in the `plans` table.
 
 ```sql
 # Create a recurring "Demo" plan for $5.00, with 7 trial days, which will be presented on install to the shop and have the ability to issue usage charges to a maximum of $10.00
-INSERT INTO plans (`type`,`name`,`price`,`capped_amount`,`terms`,`trial_days`,`test`,`on_install`,`created_at`,`updated_at`) VALUES
-('RECURRING','Test Plan',5.00,10.00,'Test terms',7,FALSE,1,NULL,NULL);
+INSERT INTO plans (`type`,`name`,`price`,`interval`,`capped_amount`,`terms`,`trial_days`,`test`,`on_install`,`created_at`,`updated_at`) VALUES
+('RECURRING','Test Plan',5.00,'EVERY_30_DAYS',10.00,'Test terms',7,FALSE,1,NULL,NULL);
 ```
 
 ### On-Install
