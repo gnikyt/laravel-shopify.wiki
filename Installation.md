@@ -8,6 +8,8 @@ First off, the best way is to use Composer to grab the code:
 
 This will download `laravel-shopify` for Laravel >= `5.8`.
 
+**Note:** You must install a laravel project first. [Learn how to install Laravel with the official documentation.](https://laravel.com/docs/8.x/installation)
+
 ### Providers & Facades
 
 With Laravel's auto-discover feature, this is handled for you on install.
