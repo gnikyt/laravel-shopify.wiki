@@ -97,7 +97,7 @@ Grandfathered mode is useful when you wish to give a shop free access to your ap
 
 You can check a shop's grandfathered status via: `$shop->isGrandfathered()`.
 
-## Freemimum Mode
+## Freemium Mode
 
 This mode, if enabled through the config, will allow shops to by-pass billing and use the app in `freemium` mode, and you can present a plan to them later.
 
