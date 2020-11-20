@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 14.0.1
+
+- Fix to route overrides (#619 )
+- Pass session object into `api_init` option (#620)
+
 ## 14.0.0
 
 * Added JWT support (#601)
