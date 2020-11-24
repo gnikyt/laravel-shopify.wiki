@@ -1,8 +1,12 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 14.0.2
+
+- Added current request instance to be injected into `api_init`
+
 ## 14.0.1
 
-- Fix to route overrides (#619 )
+- Fix to route overrides (#619)
 - Pass session object into `api_init` option (#620)
 
 ## 14.0.0
