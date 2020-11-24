@@ -8,16 +8,18 @@ In your `config/shopify-app.php`'s `api_init` option, you would do:
 use Osiset\BasicShopifyAPI\BasicShopifyAPI;
 use Osiset\BasicShopifyAPI\Options;
 use Osiset\BasicShopifyAPI\Session;
+use Illuminate\Http\Request;
 
     // ...
 
-    'api_init' => function (Options $opts, ?Session $session) {
+    'api_init' => function (Options $opts, ?Session $session, Request $request) {
         $ts = Config::get('shopify-app.api_time_store');
         $ls = Config::get('shopify-app.api_limit_store');
         $sd = Config::get('shopify-app.api_deferrer');
 
-        if ($session) {
-            $shopDomain = preg_replace('/[^A-Z0-9]/', '', strtoupper(explode('.', $session->getShop())[0]));
+        $shop = $session ? $session->getShop() : $request->query('shop');
+        if ($shop) {
+            $shopDomain = preg_replace('/[^A-Z0-9]/', '', strtoupper(explode('.', $shop)[0]));
             $opts->setApiKey(env("API_KEY_{$shopDomain}"));
             $opts->setApiSecret(env("API_SECRET_{$shopDomain}"));
         }
