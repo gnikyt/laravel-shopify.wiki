@@ -1,8 +1,12 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 14.0.3
+
+- Adjustment to use Request::all() instead of Request::instance() for `api_init` to prevent serialization errors
+
 ## 14.0.2
 
-- Added current request instance to be injected into `api_init`
+- Patch to add current request instance to be injected into `api_init`
 
 ## 14.0.1
 
