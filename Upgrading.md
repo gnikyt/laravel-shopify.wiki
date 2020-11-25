@@ -1,5 +1,50 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v14.x.x => v15.0.0
+
+All jobs have changed, including webhook jobs. Serializing job constructors with objects (such as ShopDomain, various classes) causes an error, so all jobs now use basic scalar values.
+
+Example: `AppUninstalledJob.php` was:
+
+```php
+public function __construct(ShopDomain $domain, stdClass $data)
+{
+    $this->domain = $domain;
+    // ...
+}
+
+public function handle(
+    IShopCommand $shopCommand,
+    IShopQuery $shopQuery,
+    CancelCurrentPlan $cancelCurrentPlanAction
+): bool {
+    // ...
+}
+```
+
+and is now:
+
+```php
+public function __construct(string $domain, stdClass $data)
+{
+    $this->domain = $domain;
+    // ...
+}
+
+public function handle(
+    IShopCommand $shopCommand,
+    IShopQuery $shopQuery,
+    CancelCurrentPlan $cancelCurrentPlanAction
+): bool {
+    // Convert the domain
+    $this->domain = ShopDomain::fromNative($this->domain);
+
+    // ...
+}
+```
+
+You will need to convert your existing jobs to use scalar values in the contructor, including `AppUninstalledJob` if you have overloaded that job class.
+
 ## v13.x.x => v14.0.0
 
 No changes required.
