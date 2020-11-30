@@ -53,7 +53,29 @@ Be sure to return a `200` response on your controller method. If you wish to int
 
 ### Browser "downloads" Liquid
 
-If the browser is prompting download of `application/liquid` file, and your response is `200` status with header `Content-Type: application/liquid`, then the issue lies within your server setup, not the package.
+If the browser is prompting download of `application/liquid` file, and your response is `200` status with header `Content-Type: application/liquid`, you should check that your `.htaccess` file in the `/public` directory is not redirecting the path to a non-trailing slash version otherwise the 301 redirect will cause Shopify to download the file. You should add `!^/?yourproxypath*` directly after the RewriteRule, replacing `yourproxypath` with the path for your application proxy.
+
+E.g.
+
+```
+# Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+```
+
+Changes to
+
+```
+# Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule !^/?myproxy* ^ %1 [L,R=301]
+```
+
+Ensure you clear your cache as the 301 redirect may be stored in your browser's storage.
+
+If this doesn't fix the problem then the issue lies within your server setup, not the package.
 
 
 For more information, see [Shopify's docs on application proxies](https://help.shopify.com/api/tutorials/application-proxies).
