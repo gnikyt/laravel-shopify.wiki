@@ -8,6 +8,7 @@ In your `config/shopify-app.php`'s `api_init` option, you would do:
 use Osiset\BasicShopifyAPI\BasicShopifyAPI;
 use Osiset\BasicShopifyAPI\Options;
 use Osiset\BasicShopifyAPI\Session;
+use Osiset\ShopifyApp\Contracts\Objects\Values\ShopDomain as ShopDomainValue;
 
     // ...
 
@@ -29,6 +30,17 @@ use Osiset\BasicShopifyAPI\Session;
             new $ls(),
             new $sd()
         );
+    },
+
+    'config_api_callback' => function (string $key, $shop) {
+        if (! $shop) {
+            return Config::get("shopify-app.{$key}");
+        }
+
+        $shopDomain = $shop instanceof ShopDomainValue ? $shop->toNative() : $shop;
+        $shopDomain = preg_replace('/[^A-Z0-9]/', '', strtoupper(explode('.', $shop)[0]));
+
+        return env(strtoupper($key)."_".$shopDomain, Config::get("shopify-app.{$key}"));
     },
 ```
 
