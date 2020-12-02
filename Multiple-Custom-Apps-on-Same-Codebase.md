@@ -8,6 +8,7 @@ In your `config/shopify-app.php`'s `config_api_callback` option, you would do:
 use Osiset\ShopifyApp\Contracts\Objects\Values\ShopDomain as ShopDomainValue;
 
     // ...
+
     'config_api_callback' => function (string $key, $shop) {
         if (! $shop) {
             return Config::get("shopify-app.{$key}");
