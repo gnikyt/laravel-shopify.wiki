@@ -2,36 +2,12 @@ Shopify now has limitations on unpublished apps. Custom Apps can only be used on
 
 This solution allows for swapping out API keys on-the-fly to a Custom App's keys.
 
-In your `config/shopify-app.php`'s `api_init` option, you would do:
+In your `config/shopify-app.php`'s `config_api_callback` option, you would do:
 
 ```php
-use Osiset\BasicShopifyAPI\BasicShopifyAPI;
-use Osiset\BasicShopifyAPI\Options;
-use Osiset\BasicShopifyAPI\Session;
 use Osiset\ShopifyApp\Contracts\Objects\Values\ShopDomain as ShopDomainValue;
 
     // ...
-
-    'api_init' => function (Options $opts, ?Session $session, array $request) {
-        $ts = Config::get('shopify-app.api_time_store');
-        $ls = Config::get('shopify-app.api_limit_store');
-        $sd = Config::get('shopify-app.api_deferrer');
-
-        $shop = $session ? $session->getShop() : $request['shop'];
-        if ($shop) {
-            $shopDomain = preg_replace('/[^A-Z0-9]/', '', strtoupper(explode('.', $shop)[0]));
-            $opts->setApiKey(env("API_KEY_{$shopDomain}"));
-            $opts->setApiSecret(env("API_SECRET_{$shopDomain}"));
-        }
-
-        return new BasicShopifyAPI(
-            $opts,
-            new $ts(),
-            new $ls(),
-            new $sd()
-        );
-    },
-
     'config_api_callback' => function (string $key, $shop) {
         if (! $shop) {
             return Config::get("shopify-app.{$key}");
