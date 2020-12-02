@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 15.1.0
+
+* Added new config option `config_api_callback` (#629) to allow for having custom logic for accessing `api_*` config such as `api_key`, `api_secret` etc
+
 ## 15.0.0
 
 * Fix to all jobs (#624) so that they now use basic scalar values to prevent serialization errors
