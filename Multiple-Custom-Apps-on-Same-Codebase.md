@@ -6,22 +6,30 @@ In your `config/shopify-app.php`'s `config_api_callback` option, you would do:
 
 ```php
 use Osiset\ShopifyApp\Contracts\Objects\Values\ShopDomain as ShopDomainValue;
+use Illuminate\Support\Facades\Config;
 
     // ...
 
     'config_api_callback' => function (string $key, $shop) {
+        $fullKey = "shopify-app.{$key}";
         if (! $shop) {
-            return Config::get("shopify-app.{$key}");
+            // No shop passed, return default
+            return Config::get($fullKey);
         }
 
+        // Clean the shop domain
         $shopDomain = $shop instanceof ShopDomainValue ? $shop->toNative() : $shop;
         $shopDomain = preg_replace('/[^A-Z0-9]/', '', strtoupper(explode('.', $shop)[0]));
 
-        return env(strtoupper($key)."_".$shopDomain, Config::get("shopify-app.{$key}"));
+        // Try to get env defined for shop, fallback to config value
+        return env(
+             strtoupper($key)."_".$shopDomain,
+             Config::get($fullKey)
+        );
     },
 ```
 
-This will pull API key and secret from your environment variables. So, if a shop domain is `charles-store.myshopify.com`, you would make two entries in your environment variables:
+This will pull API key and secret from your environment variables. So if a shop domain is `charles-store.myshopify.com`, you would make two entries in your environment variables:
 
 ```
 API_KEY_CHARLESSTORE="66d7f69b713b201e06805db4d6f9bcefa"
