@@ -1,5 +1,11 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 15.1.1
+
+* Use ShopId interface throughout code instead of direct reference to class (#643 / #646)
+* Fix for config array being empty on fresh Laravel 8 install (#649)
+* Fix to check for already-existing deleted_at column (soft delete) on migration install (#642)
+
 ## 15.1.0
 
 * Added new config option `config_api_callback` (#629) to allow for having custom logic for accessing `api_*` config such as `api_key`, `api_secret` etc
