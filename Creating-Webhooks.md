@@ -50,3 +50,12 @@ Route::post(
 ```
 
 Be sure to add the `auth.webhook` as above to ensure incoming requests are verified.
+
+## Webhook Requirements
+Under URL, enter the URL where you would like data to be stored. It is important to note that webhooks cannot be returned to the following URLs:
+
+* Localhost
+* Any URL ending in the word "internal" (i.e. thisshop.com/internal)
+* "Fake" domains like www.example.com
+* Shopify domains (i.e. shopify.com and myshopify.com)
+* "Shopify" word is restricted in URL. Make sure it not included anywhere in the url.
