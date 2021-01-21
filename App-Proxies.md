@@ -70,7 +70,7 @@ Changes to
 # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule !^/?myproxy* ^ %1 [L,R=301]
+    RewriteRule !^/?myproxy*$ ^ %1 [L,R=301]
 ```
 
 Ensure you clear your cache as the 301 redirect may be stored in your browser's storage.
