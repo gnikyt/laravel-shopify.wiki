@@ -44,6 +44,7 @@
 
 ### Misc.
 
+- [[ITP|itp]]
 - [[Multiple Custom Apps On Same Codebase|multiple-custom-apps-on-same-codebase]]
 - [[GDPR Compliance|GDPR]]
 - [[Free access based on Shopify store's plan|free-access-based-on-shopify-plan]]
