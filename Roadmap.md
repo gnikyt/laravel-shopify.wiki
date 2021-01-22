@@ -1,6 +1,9 @@
-## Integrate OhMyBrew\Basic-Shopify-Resource library
+## Minor clean up
 
-Integrate the library for API ease.
+* Clean Blade files, combine to a common layout which can be extended
+* See if Cookie helper is still required
+* Create Laravel Resources for responses
+* Migrate HTTP errors to use HTTP status constants
 
 ## ~~#81 - Auto-discovery support;~~ Status: Complete
 ~~Shorten the install process by auto discovery.~~
