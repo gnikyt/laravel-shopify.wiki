@@ -1,5 +1,41 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v15.x.x => v16.0.0
+
+**ITP**:
+
+Any custom web routes you have defined, it is a good idea to append the new `itp` middleware. Example:
+
+```php
+Route::get('/tag-test', 'TagTestController@handle')
+   ->middleware(['auth.shopify'])
+   ->name('tag-test');
+```
+
+Would become:
+
+```php
+Route::get('/tag-test', 'TagTestController@handle')
+   ->middleware(['itp', 'auth.shopify'])
+   ->name('tag-test');
+```
+
+**Config**:
+
+`ConfigAccessible` trait, and `ConfigHelper` service have been removed. The main config function has moved to a global helper `getShopifyConfig`.
+
+If you're using either the trait or service in your own code, simply remove it from the files, and instead include:
+
+```php
+use function Osiset\ShopifyApp\getShopifyConfig;
+```
+
+And update any `$this->getConfig` to `getShopifyConfig`.
+
+Similarly, in your Blade files you can reference this new function as well:
+
+`{{ \Osiset\ShopifyApp\getShopifyConfig('app_name') }}`
+
 ## v14.x.x => v15.0.0
 
 All jobs have changed, including webhook jobs. Serializing job constructors with objects (such as ShopDomain, various classes) causes an error, so all jobs now use basic scalar values.
