@@ -1,5 +1,12 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 16.0.0
+
+* Resolution for ITP issues (#522 / #664)
+* Dropped support for Laravel 5.x and 6.x in GitHub Actions (#664)
+* Added support for PHP 8 (#664)
+* Removed `ConfigAccessible` trait and `ConfigHelper` service as they are no longer needed, `getShopifyConfig` helper function is now the successor
+
 ## 15.1.1
 
 * Use ShopId interface throughout code instead of direct reference to class (#643 / #646)
