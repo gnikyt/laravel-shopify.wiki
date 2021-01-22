@@ -7,7 +7,7 @@ If you'd like to test this package yourself:
 
 1. Clone this repository
 2. Run `composer install`
-3. Run `bin/phpunit`
+3. Run `composer run test`
 
 Note: No `.env` file is needed to be configured, simply run phpunit.
 
