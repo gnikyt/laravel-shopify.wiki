@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 16.0.1
+
+* Excluded authentication and billing routes from ITP middleware to not disrupt the install flow (#678)
+
 ## 16.0.0
 
 * Resolution for ITP issues (#522 / #664)
