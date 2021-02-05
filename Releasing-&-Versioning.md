@@ -13,5 +13,5 @@ This package follows [symver](https://symver.org/) where possible; *v[Major].[Mi
 3. Modify the [[Upgrading]] wiki and provide a guide on upgrading to to next version, only if applicable
 4. Draft a new release within Github with the next version as the title and changelog entry for the body
 5. Publish the release (this will automatically update Packagist/Composer entry)
-6. If a major or minor release, create a branch for the version; if `v16.2.0` was released, you would `git checkout -b 16.1 v16.1.0 && git push origin 16.1`
+6. If a major or minor release, create a branch for the version; example: if `v16.2.0` was released, you would perform `git checkout -b 16.1 v16.1.0 && git push origin 16.1`
 7. Done!
