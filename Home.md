@@ -16,7 +16,7 @@
 - [[Changelog]]
 - [[Upgrading]]
 - [[Testing]]
-- [[Release & Versioning]]
+- [[Releasing & Versioning]]
 - [[Roadmap]]
 
 ## How-Tos / Information
