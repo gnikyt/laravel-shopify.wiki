@@ -8,7 +8,7 @@ This package follows [symver](https://symver.org/) where possible; *v[Major].[Mi
 
 ## Releasing
 
-1. Update `CONTRIBUTORs.txt`, commit if changes
+1. Update `CONTRIBUTORS.txt`, commit if changes
 2. Confirm Actions and build passes
 3. Modify the [[Changelog]] wiki and indicate all applicable changes
 4. Modify the [[Upgrading]] wiki and provide a guide on upgrading to to next version, only if applicable
