@@ -1,5 +1,11 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 16.0.3
+
+* Fix make webhook stub use proper ShopDomain class (#681)
+* Fix webhooks dispatch into specified queue (#682)
+* Fix detection of offline token presence in shop model
+
 ## 16.0.2
 
 * Fix for browsers without requestStorageAccess (#679)
