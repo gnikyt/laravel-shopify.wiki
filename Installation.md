@@ -229,11 +229,19 @@ Use your environment file to replace the values, such as the domain, but set the
 
 ### Migrations
 
-For the app to run you need to make sure that Laravel installs the migrations for the package. This will install the base tables needed for minimum functionality. 
+#### Automatic
+
+By default, running `php artisan migrate` is enough. If you'd like to edit or review the migrations before running `migrate`, see `Manual` below.
+
+#### Manual
+
+Set env `SHOPIFY_MANUAL_MIGRATIONS=1` or edit `config/shopify-app.php`, then run:
 
 ```bash
-php artisan vendor:publish --tag=shopify-migrations && php artisan migrate
+php artisan vendor:publish --tag=shopify-migrations
 ```
+
+This will publish the migrations to your app's migration folder. When you're satisfied, run `php artisan migrate` to commit the changes.
 
 ***
 
