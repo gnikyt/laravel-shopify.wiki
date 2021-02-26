@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 16.0.4
+
+* Fix high usage of memory during installation (#703)
+
 ## 16.0.3
 
 * Fix make webhook stub use proper ShopDomain class (#681)
