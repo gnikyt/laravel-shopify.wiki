@@ -45,13 +45,14 @@
 
 ### Misc.
 
-- [[ITP|itp]]
-- [[Multiple Custom Apps On Same Codebase|multiple-custom-apps-on-same-codebase]]
-- [[GDPR Compliance|GDPR]]
-- [[Free access based on Shopify store's plan|free-access-based-on-shopify-plan]]
-- [[Namespacing Your App|namespacing-your-app]]
-- [[The Loop Problem|The-Loop-Problem]]
-- [[Prefixing Routes|Prefixing-Routes]]
-- [[Checking charge status|Checking-Charge-Status]]
-- [[Custom Exception Handling|Custom-Exception-Handling]]
-- [[Upgrade from 10.x to 11.x|Upgrade-guide-v10.x-to--v11.x]]
+- [[ITP|itp]] (info)
+- [[API Autentication|api-authentication]] (tutorial)
+- [[Multiple Custom Apps On Same Codebase|multiple-custom-apps-on-same-codebase]] (info)
+- [[GDPR Compliance|GDPR]] (info)
+- [[Free access based on Shopify store's plan|free-access-based-on-shopify-plan]] (tutorial)
+- [[Namespacing Your App|namespacing-your-app]] (info)
+- [[The Loop Problem|The-Loop-Problem]] (tutorial)
+- [[Prefixing Routes|Prefixing-Routes]] (info)
+- [[Checking charge status|Checking-Charge-Status]] (tutorial)
+- [[Custom Exception Handling|Custom-Exception-Handling]] (tutorial)
+
