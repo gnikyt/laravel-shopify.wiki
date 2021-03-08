@@ -16,9 +16,9 @@ Shopify makes a request to the app, this package will verify the request, you ca
 
 ### Proxy Controller
 
-`php artisan make:controller AppProxy`
+`php artisan make:controller AppProxyController`
 
-This will create a file `AppProxy.php` in `app/Http/Controllers`.
+This will create a file `AppProxyController.php` in `app/Http/Controllers`.
 
 ### Route Entry
 
