@@ -2,14 +2,23 @@
 
 - [[Installation]]
   - [[Providers & Facades|Installation#providers--facades]]
-  - [[Middlewares|Installation#middlewares]]
-  - [[Jobs|Installation#jobs]]
-  - [[Migrations|Installation#migrations]]
   - [[Configuration|Installation#configuration]]
     - [[Package|Installation#package]]
     - [[Shopify App|Installation#shopify-app]]
+    - [[Routing|Installation#routing]]
+  - [[Middlewares|Installation#middlewares]]
+  - [[Models|Installation#models]]
+  - [[Jobs|Installation#jobs]]
+    - [[ScriptTags Job|Installation#scripttags-job]]
+    - [[Uninstalled Job|Installation#uninstalled-job-recommended]]
+  - [[Migrations|Installation#migrations]]
+  - [[AppBridge & Legacy|Installation#appbridge--legacy]]
 - [[Route List]]
 - [[Usage]]
+  - [[Accessing the Current Shop|Usage#accessing-the-current-shop]]
+  - [[Accessing the Shopify API for the Current Shop|Usage#accessing-api-for-the-current-shop]]
+  - [[Accessing the Current Shop's Plan Charge|Usage#accessing-shops-plan-charge]]
+  - [[Rate Limiting|Usage#rate-limiting]]
 
 ## Other Topics
 
@@ -46,7 +55,7 @@
 ### Misc.
 
 - [[ITP|itp]] (info)
-- [[API Autentication|api-authentication]] (tutorial)
+- [[API Authentication|api-authentication]] (tutorial)
 - [[Multiple Custom Apps On Same Codebase|multiple-custom-apps-on-same-codebase]] (info)
 - [[GDPR Compliance|GDPR]] (info)
 - [[Free access based on Shopify store's plan|free-access-based-on-shopify-plan]] (tutorial)
