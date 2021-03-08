@@ -4,7 +4,7 @@ This guide assumes you've setup Laravel locally and have this package installed 
 
 **Versions**:
 
-+ [Valet Method](#valet)
++ [Valet Method](#valet-method)
 + [Docker Method](#docker-method)
 + [Laradock Method](#laradock-docker-method)
 
