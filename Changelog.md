@@ -1,5 +1,10 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 16.0.5
+
+* Ignore data sources on AuthShopify middleware when HMAC is not present (#732)
+* Missing named routes to config (#730) by @squatto
+
 ## 16.0.4
 
 * Fix high usage of memory during installation (#703)
