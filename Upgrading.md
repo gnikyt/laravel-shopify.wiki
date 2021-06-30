@@ -4,6 +4,7 @@
 ## v16.x.x => v17.0.0
 
 **Caution: This may or may not be a complete idea of the upgrade path required.**
+*Note: This release has no per-user support.*
 
 1. Copy all new internal view files
 2. Replace all routes with `auth.shopify` middleware to `verify.shopify`
