@@ -52,7 +52,7 @@
 
 ### Misc.
 
-- [[Authentication Flow|Authentication-Flow]] (info)
+- [[Authentication Process|Authentication-Process]] (info)
 - [[API Authentication|api-authentication]] (tutorial)
 - [[Multiple Custom Apps On Same Codebase|multiple-custom-apps-on-same-codebase]] (info)
 - [[GDPR Compliance|GDPR]] (info)
