@@ -2,7 +2,7 @@
 
 ## 17.0.0
 
-*Warning: Breaking changes.*
+*Warning: Breaking changes. Additionally, no per-user support*
 
 **Overall**
 * Removal of dependency on cookies
