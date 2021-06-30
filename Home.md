@@ -33,7 +33,6 @@
 
 - [[Developing locally|Developing-Locally]]
 - [[ngrok & ngrok issues|ngrok]]
-- [[How shop installation & authentication works internally|Shop-Installation-and-Authentication-Process]]
 - [[Overriding and extending this package|Overriding-and-Extending]]
 
 ### Billing
@@ -53,7 +52,7 @@
 
 ### Misc.
 
-- [[ITP|itp]] (info)
+- [[Authentication Flow|Authentication-Flow]] (info)
 - [[API Authentication|api-authentication]] (tutorial)
 - [[Multiple Custom Apps On Same Codebase|multiple-custom-apps-on-same-codebase]] (info)
 - [[GDPR Compliance|GDPR]] (info)
