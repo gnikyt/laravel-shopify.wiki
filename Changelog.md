@@ -13,7 +13,7 @@
 **Internal**
 * Introduction of a Util class to replace global helper functions
 * Removal of `ShopSession` class
-* Introduction of a `ShopContext` object for shops to track token authentication
+* Introduction of a `SessionContext` object for shops to track token authentication
 * REST webhooks removed in-favour for GraphQL webhooks
 * Use of Laravel's `Arr` and `Str` helpers where-can
 * Removal of `auth.token` middleware in-favour of `verify.shopify` middleware
