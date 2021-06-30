@@ -26,7 +26,6 @@
 - [[Upgrading]]
 - [[Testing]]
 - [[Releasing / Versioning]]
-- [[Roadmap]]
 
 ## How-Tos / Information
 
