@@ -1,4 +1,4 @@
-*For v16.x.x*
+*For v17.x.x*
 
 ***
 
@@ -49,20 +49,12 @@ The `callback URL` will point to the home route, while the `redirect_uri` will p
 
 This package expects a route named `home` to exist. By default, the package has this route defined which shows a simple welcome page. To enable it, you will need to open `routes/web.php` and comment out the default Laravel route for `/`.
 
-Optionally, to make your own, edit `routes/web.php` and modify the default route to use the `auth.shop` middleware with the `home and login` named, example:
+Optionally, to make your own, edit `routes/web.php` and modify the default route to use the `verify.shopify` middleware with the `home` named, example:
 
 ```php
 Route::get('/', function () {
     return view('welcome');
-})->middleware(['auth.shopify'])->name('home');
-
-//This will redirect user to login page.
-Route::get('/login', function () {
-    if (Auth::user()) {
-        return redirect()->route('home');
-    }
-    return view('login');
-})->name('login');
+})->middleware(['verify.shopify'])->name('home');
 ```
 
 Next, modify `resources/views/welcome.blade.php` to extend this packages' layout for Shopify AppBridge abilities, example:
@@ -72,71 +64,27 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
 
 @section('content')
     <!-- You are: (shop domain name) -->
-    <p>You are: {{ Auth::user()->name }}</p>
+    <p>You are: {{ $shopDomain ?? Auth::user()->name }}</p>
 @endsection
 
 @section('scripts')
     @parent
 
-    <script type="text/javascript">
-        var AppBridge = window['app-bridge'];
-        var actions = AppBridge.actions;
-        var TitleBar = actions.TitleBar;
-        var Button = actions.Button;
-        var Redirect = actions.Redirect;
-        var titleBarOptions = {
-            title: 'Welcome',
-        };
-        var myTitleBar = TitleBar.create(app, titleBarOptions);
+    <script>
+        actions.TitleBar.create(app, { title: 'Welcome' });
     </script>
 @endsection
 ```
-Next, Create a `login.blade.php` with a form. Input with `name="shop"` to get the `.myshopify.com` domain of a store and a submit button which will submit the form to home route of your app. 
-
-Example:
-```
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <title>Shopify App — Installation</title>
-
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <style>
-*{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}body{padding:2.5em 0;color:#212b37;font-family:-apple-system,BlinkMacSystemFont,San Francisco,Roboto,Segoe UI,Helvetica Neue,sans-serif}.container{width:100%;text-align:center;margin-left:auto;margin-right:auto}@media screen and (min-width:510px){.container{width:510px}}.title{font-size:1.5em;margin:2em auto;display:flex;align-items:center;justify-content:center;word-break:break-all}.subtitle{font-size:.8em;font-weight:500;color:#64737f;line-height:2em}.error{line-height:1em;padding:.5em;color:red}input.marketing-input{width:100%;height:52px;padding:0 15px;box-shadow:0 0 0 1px #ddd;border:0;border-radius:5px;background-color:#fff;font-size:1em;margin-bottom:15px}input.marketing-input:focus{color:#000;outline:0;box-shadow:0 0 0 2px #5e6ebf}button.marketing-button{display:inline-block;width:100%;padding:1.0625em 1.875em;background-color:#5e6ebf;color:#fff;font-weight:700;font-size:1em;text-align:center;outline:0;border:0 solid transparent;border-radius:5px;cursor:pointer}button.marketing-button:hover{background:linear-gradient(to bottom,#5c6ac4,#4959bd);border-color:#3f4eae}button.marketing-button:focus{box-shadow:0 0 .1875em .1875em rgba(94,110,191,.5);background-color:#223274;color:#fff}
-  </style>
-</head>
-<body>
-
-  <main class="container" role="main">
-    <h3 class="title">
-    {{ env('SHOPIFY_APP_NAME','Shopify App') }}
-
-
-    </h3>
-    <p class="subtitle">
-      <label for="shop">Enter your shop domain to log in or install this app.</label>
-    </p>
-
-    <form action="{{ route('home') }}" accept-charset="UTF-8">
-        
-      <input id="shop" name="shop" type="text" autofocus="autofocus" placeholder="example.myshopify.com" class="marketing-input">
-      <button type="submit" class="marketing-button">Install</button>
-</form> 
- </main>
-
-</body>
-</html>
-```
-
-You're also welcome to incorporate Polaris as normal.
 
 ***
 
 ### Middlewares
 
 Middlewares are handled by the provider of this package for you.
+
+`verify.shopify`, handles authentication of the shop, verification, and session token handling for both standard requests and AJAX.
+`auth.webhook`, handles verification of webhooks and their data.
+`auth.proxy`, handles verification of proxy requests.
 
 ***
 
@@ -261,7 +209,7 @@ Next, edit `config/shopify-app.php` to enable the job:
 ```php
     'webhooks' => [
         [
-            'topic' => env('SHOPIFY_WEBHOOK_1_TOPIC', 'app/uninstalled'),
+            'topic' => env('SHOPIFY_WEBHOOK_1_TOPIC', 'APP_UNINSTALLED'),
             'address' => env('SHOPIFY_WEBHOOK_1_ADDRESS', 'https://(your-domain).com/webhook/app-uninstalled')
         ],
     ],
@@ -289,14 +237,32 @@ This will publish the migrations to your app's migration folder. When you're sat
 
 ***
 
-### AppBridge & Legacy
+### CSRF
 
-By default Appbridge is enabled, the embeddable mode for Shopify Apps. If you wish to disable this, set `SHOPIFY_APPBRIDGE_ENABLED=0` for your environment variable. This will enabled legacy mode and skip any AppBridge modes.
+You must disable CSRF as there is currently no solution for verifying session tokens with CSRF, there is a conflict due to new login creation each request.
 
-Please note, `X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
+Open `\App\Http\Middleware\VerifyCsrfToken.php`, and add or edit:
+
+```php
+protected $except = [
+    '*',
+];
+```
+
+This will exclude all routes from verifying CSRF.
+
+### AppBridge
+
+By default Appbridge is enabled.
+
+`X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
 
 ```
 add_header X-Frame-Options "SAMEORIGIN";
 ```
 
-The Nginx configuration is found in `Laravel Forge` at the very bottom of the page for the site in question: `Files->Edit Nginx Configuration` 
+The Nginx configuration is found in `Laravel Forge` at the very bottom of the page for the site in question: `Files->Edit Nginx Configuration`.
+
+***
+
+**What's next?** You can review [[the authentication process|Authentication-Process]] for a better understanding of how to work with Shopify session tokens.
