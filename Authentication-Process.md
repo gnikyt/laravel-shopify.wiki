@@ -16,15 +16,22 @@ This package uses Shopify's session tokens (JWT). Upon first visiting and instal
 2. Redirect to `/authenticate/token` for a token
 3. Redirect to home route for app
 
-## Info
+## Session Tokens
 
-For both cases, you will need to have CSRF disabled as per installation docs.
+This package uses Shopify's session tokens (JWT) for all requests. A Javascript solution is pre-implemented to support Axios, jQuery, XHR, Trubolinks, and others, to provide an up-to-date session token which is refreshed in the background every two seconds.
 
 ### SPA
 
 #### Links, Routing, and Forms
 
-If you're using an SPA, you can take advantage of `window.sessionToken` for your requests. This will contain the latest up-to-date session token every two seconds.
+If you're using an SPA, you can take advantage of `window.sessionToken` for your requests. This will contain the latest up-to-date session token every two seconds. You can use this token for all your requests.
+
+Alternatively if needed, you can use the `tokenRoute` and `tokenRedirect` helpers for routing.
+
+In controller, (example for `tokenRoute`): `$orders = URL::tokenRoute('orders.view', ['id' => 1]);`.
+In Blade, (example for `tokenRoute`): `<a href="{{ URL::tokenRoute('orders.view', ['id' => 1]) }}">Order #1</a>`.
+
+In controller, (example for `tokenRedirect`): `return Redirect::tokenRedirect('orders.view', ['id' => 1]);`.
 
 ### Non-SPA
 
