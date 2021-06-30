@@ -12,7 +12,7 @@
     - [[ScriptTags Job|Installation#scripttags-job]]
     - [[Uninstalled Job|Installation#uninstalled-job-recommended]]
   - [[Migrations|Installation#migrations]]
-  - [[CSRF|Installaiton#csrf]]
+  - [[CSRF|Installation#csrf]]
   - [[AppBridge|Installation#appbridge]]
 - [[Route List]]
 - [[Usage]]
