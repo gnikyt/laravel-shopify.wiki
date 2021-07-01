@@ -10,16 +10,17 @@
 2. Replace all routes with `auth.shopify` middleware to `verify.shopify`
 3. Replace all routes with `auth.token` middleware to `verify.shopify`
 4. Remove all reference to routes with `itp` middleware
-5. Run `php artisan vendor:publish --tags=migrations`, and run `php artisan migrate` to run the new migration for `users` to add password time field
-6. Open `\App\Http\Middleware\VerifyCsrfToken.php` and add:
+5. Run `php artisan vendor:publish --tag=shopify-migrations` (note; This step is only needed if config.shopify-app.manual_migrations is true (default is false)).
+6. Run `php artisan migrate` to run the new migration for `users` to add password time field
+7. Open `\App\Http\Middleware\VerifyCsrfToken.php` and add:
 ```php
 protected $except = [
     '*',
 ];
 ```
 to disable all CSRF. There is no workaround for this at the moment.
-7. If using SPA, you can take advantage of `window.sessionToken` for the latest token to use with requests
-8. If using non-SPA, you can take advantage of using `tokenRoute` or `tokenRedirect` for your URLs, additionally, anything with class `.session-token` will have the latest token to use with requests
+8. If using SPA, you can take advantage of `window.sessionToken` for the latest token to use with requests
+9. If using non-SPA, you can take advantage of using `tokenRoute` or `tokenRedirect` for your URLs, additionally, anything with class `.session-token` will have the latest token to use with requests
 
 See wiki for more information on tokens.
 
