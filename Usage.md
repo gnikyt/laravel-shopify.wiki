@@ -8,7 +8,7 @@ Controller example:
 
 In routes/web.php:
 
-`Route::get('shopify', 'ShopifyController@index')->middleware(['auth.shopify']);`
+`Route::get('shopify', 'ShopifyController@index')->middleware(['verify.shopify']);`
 
 ```
 <?php
