@@ -19,10 +19,30 @@ protected $except = [
 ];
 ```
 to disable all CSRF. There is no workaround for this at the moment.
-8. If using SPA, you can take advantage of `window.sessionToken` for the latest token to use with requests
-9. If using non-SPA, you can take advantage of using `tokenRoute` or `tokenRedirect` for your URLs, additionally, anything with class `.session-token` will have the latest token to use with requests
 
-See wiki for more information on tokens.
+8. Update built-in route names, your `config/shopify.php` should have:
+```php
+    /*
+    |--------------------------------------------------------------------------
+    | Route names
+    |--------------------------------------------------------------------------
+    |
+    | This option allows you to override the package's built-in route names.
+    | This can help you avoid collisions with your existing route names.
+    |
+    */
+    'route_names' => [
+        'home'                 => env('SHOPIFY_ROUTE_NAME_HOME', 'home'),
+        'authenticate'         => env('SHOPIFY_ROUTE_NAME_AUTHENTICATE', 'authenticate'),
+        'authenticate.token'   => env('SHOPIFY_ROUTE_NAME_AUTHENTICATE_TOKEN', 'authenticate.token'),
+        'billing'              => env('SHOPIFY_ROUTE_NAME_BILLING', 'billing'),
+        'billing.process'      => env('SHOPIFY_ROUTE_NAME_BILLING_PROCESS', 'billing.process'),
+        'billing.usage_charge' => env('SHOPIFY_ROUTE_NAME_BILLING_USAGE_CHARGE', 'billing.usage_charge'),
+        'webhook'              => env('SHOPIFY_ROUTE_NAME_WEBHOOK', 'webhook'),
+    ],
+```
+
+See [[wiki|Authentication-Process]] for more information on understanding and using session tokens.
 
 ## v15.x.x => v16.0.0
 
