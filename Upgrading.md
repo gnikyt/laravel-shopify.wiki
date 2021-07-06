@@ -10,7 +10,7 @@
 2. Replace all routes with `auth.shopify` middleware to `verify.shopify`
 3. Replace all routes with `auth.token` middleware to `verify.shopify`
 4. Remove all reference to routes with `itp` middleware
-5. Run `php artisan vendor:publish --tag=shopify-migrations` (note; This step is only needed if config.shopify-app.manual_migrations is true (default is false)).
+5. Run `php artisan vendor:publish --tag=shopify-migrations` (note: This step is only needed if `config.shopify-app.manual_migrations` is `true` (default is `false`)).
 6. Run `php artisan migrate` to run the new migration for `users` to add password time field
 7. Open `\App\Http\Middleware\VerifyCsrfToken.php` and add:
 ```php
@@ -20,7 +20,7 @@ protected $except = [
 ```
 to disable all CSRF. There is no workaround for this at the moment.
 
-8. Update built-in route names, your `config/shopify.php` should have:
+8. Update built-in route names, your `config/shopify-app.php` should have:
 ```php
     /*
     |--------------------------------------------------------------------------
@@ -42,7 +42,17 @@ to disable all CSRF. There is no workaround for this at the moment.
     ],
 ```
 
-See [[wiki|Authentication-Process]] for more information on understanding and using session tokens.
+9. Change the `topic` value for all of your webhooks in `config/shopify-app.php` to their GraphQL equivalent
+  * This is typically the webhook `topic/event`, uppercased, with the `/` replaced by an underscore `_`
+  * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
+  * Examples:
+    * `app/uninstalled` => `APP_UNINSTALLED`
+    * `customers/update` => `CUSTOMERS_UPDATE`
+    * `orders/partially_fulfilled` => `ORDERS_PARTIALLY_FULFILLED`
+    * `order_transactions/create` => `ORDER_TRANSACTIONS_CREATE`
+  * Refer to [[Creating Webhooks on the wiki|Creating-Webhooks]] for more information on using webhooks.
+
+See [[Authentication Process on the wiki|Authentication-Process]] for more information on understanding and using session tokens.
 
 ## v15.x.x => v16.0.0
 
