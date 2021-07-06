@@ -14,12 +14,12 @@ For non-[GDPR webhooks](https://shopify.dev/apps/webhooks/mandatory#mandatory-we
 
 * `topic` is the [GraphQL value](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic) for the webhook topic
   * This is typically the webhook `topic/event`, uppercased, with the `/` replaced by an underscore `_`
-  * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
   * Examples:
     * `app/uninstalled` => `APP_UNINSTALLED`
     * `customers/update` => `CUSTOMERS_UPDATE`
     * `orders/partially_fulfilled` => `ORDERS_PARTIALLY_FULFILLED`
     * `order_transactions/create` => `ORDER_TRANSACTIONS_CREATE`
+  * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
 * `address` is the full address to this webhook's handler route (see [How It Works](#how-it-works) below)
 
 Example of an entry in `config/shopify-app.php`:
