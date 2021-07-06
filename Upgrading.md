@@ -44,12 +44,12 @@ to disable all CSRF. There is no workaround for this at the moment.
 
 9. Change the `topic` value for all of your webhooks in `config/shopify-app.php` to their GraphQL equivalent
   * This is typically the webhook `topic/event`, uppercased, with the `/` replaced by an underscore `_`
-  * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
   * Examples:
     * `app/uninstalled` => `APP_UNINSTALLED`
     * `customers/update` => `CUSTOMERS_UPDATE`
     * `orders/partially_fulfilled` => `ORDERS_PARTIALLY_FULFILLED`
     * `order_transactions/create` => `ORDER_TRANSACTIONS_CREATE`
+  * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
   * Refer to [[Creating Webhooks on the wiki|Creating-Webhooks]] for more information on using webhooks.
 
 See [[Authentication Process on the wiki|Authentication-Process]] for more information on understanding and using session tokens.
