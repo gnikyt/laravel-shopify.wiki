@@ -10,13 +10,25 @@ Example: `php artisan shopify-app:make:webhook OrdersCreateJob orders/create` wi
 
 ### Config Entry
 
+For non-[GDPR webhooks](https://shopify.dev/apps/webhooks/mandatory#mandatory-webhooks), you must register the webhook in `config/shopify-app.php`. Each webhook must have a `topic` and `address`:
+
+* `topic` is the [GraphQL value](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic) for the webhook topic
+  * This is typically the webhook `topic/event`, uppercased, with the `/` replaced by an underscore `_`
+  * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
+  * Examples:
+    * `app/uninstalled` => `APP_UNINSTALLED`
+    * `customers/update` => `CUSTOMERS_UPDATE`
+    * `orders/partially_fulfilled` => `ORDERS_PARTIALLY_FULFILLED`
+    * `order_transactions/create` => `ORDER_TRANSACTIONS_CREATE`
+* `address` is the full address to this webhook's handler route (see [How It Works](#how-it-works) below)
+
 Example of an entry in `config/shopify-app.php`:
 
 ```php
 // ...
 'webhooks' => [
     [
-        'topic' => 'orders/create',
+        'topic' => 'ORDERS_CREATE',
         'address' => 'https://some-app.com/webhook/orders-create'
     ],
 ],
@@ -25,9 +37,15 @@ Example of an entry in `config/shopify-app.php`:
 
 When a shop logs into your app, this webhook entry will automatically be installed and `App/Jobs/OrdersCreateJob` will be ready to accept data.
 
+### `WebhookSubscriptionTopic` Exception
+
+If your app throws the exception `Variable $topic of type WebhookSubscriptionTopic! was provided invalid value` it means that the value you have for `topic` is incorrect. Make sure that it is NOT in the `resource/event` format but is instead in the `RESOURCE_EVENT` format. You can find all valid values for `topic` [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic).
+
+Version 16 used the `resource/event` format for `topic`. Version 17 uses the `RESOURCE_EVENT` format for `topic`. When upgrading to version 17, make sure to change all of your registered webhooks!
+
 ## How It Works
 
-There is a route defined in this pacakge which links `/webhook/{type}` to `WebhookController`. The controller will attempt to find a job for `{type}` in `App/Jobs` of your application. It converts the hyphenated `type` into PascelCase.
+There is a route defined in this package which links `/webhook/{type}` to `WebhookController`. The controller will attempt to find a job for `{type}` in `App/Jobs` of your application. It converts the hyphenated `type` into PascelCase.
 
 Example, if you create a webhook entry in `config/shopify-app.php` with an address of `https://(your-domain).com/webhook/orders-create` the controller will look for a job `App/Jobs/OrdersCreateJob`.
 
@@ -35,7 +53,7 @@ Example, if you create a webhook entry in `config/shopify-app.php` with an addre
 + `/webhook/super-duper-hook` => `App/Jobs/SuperDuperHookJob`
 + etc...
 
-If it fails to find the job, it will abort with a 500 HTTP status. If it is successfull in dispatching the job, it will return a empty body with a 201 HTTP status.
+If it fails to find the job, it will abort with a 500 HTTP status. If it successfully dispatches the job, it will return an empty body with a 201 HTTP status.
 
 ## Optional Custom Controller
 
@@ -54,7 +72,7 @@ Be sure to add the `auth.webhook` as above to ensure incoming requests are verif
 ## Webhook Requirements
 Under URL, enter the URL where you would like data to be stored. It is important to note that webhooks cannot be returned to the following URLs:
 
-* Localhost
+* localhost
 * Any URL ending in the word "internal" (i.e. thisshop.com/internal)
 * "Fake" domains like www.example.com
 * Shopify domains (i.e. shopify.com and myshopify.com)
