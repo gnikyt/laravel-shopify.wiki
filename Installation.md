@@ -253,9 +253,11 @@ This will exclude all routes from verifying CSRF.
 
 ### AppBridge
 
-By default Appbridge is enabled.
+By default Appbridge is enabled and required for session tokens.
 
-`X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases. For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
+`X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases.
+
+For Nginx, and Laravel Forge, you must specifically comment-out or remove the line below from the Nginx configuration:
 
 ```
 add_header X-Frame-Options "SAMEORIGIN";
