@@ -52,8 +52,8 @@ to disable all CSRF. There is no workaround for this at the moment.
   * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
   * Refer to [[Creating Webhooks on the wiki|Creating-Webhooks]] for more information on using webhooks.
 
-10. If using a custom layouts/default.blade.php copied from pre-v17 layouts/default.blade.php:
-Change all instances of \Osiset\ShopifyApp\getShopifyConfig(...) to \Osiset\ShopifyApp\Util::getShopifyConfig(...).
+10. If using a custom `layouts/default.blade.php` copied from pre-v17 `layouts/default.blade.php`:
+Change all instances of `\Osiset\ShopifyApp\getShopifyConfig(...)` to `\Osiset\ShopifyApp\Util::getShopifyConfig(...)`.
 Add the new token handler include at the bottom. Compare the vendor file to the custom file for other changes.
 
 
