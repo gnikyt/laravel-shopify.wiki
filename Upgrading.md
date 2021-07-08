@@ -52,6 +52,8 @@ to disable all CSRF. There is no workaround for this at the moment.
   * The full list of GraphQL webhook topic values can be found [here](https://shopify.dev/api/admin/graphql/reference/events/webhooksubscriptiontopic)
   * Refer to [[Creating Webhooks on the wiki|Creating-Webhooks]] for more information on using webhooks.
 
+10. Change all instances of \Osiset\ShopifyApp\getShopifyConfig(...) to \Osiset\ShopifyApp\Util::getShopifyConfig(...).
+
 See [[Authentication Process on the wiki|Authentication-Process]] for more information on understanding and using session tokens.
 
 ## v15.x.x => v16.0.0
