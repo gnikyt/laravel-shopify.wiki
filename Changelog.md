@@ -1,5 +1,9 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 17.0.1
+
+* Support for new GraphQL-style webhook topics (#868) @squatto 
+
 ## 17.0.0
 
 *Warning: Breaking changes. Additionally, no per-user support*
