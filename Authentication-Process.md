@@ -1,4 +1,4 @@
-This package uses Shopify's session tokens (JWT). Upon first visiting and installing your app, the shop will also be created in the database with a offline token. For all farther requests inside your app, the session tokens will be used.
+This package uses Shopify's session tokens (JWT). Upon first visiting and installing your app, the shop will also be created in the database with an offline token. For all further requests inside your app, the session tokens will be used.
 
 ## Flows
 
@@ -6,25 +6,25 @@ This package uses Shopify's session tokens (JWT). Upon first visiting and instal
 
 1. Initial app request
 2. Redirect to `/authenticate/token` for a token
-3. Redirect to permissions page
+3. Redirect to the permissions page
 4. Install actions
-5. Redirect to `/authenticate/token`, then to home route for app
+5. Redirect to `/authenticate/token`, then to home route for the app
 
 ### Revisiting
 
 1. Initial app request
 2. Redirect to `/authenticate/token` for a token
-3. Redirect to home route for app
+3. Redirect to home route of the app
 
 ## Session Tokens
 
-This package uses Shopify's session tokens (JWT) for all requests. A Javascript solution is pre-implemented to support Axios, jQuery, XHR, Trubolinks, and others, to provide an up-to-date session token which is refreshed in the background every two seconds.
+This package uses Shopify's session tokens (JWT) for all requests. A Javascript solution is pre-implemented to support Axios, jQuery, XHR, Trubolinks, and others, to provide an up-to-date session token that is refreshed in the background every two seconds.
 
 ### SPA
 
 #### Links, Routing, and Forms
 
-If you're using an SPA, you can take advantage of `window.sessionToken` for your requests. This will contain the latest up-to-date session token every two seconds. You can use this token for all your requests.
+If you're using a SPA, you can take advantage of `window.sessionToken` for your requests. This will contain the latest up-to-date session token every two seconds. You can use this token for all your requests.
 
 Alternatively if needed, you can use the `tokenRoute` and `tokenRedirect` helpers for routing.
 
@@ -48,6 +48,6 @@ With these helpers, they will first redirect you to the `/authenticate/token` pa
 
 #### Forms
 
-You can use a Blade directive `{{ @sessionToken }}` inside your forms to add a hidden input which will contain the up-to-date Shopify session token (refreshed every two seconds).
+You can use a Blade directive `{{ @sessionToken }}` inside your forms to add a hidden input that will contain the up-to-date Shopify session token (refreshed every two seconds).
 
 Alternatively you can simply add `.session-token` class to anything. If its an input, it will add `value="{{ current_token }}"`, if not an input, it will add `data-value="{{ current_token }}"`.
