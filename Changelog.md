@@ -1,5 +1,24 @@
 *Please refer to the [[Upgrading]] doc as well.*
 
+## 17.1.0
+
+* Increase default Shopify API version from 2020-01 to 2021-01 (#880) @squatto
+* Use stricter assertions (#878) @lucasmichot
+* Remove unexpected arguments (#877) @lucasmichot
+* Fix many docblocks (#876) @lucasmichot
+* Turbolinks fixes (#873) @Enmaboya
+* Also cache laravel/legacy-factories and illuminate/contracts (#875) @lucasmichot
+* Enforce PSR12 standards (#879) @lucasmichot
+* Enable PHP-CS-Fixer in Github Action (#883) @lucasmichot
+* Reformat and clean-up service provider (#884) @lucasmichot
+* Simplify directory structure (#885) @lucasmichot
+* Optimize conditions (#889) @lucasmichot
+* Rename variables (#890) @lucasmichot
+* Exclude file from (#891) @lucasmichot
+* Update PHPUnit (#894) @lucasmichot
+* Uses codecov. (#899) @lucasmichot
+* Retain host parameter after successful install (#900) @stevesweets
+
 ## 17.0.1
 
 * Support for new GraphQL-style webhook topics (#868) @squatto 
