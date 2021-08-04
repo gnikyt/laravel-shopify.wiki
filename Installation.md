@@ -44,6 +44,9 @@ https://(your-domain).com/authenticate
 
 The `callback URL` will point to the home route, while the `redirect_uri` will point to the authentication route.
 
+NOTE:Those two URLs must start with https, otherwise you will get an error message:
+"Oauth error invalid_request: The redirect_uri is not whitelisted"
+
 
 #### Routing
 
