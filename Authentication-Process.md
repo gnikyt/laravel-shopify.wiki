@@ -48,6 +48,6 @@ With these helpers, they will first redirect you to the `/authenticate/token` pa
 
 #### Forms
 
-You can use a Blade directive `{{ @sessionToken }}` inside your forms to add a hidden input that will contain the up-to-date Shopify session token (refreshed every two seconds).
+You can use a Blade directive `@sessionToken` inside your forms to add a hidden input that will contain the up-to-date Shopify session token (refreshed every two seconds).
 
 Alternatively you can simply add `.session-token` class to anything. If its an input, it will add `value="{{ current_token }}"`, if not an input, it will add `data-value="{{ current_token }}"`.
