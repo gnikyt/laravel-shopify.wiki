@@ -18,7 +18,7 @@ This package uses Shopify's session tokens (JWT). Upon first visiting and instal
 
 ## Session Tokens
 
-This package uses Shopify's session tokens (JWT) for all requests. A Javascript solution is pre-implemented to support Axios, jQuery, XHR, Trubolinks, and others, to provide an up-to-date session token that is refreshed in the background every two seconds.
+This package uses Shopify's session tokens (JWT) for all requests. A Javascript solution is pre-implemented to support Axios, jQuery, XHR, Turbolinks, and others, to provide an up-to-date session token that is refreshed in the background every two seconds.
 
 ### SPA
 
