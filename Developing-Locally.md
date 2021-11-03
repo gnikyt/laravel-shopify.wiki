@@ -10,7 +10,7 @@ This guide assumes you've setup Laravel locally and have this package installed 
 
 ## Valet Method
 
-[Valet](https://laravel.com/docs/5.5/valet), is exclusive to Mac. Its a minimalist tool which gets your Laravel app up and running on a domain quickly.
+[Valet](https://laravel.com/docs/8.x/valet), is exclusive to Mac. Its a minimalist tool which gets your Laravel app up and running on a domain quickly.
 
 ### Setup
 
