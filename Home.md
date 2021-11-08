@@ -1,4 +1,4 @@
-## Main Topics
+## Main Topics List
 
 - [[Installation]]
   - [[Providers & Facades|Installation#providers--facades]]
