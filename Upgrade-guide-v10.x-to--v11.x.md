@@ -362,20 +362,9 @@ Make sure all your other tables have updated their `shop_id` reference to the `u
 
 **Important Note:** If you get an error like `Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails` check that `user_id` is fillable on the Model. Also if could be that you need to run the data copy from the Shop table to the User table before this migration. This is usually because you have charges already in the charges table and you can add a foreign key to user_id for those charges because the user_id does not exist in the user table.
 
-You could run this in a migration before running the `ModifyShopIdColumnForChargesTable` migration. Also, BACKUP YOUR MYSQL.
+You could run this the Shopto User SQL [mentioned below](https://github.com/osiset/laravel-shopify/wiki/Upgrade-guide-v10.x-to--v11.x#mysql-move-data-from-shops-into-users) before running the `ModifyShopIdColumnForChargesTable` migration. Also, BACKUP YOUR MYSQL.
 
-````
-        /*
-         * Before this runs, you need to move the Shop tables into the Users tables. Otherwise, the foreign key will not
-         * be able to work because the relevant users are not in the table yet for the plans that exist.
-         * */
 
-        DB::statement(
-            "INSERT INTO users (id, name, email, password, created_at, updated_at, shopify_grandfathered, shopify_freemium, plan_id, deleted_at)
-            SELECT s.id, s.shopify_domain, CONCAT(s.shopify_domain, '@myshopify.com'), s.shopify_token, s.created_at, s.updated_at, s.grandfathered, s.freemium, s.plan_id, s.deleted_at
-            FROM shops s;
-       ");
-````
 
 ### Migration: remove unique index on email
 Because email addresses should be unique in a `users` table, we have a unique index on the `email` column.
