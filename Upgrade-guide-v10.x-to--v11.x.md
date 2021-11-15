@@ -362,7 +362,7 @@ Make sure all your other tables have updated their `shop_id` reference to the `u
 
 **Important Note:** If you get an error like `Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails` check that `user_id` is fillable on the Model. Also if could be that you need to run the data copy from the Shop table to the User table before this migration. This is usually because you have charges already in the charges table and you can add a foreign key to user_id for those charges because the user_id does not exist in the user table.
 
-You could run this the Shopto User SQL [mentioned below](https://github.com/osiset/laravel-shopify/wiki/Upgrade-guide-v10.x-to--v11.x#mysql-move-data-from-shops-into-users) before running the `ModifyShopIdColumnForChargesTable` migration. Also, BACKUP YOUR MYSQL.
+You could run this the Shopto User SQL [mentioned below](https://github.com/osiset/laravel-shopify/wiki/Upgrade-guide-v10.x-to--v11.x#mysql-move-data-from-shops-into-users) before running the `ModifyShopIdColumnForChargesTable` migration. Also, **backup your database**.
 
 
 
