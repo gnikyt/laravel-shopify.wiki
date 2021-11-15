@@ -221,6 +221,44 @@ class AddExpiresOnToChargesTable extends Migration
 }
 ```
 
+### Mutation: interval in charges table
+The `charges` table requires a new column `interval`. Create the migration: `php artisan make:migration add_interval_column_to_charges_table`.
+
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class AddExpiresOnToChargesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::table('charges', function (Blueprint $table) {
+            $table->string('interval')->nullable()->after('price');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::table('charges', function (Blueprint $table) {
+            $table->dropColumn(['interval']);
+        });
+    }
+}
+```
+
 ### Mutation: User table
 Since we use the Laravel's User model instead of a Shop model, we need to create some extra columns.
 
