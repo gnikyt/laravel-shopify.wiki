@@ -56,6 +56,7 @@ to disable all CSRF. There is no workaround for this at the moment.
 Change all instances of `\Osiset\ShopifyApp\getShopifyConfig(...)` to `\Osiset\ShopifyApp\Util::getShopifyConfig(...)`.
 Add the new token handler include at the bottom. Compare the vendor file to the custom file for other changes.
 
+10a. You might also get an error saying `Str` can not be found this is because you need to import it into the `token.blade.php` file. This can be because you are missing the Alias in `config/app.php` just add `'Str' => \Illuminate\Support\Str::class,` to that file and it will allow blade to use the alias instead of the full import.
 
 See [[Authentication Process on the wiki|Authentication-Process]] for more information on understanding and using session tokens.
 
