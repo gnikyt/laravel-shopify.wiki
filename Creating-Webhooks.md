@@ -76,4 +76,5 @@ Under URL, enter the URL where you would like data to be stored. It is important
 * Any URL ending in the word "internal" (i.e. thisshop.com/internal)
 * "Fake" domains like www.example.com
 * Shopify domains (i.e. shopify.com and myshopify.com)
-* "Shopify" word is restricted in URL. Make sure it not included anywhere in the URL.
+* "Shopify" word is restricted in URL. Make sure it is not included anywhere in the URL.
+* If you configured webhooks after the app installation, you need to re-install the app to make webhooks work. 
