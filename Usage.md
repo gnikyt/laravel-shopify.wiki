@@ -61,7 +61,7 @@ echo $request['body']['customers'];
 Example POST with payload:
 ```php
 $shop = Auth::user();
-$request = $shop->api()->rest('POST', '/admin/api/customers/search.json', ['customer' => "phone:{$phone}"]);
+$request = $shop->api()->rest('POST', '/admin/api/customers/customer.json', ['customer' => "phone:{$phone}"]);
 echo $request['body']['customers'];
 ```
 ## Accessing Shop's plan charge
