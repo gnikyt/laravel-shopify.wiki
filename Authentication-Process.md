@@ -51,3 +51,19 @@ With these helpers, they will first redirect you to the `/authenticate/token` pa
 You can use a Blade directive `@sessionToken` inside your forms to add a hidden input that will contain the up-to-date Shopify session token (refreshed every two seconds).
 
 Alternatively you can simply add `.session-token` class to anything. If its an input, it will add `value="{{ current_token }}"`, if not an input, it will add `data-value="{{ current_token }}"`.
+
+### Using Axios Interceptors
+
+If you are using axios, you can set up an interceptor to get the session token before each and every request. This is a good way to avoid the session token expiry race condition. 
+
+````
+axios.interceptors.request.use(function (config) {
+    return utils.getSessionToken(window['app-bridge-app']) // requires a Shopify App Bridge instance
+        .then((token) => {     
+            // Append your request headers with an authenticated token
+            config.headers.Authorization = `Bearer ${token}`
+            return config
+        })
+})
+```` 
+
