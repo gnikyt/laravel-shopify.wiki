@@ -36,6 +36,7 @@
 - [[Developing locally|Developing-Locally]]
 - [[ngrok & ngrok issues|ngrok]]
 - [[Overriding and extending this package|Overriding-and-Extending]]
+- [[How to create App Extension]]
 
 ### Billing
 
