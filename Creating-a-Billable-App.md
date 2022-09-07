@@ -171,3 +171,8 @@ Route::get(
 ->middleware(['auth.shopify', 'billable']) // <---
 ->name('settings');
 ```
+
+## Declined Charges
+With the latest admin UI changes in Shopify, cancelled charges now open up the slide up a admin settings. When you close this if you are on anything below `v17.2.0` you will get an error. This is because shopify redirect back to the `billing/process` route without a chargeId. 
+
+`v17.2.0` will now handle this and push them back the home route of the app.
