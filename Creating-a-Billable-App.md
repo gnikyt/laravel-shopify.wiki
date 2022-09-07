@@ -14,6 +14,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Upgrading or Downgrading Plans](#upgrading-or-downgrading-plans)
 + [Usage Charges](#usage-charges)
 + [Billable Middleware](#billable-middleware)
++ [Declined charge handling]()
 
 ## Options / Setup
 
