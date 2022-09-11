@@ -133,7 +133,7 @@ public function index()
     ];
 
     // Create a signature to prevent tampering
-    $signature = createHmac(['data' => $charge, 'buildQuery' => true], Config::get('shopify-app.api_secret'));
+    $signature = Util::createHmac(['data' => $charge, 'buildQuery' => true], Config::get('shopify-app.api_secret'));
 
     // Create the route
     $usageChargeRoute = route('billing.usage_charge', array_merge($charge, ['signature' => $signature]));
