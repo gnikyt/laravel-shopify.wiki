@@ -4,7 +4,7 @@
 
 You will need to add this to your config which sets an ENV for the session token interval. Otherwise you will get an error in the console.
 
-````
+````php
     /*
     |--------------------------------------------------------------------------
     | Session Token Interval
