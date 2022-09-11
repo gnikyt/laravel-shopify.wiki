@@ -14,6 +14,8 @@
   - [[Migrations|Installation#migrations]]
   - [[CSRF|Installation#csrf]]
   - [[AppBridge|Installation#appbridge]]
+  - [[Theme Extensions Support|Installation#theme-block-support]]
+
 - [[Route List]]
 - [[Usage]]
   - [[Handling Session Tokens|Authentication-Process]]
