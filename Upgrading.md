@@ -7,7 +7,7 @@ You will need to add this to your config which sets an ENV for the session token
 ````
     /*
     |--------------------------------------------------------------------------
-    | Set the session token interval
+    | Session Token Interval
     |--------------------------------------------------------------------------
     |
     | Set the session token interval that is used to verify the JWT requests.
