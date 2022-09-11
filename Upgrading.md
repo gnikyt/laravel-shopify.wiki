@@ -1,5 +1,21 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v17.0.x => 17.2.0
+
+You will need to add this to your config which sets an ENV for the session token interval. Otherwise you will get an error in the console.
+
+````
+    /*
+    |--------------------------------------------------------------------------
+    | Set the session token interval
+    |--------------------------------------------------------------------------
+    |
+    | Set the session token interval that is used to verify the JWT requests.
+    |
+    */
+    'session_token_refresh_interval' => env('SESSION_TOKEN_REFRESH_INTERVAL', 2000)
+````
+
 
 ## v16.x.x => v17.0.0
 
