@@ -10,7 +10,8 @@ You will need to add this to your config which sets an ENV for the session token
     | Session Token Interval
     |--------------------------------------------------------------------------
     |
-    | Set the session token interval that is used to verify the JWT requests.
+    | Set the session token interval in milliseconds that is used to verify 
+    | the JWT requests.
     |
     */
     'session_token_refresh_interval' => env('SESSION_TOKEN_REFRESH_INTERVAL', 2000)
