@@ -136,7 +136,7 @@ public function index()
     $signature = Util::createHmac(['data' => $charge, 'buildQuery' => true], Config::get('shopify-app.api_secret'));
 
     // Create the route
-    $usageChargeRoute = route('billing.usage_charge', array_merge($charge, ['signature' => $signature]));
+    $usageChargeRoute = route('billing.usage_charge', array_merge($charge, ['signature' => $signature->toNative()]));
 
     return view('example.index', compact('usageChargeRoute'));
 }
