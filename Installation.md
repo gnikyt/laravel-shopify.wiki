@@ -275,6 +275,8 @@ Once you have the SPA enabled, the main difference if authentication. With a fro
 
 ### AppBridge
 
+Important: If you use the `frontend_engine` option above then you will no longer generate tokens in the blade templates. You will still need to remove the X-Frame-Options as described below. 
+
 By default Appbridge is enabled and required for session tokens.
 
 `X-Frame-Options` header must be removed for AppBridge to function. This package attempts to remove this header through the responses in Laravel, but this does not work for all cases.
