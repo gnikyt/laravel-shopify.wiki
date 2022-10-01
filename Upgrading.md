@@ -1,5 +1,23 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v17.2.0 => 17.3.0
+
+You will need to add this to your config.
+
+````php
+    /*
+    |--------------------------------------------------------------------------
+    | Frontend engine used
+    |--------------------------------------------------------------------------
+    |
+    | Available engines: "BLADE", "VUE", or "REACT".
+    | For example, if you use React, you do not need to be redirected to a separate page to get the JWT token.
+    | No changes are made for Vue.js and Blade.
+    |
+    */
+    'frontend_engine' => env('SHOPIFY_FRONTEND_ENGINE', 'BLADE'),
+````
+
 ## v17.0.x => 17.2.0
 
 You will need to add this to your config which sets an ENV for the session token interval. Otherwise you will get an error in the console.
