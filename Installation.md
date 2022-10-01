@@ -251,9 +251,10 @@ protected $except = [
     '*',
 ];
 ```
-***
 
 This will exclude all routes from verifying CSRF.
+
+***
 
 ### SPA Support
 As of `v17.3.0` the package has changed slightly to support using React, Vue and other Single Page Applications.
@@ -294,9 +295,11 @@ The Nginx configuration is found in `Laravel Forge` at the very bottom of the pa
 
 ***
 
-**What's next?** You can review [[the authentication process|Authentication-Process]] for a better understanding of how to work with Shopify session tokens.
-
 ### Theme Block Support
 As of `17.2.0` the package looks to see if the current main theme of the install store has full, partial or no support of the Shopify Theme 2.0. 
 
 A new field is included into the users table which will store the support level and if unsupported will fire of script tags. If fully support, script tags will not be fired as you will need to use Theme extensions to provide functionality on the storefront. 
+
+***
+
+**What's next?** You can review [[the authentication process|Authentication-Process]] for a better understanding of how to work with Shopify session tokens.
