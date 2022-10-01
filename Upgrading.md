@@ -32,7 +32,7 @@ You will need to add this to your config which sets an ENV for the session token
     | the JWT requests.
     |
     */
-    'session_token_refresh_interval' => env('SESSION_TOKEN_REFRESH_INTERVAL', 2000)
+    'session_token_refresh_interval' => env('SESSION_TOKEN_REFRESH_INTERVAL', 2000),
 ````
 
 
