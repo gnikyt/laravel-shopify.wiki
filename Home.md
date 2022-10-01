@@ -13,6 +13,7 @@
     - [[Uninstalled Job|Installation#uninstalled-job-recommended]]
   - [[Migrations|Installation#migrations]]
   - [[CSRF|Installation#csrf]]
+  - [[SPA Support|Installation#spa-support]]
   - [[AppBridge|Installation#appbridge]]
   - [[Theme Extensions Support|Installation#theme-block-support]]
 
