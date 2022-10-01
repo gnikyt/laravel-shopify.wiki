@@ -251,6 +251,7 @@ protected $except = [
     '*',
 ];
 ```
+***
 
 This will exclude all routes from verifying CSRF.
 
@@ -272,6 +273,8 @@ If you are continuing to use the Blade templates then you can leave the ENV vari
 `SHOPIFY_FRONTEND_ENGINE="blade"` - This is the fallback value.
 
 Once you have the SPA enabled, the main difference if authentication. With a frontend engine enabled you will no longer hit the `auth/token` in between routes or when the app is first installed. This means you will need to make sure your SPA gets the JWT token itself otherwise you will not be able to authenticate the frontend with the backend of the app.
+
+***
 
 ### AppBridge
 
